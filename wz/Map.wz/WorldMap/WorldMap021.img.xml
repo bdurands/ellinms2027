@@ -2,21 +2,9 @@
 <imgdir name="WorldMap021.img">
   <imgdir name="info">
     <string name="parentMap" value="WorldMap020"/>
-  </imgdir>
-  <imgdir name="BaseImg">
-    <canvas name="0" width="640" height="470">
-      <vector name="origin" x="320" y="235"/>
-      <int name="z" value="0"/>
-    </canvas>
+    <string name="WorldMap" value="WorldMap021"/>
   </imgdir>
   <imgdir name="MapList">
-    <imgdir name="0">
-      <vector name="spot" x="-221" y="-124"/>
-      <int name="type" value="1"/>
-      <imgdir name="mapNo">
-        <int name="0" value="211040300"/>
-      </imgdir>
-    </imgdir>
     <imgdir name="1">
       <vector name="spot" x="-196" y="-103"/>
       <int name="type" value="1"/>
@@ -172,5 +160,71 @@
         <int name="0" value="280030000"/>
       </imgdir>
     </imgdir>
+    <imgdir name="23">
+      <vector name="spot" x="-91" y="-110"/>
+      <int name="type" value="1"/>
+      <imgdir name="mapNo">
+        <int name="0" value="211060000"/>
+      </imgdir>
+    </imgdir>
+    <imgdir name="24">
+      <vector name="spot" x="-44" y="-146"/>
+      <int name="type" value="2"/>
+      <string name="title" value="Lion King&apos;s Castle"/>
+      <imgdir name="mapNo">
+        <int name="0" value="211060010"/>
+        <int name="1" value="211060100"/>
+        <int name="2" value="211060200"/>
+        <int name="3" value="211060201"/>
+        <int name="4" value="211060300"/>
+        <int name="5" value="211060400"/>
+        <int name="6" value="211060401"/>
+        <int name="7" value="211060410"/>
+        <int name="8" value="211060500"/>
+        <int name="9" value="211060600"/>
+        <int name="10" value="211060601"/>
+        <int name="11" value="211060610"/>
+        <int name="12" value="211060620"/>
+        <int name="13" value="211060700"/>
+        <int name="14" value="211060800"/>
+        <int name="15" value="211060801"/>
+        <int name="16" value="211060810"/>
+        <int name="17" value="211060820"/>
+        <int name="18" value="211060830"/>
+        <int name="19" value="211060900"/>
+        <int name="20" value="211061000"/>
+        <int name="21" value="211061001"/>
+        <int name="22" value="211070000"/>
+        <int name="23" value="211070100"/>
+        <int name="24" value="211070101"/>
+        <int name="25" value="211070110"/>
+      </imgdir>
+      <int name="noToolTip" value="1"/>
+    </imgdir>
+    <imgdir name="0">
+      <vector name="spot" x="-221" y="-124"/>
+      <int name="type" value="1"/>
+      <imgdir name="mapNo">
+        <int name="0" value="211040300"/>
+      </imgdir>
+    </imgdir>
+  </imgdir>
+  <imgdir name="MapLink">
+    <imgdir name="0">
+      <imgdir name="link">
+        <string name="linkMap" value="WorldMap145"/>
+        <canvas name="linkImg" width="159" height="158">
+          <vector name="origin" x="92" y="243"/>
+          <int name="z" value="1"/>
+        </canvas>
+      </imgdir>
+      <string name="toolTip" value="Lion King&apos;s Castle"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="BaseImg">
+    <canvas name="0" width="633" height="463">
+      <vector name="origin" x="320" y="235"/>
+      <int name="z" value="0"/>
+    </canvas>
   </imgdir>
 </imgdir>

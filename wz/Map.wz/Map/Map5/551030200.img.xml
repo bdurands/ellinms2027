@@ -7,7 +7,7 @@
     <int name="swim" value="0"/>
     <int name="returnMap" value="551000000"/>
     <int name="forcedReturn" value="551000000"/>
-    <float name="mobRate" value="1.5"/>
+    <float name="mobRate" value="1.5000001"/>
     <string name="bgm" value="BgmMY/Highland"/>
     <string name="mapMark" value="None"/>
     <int name="hideMinimap" value="0"/>
@@ -2143,8 +2143,7 @@
     </imgdir>
   </imgdir>
   <imgdir name="miniMap">
-    <canvas name="canvas" width="99" height="59">
-    </canvas>
+    <canvas name="canvas" width="99" height="59"/>
     <int name="width" value="1588"/>
     <int name="height" value="957"/>
     <int name="centerX" value="1154"/>

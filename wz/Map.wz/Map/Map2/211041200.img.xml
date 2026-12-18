@@ -6,7 +6,7 @@
     <int name="town" value="0"/>
     <int name="returnMap" value="211000000"/>
     <int name="forcedReturn" value="999999999"/>
-    <float name="mobRate" value="0.8"/>
+    <float name="mobRate" value="0.79999995"/>
     <string name="bgm" value="Bgm05/WolfWood"/>
     <string name="mapMark" value="ElNathDungeon"/>
     <int name="hideMinimap" value="0"/>
@@ -3879,8 +3879,7 @@
     </imgdir>
   </imgdir>
   <imgdir name="miniMap">
-    <canvas name="canvas" width="169" height="83">
-    </canvas>
+    <canvas name="canvas" width="169" height="83"/>
     <int name="width" value="2711"/>
     <int name="height" value="1339"/>
     <int name="centerX" value="188"/>

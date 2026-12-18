@@ -7,7 +7,7 @@
     <int name="swim" value="0"/>
     <int name="returnMap" value="106020000"/>
     <int name="forcedReturn" value="999999999"/>
-    <float name="mobRate" value="1.5"/>
+    <float name="mobRate" value="1.5000001"/>
     <string name="bgm" value="Bgm19/MushCatle"/>
     <string name="mapMark" value="MushCatle"/>
     <int name="fly" value="0"/>
@@ -1431,8 +1431,7 @@
     </imgdir>
   </imgdir>
   <imgdir name="miniMap">
-    <canvas name="canvas" width="77" height="94">
-    </canvas>
+    <canvas name="canvas" width="77" height="94"/>
     <int name="width" value="1233"/>
     <int name="height" value="1510"/>
     <int name="centerX" value="1452"/>

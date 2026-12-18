@@ -6,7 +6,7 @@
     <int name="town" value="0"/>
     <int name="returnMap" value="221000000"/>
     <int name="forcedReturn" value="999999999"/>
-    <float name="mobRate" value="1.4"/>
+    <float name="mobRate" value="1.4000001"/>
     <string name="bgm" value="Bgm07/FunnyTimeMaker"/>
     <string name="mapMark" value="LudiTower1"/>
     <int name="hideMinimap" value="0"/>
@@ -4758,8 +4758,7 @@
     </imgdir>
   </imgdir>
   <imgdir name="miniMap">
-    <canvas name="canvas" width="47" height="179">
-    </canvas>
+    <canvas name="canvas" width="47" height="179"/>
     <int name="width" value="759"/>
     <int name="height" value="2867"/>
     <int name="centerX" value="380"/>

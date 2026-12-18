@@ -7,7 +7,7 @@
     <int name="swim" value="0"/>
     <int name="returnMap" value="102000000"/>
     <int name="forcedReturn" value="999999999"/>
-    <float name="mobRate" value="1.4"/>
+    <float name="mobRate" value="1.4000001"/>
     <string name="bgm" value="Bgm00/Nightmare"/>
     <string name="mapMark" value="Perion"/>
     <int name="hideMinimap" value="0"/>
@@ -3260,8 +3260,7 @@
     </imgdir>
   </imgdir>
   <imgdir name="miniMap">
-    <canvas name="canvas" width="115" height="92">
-    </canvas>
+    <canvas name="canvas" width="115" height="92"/>
     <int name="width" value="1846"/>
     <int name="height" value="1476"/>
     <int name="centerX" value="971"/>

@@ -1,8 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <imgdir name="WorldMap080.img">
-  <imgdir name="info">
-    <string name="parentMap" value="WorldMap"/>
-  </imgdir>
   <imgdir name="BaseImg">
     <canvas name="0" width="640" height="472">
       <vector name="origin" x="320" y="235"/>
@@ -269,5 +266,21 @@
         <int name="0" value="270050000"/>
       </imgdir>
     </imgdir>
+  </imgdir>
+  <imgdir name="MapLink">
+    <imgdir name="0">
+      <imgdir name="link">
+        <string name="linkMap" value="WorldMap144"/>
+        <canvas name="linkImg" width="136" height="110">
+          <vector name="origin" x="285" y="54"/>
+          <int name="z" value="1"/>
+        </canvas>
+      </imgdir>
+      <string name="toolTip" value="Gate to the Future"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="info">
+    <string name="parentMap" value="WorldMap"/>
+    <string name="WorldMap" value="WorldMap080"/>
   </imgdir>
 </imgdir>

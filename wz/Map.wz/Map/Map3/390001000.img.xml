@@ -7,7 +7,7 @@
     <int name="swim" value="0"/>
     <int name="returnMap" value="390009999"/>
     <int name="forcedReturn" value="390009999"/>
-    <float name="mobRate" value="2.0"/>
+    <float name="mobRate" value="2.0000002"/>
     <string name="bgm" value="Bgm00/GoPicnic"/>
     <string name="mapMark" value="Goldrich"/>
     <int name="fly" value="0"/>
@@ -4562,8 +4562,7 @@
     </imgdir>
   </imgdir>
   <imgdir name="miniMap">
-    <canvas name="canvas" width="134" height="77">
-    </canvas>
+    <canvas name="canvas" width="134" height="77"/>
     <int name="width" value="2154"/>
     <int name="height" value="1244"/>
     <int name="centerX" value="1497"/>

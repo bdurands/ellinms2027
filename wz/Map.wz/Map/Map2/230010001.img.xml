@@ -7,7 +7,7 @@
     <int name="swim" value="1"/>
     <int name="returnMap" value="230000000"/>
     <int name="forcedReturn" value="999999999"/>
-    <float name="mobRate" value="1.5"/>
+    <float name="mobRate" value="1.5000001"/>
     <string name="bgm" value="Bgm11/BlueWorld"/>
     <string name="mapMark" value="AquaRoad"/>
     <int name="hideMinimap" value="0"/>
@@ -8782,8 +8782,7 @@
   <imgdir name="ladderRope">
   </imgdir>
   <imgdir name="miniMap">
-    <canvas name="canvas" width="186" height="134">
-    </canvas>
+    <canvas name="canvas" width="186" height="134"/>
     <int name="width" value="2988"/>
     <int name="height" value="2156"/>
     <int name="centerX" value="1444"/>

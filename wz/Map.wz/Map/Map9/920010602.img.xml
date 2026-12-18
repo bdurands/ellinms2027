@@ -1537,7 +1537,7 @@
     <int name="swim" value="0"/>
     <int name="returnMap" value="920011200"/>
     <int name="forcedReturn" value="920011200"/>
-    <float name="mobRate" value="4.999998"/>
+    <float name="mobRate" value="4.9999976"/>
     <string name="bgm" value="Bgm13/TowerOfGoddess"/>
     <string name="mapMark" value="GoddessTower"/>
     <int name="hideMinimap" value="0"/>
@@ -2763,8 +2763,7 @@
   <imgdir name="ladderRope">
   </imgdir>
   <imgdir name="miniMap">
-    <canvas name="canvas" width="48" height="180">
-    </canvas>
+    <canvas name="canvas" width="48" height="180"/>
     <int name="width" value="774"/>
     <int name="height" value="2882"/>
     <int name="centerX" value="436"/>

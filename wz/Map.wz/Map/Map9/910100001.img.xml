@@ -6,7 +6,7 @@
     <string name="mapDesc" value=""/>
     <int name="town" value="0"/>
     <int name="returnMap" value="101000000"/>
-    <float name="mobRate" value="1.6"/>
+    <float name="mobRate" value="1.6000001"/>
     <string name="bgm" value="Bgm01/MoonlightShadow"/>
     <int name="hideMinimap" value="0"/>
     <int name="forcedReturn" value="999999999"/>
@@ -1526,8 +1526,7 @@
   <imgdir name="ladderRope">
   </imgdir>
   <imgdir name="miniMap">
-    <canvas name="canvas" width="81" height="42">
-    </canvas>
+    <canvas name="canvas" width="81" height="42"/>
     <int name="width" value="1304"/>
     <int name="height" value="686"/>
     <int name="centerX" value="203"/>

@@ -1,82 +1,56 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <imgdir name="CashShop.img">
   <imgdir name="Base">
-    <canvas name="backgrnd" width="800" height="600">
-    </canvas>
-    <canvas name="backgrnd1" width="800" height="600">
-    </canvas>
-    <canvas name="backgrnd2" width="800" height="599">
-    </canvas>
+    <canvas name="backgrnd" width="800" height="600"/>
+    <canvas name="backgrnd1" width="800" height="600"/>
+    <canvas name="backgrnd2" width="800" height="599"/>
     <imgdir name="Tab">
       <imgdir name="Enable">
-        <canvas name="0" width="25" height="25">
-        </canvas>
-        <canvas name="1" width="25" height="25">
-        </canvas>
-        <canvas name="2" width="25" height="25">
-        </canvas>
+        <canvas name="0" width="25" height="25"/>
+        <canvas name="1" width="25" height="25"/>
+        <canvas name="2" width="25" height="25"/>
       </imgdir>
       <imgdir name="Disable">
-        <canvas name="0" width="25" height="18">
-        </canvas>
-        <canvas name="1" width="25" height="18">
-        </canvas>
-        <canvas name="2" width="25" height="18">
-        </canvas>
+        <canvas name="0" width="25" height="18"/>
+        <canvas name="1" width="25" height="18"/>
+        <canvas name="2" width="25" height="18"/>
       </imgdir>
     </imgdir>
     <imgdir name="Tab2">
       <imgdir name="Enable">
-        <canvas name="0" width="28" height="12">
-        </canvas>
-        <canvas name="1" width="17" height="10">
-        </canvas>
-        <canvas name="2" width="29" height="13">
-        </canvas>
-        <canvas name="3" width="15" height="10">
-        </canvas>
-        <canvas name="4" width="20" height="8">
-        </canvas>
+        <canvas name="0" width="28" height="12"/>
+        <canvas name="1" width="17" height="10"/>
+        <canvas name="2" width="29" height="13"/>
+        <canvas name="3" width="15" height="10"/>
+        <canvas name="4" width="20" height="8"/>
       </imgdir>
       <imgdir name="Disable">
-        <canvas name="0" width="28" height="12">
-        </canvas>
-        <canvas name="1" width="17" height="10">
-        </canvas>
-        <canvas name="2" width="29" height="13">
-        </canvas>
-        <canvas name="3" width="15" height="10">
-        </canvas>
-        <canvas name="4" width="21" height="8">
-        </canvas>
+        <canvas name="0" width="28" height="12"/>
+        <canvas name="1" width="17" height="10"/>
+        <canvas name="2" width="29" height="13"/>
+        <canvas name="3" width="15" height="10"/>
+        <canvas name="4" width="21" height="8"/>
       </imgdir>
     </imgdir>
     <imgdir name="Preview">
-      <canvas name="0" width="212" height="165">
-      </canvas>
-      <canvas name="1" width="212" height="165">
-      </canvas>
-      <canvas name="2" width="212" height="165">
-      </canvas>
+      <canvas name="0" width="212" height="165"/>
+      <canvas name="1" width="212" height="165"/>
+      <canvas name="2" width="212" height="165"/>
     </imgdir>
     <imgdir name="PreviewOnOff">
       <imgdir name="On">
-        <canvas name="0" width="230" height="226">
-        </canvas>
+        <canvas name="0" width="230" height="226"/>
       </imgdir>
       <imgdir name="Off">
-        <canvas name="0" width="35" height="21">
-        </canvas>
+        <canvas name="0" width="35" height="21"/>
       </imgdir>
     </imgdir>
   </imgdir>
   <imgdir name="CSItemSearch">
     <imgdir name="PopUp">
-      <canvas name="backgrnd" width="265" height="135">
-      </canvas>
+      <canvas name="backgrnd" width="265" height="135"/>
       <imgdir name="Box">
-        <canvas name="0" width="139" height="17">
-        </canvas>
+        <canvas name="0" width="139" height="17"/>
       </imgdir>
       <imgdir name="BtComboBox">
         <imgdir name="normal">
@@ -102,8 +76,7 @@
       </imgdir>
     </imgdir>
     <imgdir name="PopUp1">
-      <canvas name="backgrnd" width="264" height="274">
-      </canvas>
+      <canvas name="backgrnd" width="264" height="274"/>
       <imgdir name="BtCancel">
         <imgdir name="normal">
           <canvas name="0" width="28" height="12">
@@ -333,230 +306,176 @@
   <imgdir name="CSChar">
     <imgdir name="BtBuyAvatar">
       <imgdir name="normal">
-        <canvas name="0" width="83" height="19">
-        </canvas>
+        <canvas name="0" width="83" height="19"/>
       </imgdir>
       <imgdir name="pressed">
-        <canvas name="0" width="83" height="19">
-        </canvas>
+        <canvas name="0" width="83" height="19"/>
       </imgdir>
       <imgdir name="disabled">
-        <canvas name="0" width="83" height="19">
-        </canvas>
+        <canvas name="0" width="83" height="19"/>
       </imgdir>
       <imgdir name="mouseOver">
-        <canvas name="0" width="83" height="19">
-        </canvas>
+        <canvas name="0" width="83" height="19"/>
       </imgdir>
     </imgdir>
     <imgdir name="BtDefaultAvatar">
       <imgdir name="normal">
-        <canvas name="0" width="84" height="19">
-        </canvas>
+        <canvas name="0" width="84" height="19"/>
       </imgdir>
       <imgdir name="pressed">
-        <canvas name="0" width="84" height="19">
-        </canvas>
+        <canvas name="0" width="84" height="19"/>
       </imgdir>
       <imgdir name="disabled">
-        <canvas name="0" width="84" height="19">
-        </canvas>
+        <canvas name="0" width="84" height="19"/>
       </imgdir>
       <imgdir name="mouseOver">
-        <canvas name="0" width="84" height="19">
-        </canvas>
+        <canvas name="0" width="84" height="19"/>
       </imgdir>
     </imgdir>
     <imgdir name="BtTakeoffAvatar">
       <imgdir name="normal">
-        <canvas name="0" width="55" height="19">
-        </canvas>
+        <canvas name="0" width="55" height="19"/>
       </imgdir>
       <imgdir name="pressed">
-        <canvas name="0" width="55" height="19">
-        </canvas>
+        <canvas name="0" width="55" height="19"/>
       </imgdir>
       <imgdir name="disabled">
-        <canvas name="0" width="55" height="19">
-        </canvas>
+        <canvas name="0" width="55" height="19"/>
       </imgdir>
       <imgdir name="mouseOver">
-        <canvas name="0" width="55" height="19">
-        </canvas>
+        <canvas name="0" width="55" height="19"/>
       </imgdir>
     </imgdir>
   </imgdir>
   <imgdir name="CSLocker">
     <imgdir name="BtRebate">
       <imgdir name="normal">
-        <canvas name="0" width="86" height="19">
-        </canvas>
+        <canvas name="0" width="86" height="19"/>
       </imgdir>
       <imgdir name="pressed">
-        <canvas name="0" width="86" height="19">
-        </canvas>
+        <canvas name="0" width="86" height="19"/>
       </imgdir>
       <imgdir name="disabled">
-        <canvas name="0" width="86" height="19">
-        </canvas>
+        <canvas name="0" width="86" height="19"/>
       </imgdir>
       <imgdir name="mouseOver">
-        <canvas name="0" width="86" height="19">
-        </canvas>
+        <canvas name="0" width="86" height="19"/>
       </imgdir>
     </imgdir>
     <imgdir name="BtRebate2">
       <imgdir name="normal">
-        <canvas name="0" width="86" height="19">
-        </canvas>
+        <canvas name="0" width="86" height="19"/>
       </imgdir>
       <imgdir name="pressed">
-        <canvas name="0" width="86" height="19">
-        </canvas>
+        <canvas name="0" width="86" height="19"/>
       </imgdir>
       <imgdir name="disabled">
-        <canvas name="0" width="86" height="19">
-        </canvas>
+        <canvas name="0" width="86" height="19"/>
       </imgdir>
       <imgdir name="mouseOver">
-        <canvas name="0" width="86" height="19">
-        </canvas>
+        <canvas name="0" width="86" height="19"/>
       </imgdir>
     </imgdir>
   </imgdir>
   <imgdir name="CSInventory">
     <imgdir name="BtExEquip">
       <imgdir name="normal">
-        <canvas name="0" width="64" height="22">
-        </canvas>
+        <canvas name="0" width="64" height="22"/>
       </imgdir>
       <imgdir name="pressed">
-        <canvas name="0" width="64" height="22">
-        </canvas>
+        <canvas name="0" width="64" height="22"/>
       </imgdir>
       <imgdir name="disabled">
-        <canvas name="0" width="64" height="22">
-        </canvas>
+        <canvas name="0" width="64" height="22"/>
       </imgdir>
       <imgdir name="mouseOver">
-        <canvas name="0" width="64" height="22">
-        </canvas>
+        <canvas name="0" width="64" height="22"/>
       </imgdir>
     </imgdir>
     <imgdir name="BtExConsume">
       <imgdir name="normal">
-        <canvas name="0" width="64" height="22">
-        </canvas>
+        <canvas name="0" width="64" height="22"/>
       </imgdir>
       <imgdir name="pressed">
-        <canvas name="0" width="64" height="22">
-        </canvas>
+        <canvas name="0" width="64" height="22"/>
       </imgdir>
       <imgdir name="disabled">
-        <canvas name="0" width="64" height="22">
-        </canvas>
+        <canvas name="0" width="64" height="22"/>
       </imgdir>
       <imgdir name="mouseOver">
-        <canvas name="0" width="64" height="22">
-        </canvas>
+        <canvas name="0" width="64" height="22"/>
       </imgdir>
     </imgdir>
     <imgdir name="BtExInstall">
       <imgdir name="normal">
-        <canvas name="0" width="64" height="22">
-        </canvas>
+        <canvas name="0" width="64" height="22"/>
       </imgdir>
       <imgdir name="pressed">
-        <canvas name="0" width="64" height="22">
-        </canvas>
+        <canvas name="0" width="64" height="22"/>
       </imgdir>
       <imgdir name="disabled">
-        <canvas name="0" width="64" height="22">
-        </canvas>
+        <canvas name="0" width="64" height="22"/>
       </imgdir>
       <imgdir name="mouseOver">
-        <canvas name="0" width="64" height="22">
-        </canvas>
+        <canvas name="0" width="64" height="22"/>
       </imgdir>
     </imgdir>
     <imgdir name="BtExEtc">
       <imgdir name="normal">
-        <canvas name="0" width="64" height="22">
-        </canvas>
+        <canvas name="0" width="64" height="22"/>
       </imgdir>
       <imgdir name="pressed">
-        <canvas name="0" width="64" height="22">
-        </canvas>
+        <canvas name="0" width="64" height="22"/>
       </imgdir>
       <imgdir name="disabled">
-        <canvas name="0" width="64" height="22">
-        </canvas>
+        <canvas name="0" width="64" height="22"/>
       </imgdir>
       <imgdir name="mouseOver">
-        <canvas name="0" width="64" height="22">
-        </canvas>
+        <canvas name="0" width="64" height="22"/>
       </imgdir>
     </imgdir>
     <imgdir name="BtExTrunk">
       <imgdir name="normal">
-        <canvas name="0" width="64" height="22">
-        </canvas>
+        <canvas name="0" width="64" height="22"/>
       </imgdir>
       <imgdir name="pressed">
-        <canvas name="0" width="64" height="22">
-        </canvas>
+        <canvas name="0" width="64" height="22"/>
       </imgdir>
       <imgdir name="disabled">
-        <canvas name="0" width="64" height="22">
-        </canvas>
+        <canvas name="0" width="64" height="22"/>
       </imgdir>
       <imgdir name="mouseOver">
-        <canvas name="0" width="64" height="22">
-        </canvas>
+        <canvas name="0" width="64" height="22"/>
       </imgdir>
     </imgdir>
   </imgdir>
   <imgdir name="CSTab">
     <imgdir name="Tab">
-      <canvas name="1" width="508" height="78">
-      </canvas>
-      <canvas name="2" width="508" height="78">
-      </canvas>
-      <canvas name="3" width="508" height="78">
-      </canvas>
-      <canvas name="4" width="508" height="78">
-      </canvas>
-      <canvas name="5" width="508" height="78">
-      </canvas>
-      <canvas name="6" width="508" height="78">
-      </canvas>
-      <canvas name="7" width="508" height="78">
-      </canvas>
-      <canvas name="8" width="508" height="78">
-      </canvas>
-      <canvas name="9" width="508" height="78">
-      </canvas>
+      <canvas name="1" width="508" height="78"/>
+      <canvas name="2" width="508" height="78"/>
+      <canvas name="3" width="508" height="78"/>
+      <canvas name="4" width="508" height="78"/>
+      <canvas name="5" width="508" height="78"/>
+      <canvas name="6" width="508" height="78"/>
+      <canvas name="7" width="508" height="78"/>
+      <canvas name="8" width="508" height="78"/>
+      <canvas name="9" width="508" height="78"/>
     </imgdir>
   </imgdir>
   <imgdir name="CSList">
-    <canvas name="Base" width="200" height="80">
-    </canvas>
+    <canvas name="Base" width="200" height="80"/>
     <imgdir name="BtBuy">
       <imgdir name="normal">
-        <canvas name="0" width="37" height="19">
-        </canvas>
+        <canvas name="0" width="37" height="19"/>
       </imgdir>
       <imgdir name="pressed">
-        <canvas name="0" width="37" height="19">
-        </canvas>
+        <canvas name="0" width="37" height="19"/>
       </imgdir>
       <imgdir name="disabled">
-        <canvas name="0" width="37" height="19">
-        </canvas>
+        <canvas name="0" width="37" height="19"/>
       </imgdir>
       <imgdir name="mouseOver">
-        <canvas name="0" width="37" height="19">
-        </canvas>
+        <canvas name="0" width="37" height="19"/>
       </imgdir>
       <imgdir name="keyFocused">
         <canvas name="0" width="41" height="23">
@@ -566,20 +485,16 @@
     </imgdir>
     <imgdir name="BtGift">
       <imgdir name="normal">
-        <canvas name="0" width="37" height="19">
-        </canvas>
+        <canvas name="0" width="37" height="19"/>
       </imgdir>
       <imgdir name="pressed">
-        <canvas name="0" width="37" height="19">
-        </canvas>
+        <canvas name="0" width="37" height="19"/>
       </imgdir>
       <imgdir name="disabled">
-        <canvas name="0" width="37" height="19">
-        </canvas>
+        <canvas name="0" width="37" height="19"/>
       </imgdir>
       <imgdir name="mouseOver">
-        <canvas name="0" width="37" height="19">
-        </canvas>
+        <canvas name="0" width="37" height="19"/>
       </imgdir>
       <imgdir name="keyFocused">
         <canvas name="0" width="41" height="23">
@@ -589,20 +504,16 @@
     </imgdir>
     <imgdir name="BtReserve">
       <imgdir name="normal">
-        <canvas name="0" width="37" height="19">
-        </canvas>
+        <canvas name="0" width="37" height="19"/>
       </imgdir>
       <imgdir name="pressed">
-        <canvas name="0" width="37" height="19">
-        </canvas>
+        <canvas name="0" width="37" height="19"/>
       </imgdir>
       <imgdir name="disabled">
-        <canvas name="0" width="37" height="19">
-        </canvas>
+        <canvas name="0" width="37" height="19"/>
       </imgdir>
       <imgdir name="mouseOver">
-        <canvas name="0" width="37" height="19">
-        </canvas>
+        <canvas name="0" width="37" height="19"/>
       </imgdir>
       <imgdir name="keyFocused">
         <canvas name="0" width="41" height="23">
@@ -612,20 +523,16 @@
     </imgdir>
     <imgdir name="BtRemove">
       <imgdir name="normal">
-        <canvas name="0" width="37" height="19">
-        </canvas>
+        <canvas name="0" width="37" height="19"/>
       </imgdir>
       <imgdir name="pressed">
-        <canvas name="0" width="37" height="19">
-        </canvas>
+        <canvas name="0" width="37" height="19"/>
       </imgdir>
       <imgdir name="disabled">
-        <canvas name="0" width="37" height="19">
-        </canvas>
+        <canvas name="0" width="37" height="19"/>
       </imgdir>
       <imgdir name="mouseOver">
-        <canvas name="0" width="37" height="19">
-        </canvas>
+        <canvas name="0" width="37" height="19"/>
       </imgdir>
       <imgdir name="keyFocused">
         <canvas name="0" width="41" height="23">
@@ -633,94 +540,72 @@
         </canvas>
       </imgdir>
     </imgdir>
-    <canvas name="ItemIcon" width="72" height="72">
-    </canvas>
+    <canvas name="ItemIcon" width="72" height="72"/>
   </imgdir>
   <imgdir name="CSStatus">
     <imgdir name="BtCharge">
       <imgdir name="normal">
-        <canvas name="0" width="41" height="41">
-        </canvas>
+        <canvas name="0" width="41" height="41"/>
       </imgdir>
       <imgdir name="pressed">
-        <canvas name="0" width="41" height="41">
-        </canvas>
+        <canvas name="0" width="41" height="41"/>
       </imgdir>
       <imgdir name="disabled">
-        <canvas name="0" width="41" height="41">
-        </canvas>
+        <canvas name="0" width="41" height="41"/>
       </imgdir>
       <imgdir name="mouseOver">
-        <canvas name="0" width="41" height="41">
-        </canvas>
+        <canvas name="0" width="41" height="41"/>
       </imgdir>
     </imgdir>
     <imgdir name="BtCheck">
       <imgdir name="normal">
-        <canvas name="0" width="41" height="41">
-        </canvas>
+        <canvas name="0" width="41" height="41"/>
       </imgdir>
       <imgdir name="pressed">
-        <canvas name="0" width="41" height="41">
-        </canvas>
+        <canvas name="0" width="41" height="41"/>
       </imgdir>
       <imgdir name="disabled">
-        <canvas name="0" width="41" height="41">
-        </canvas>
+        <canvas name="0" width="41" height="41"/>
       </imgdir>
       <imgdir name="mouseOver">
-        <canvas name="0" width="41" height="41">
-        </canvas>
+        <canvas name="0" width="41" height="41"/>
       </imgdir>
     </imgdir>
     <imgdir name="BtCoupon">
       <imgdir name="normal">
-        <canvas name="0" width="41" height="41">
-        </canvas>
+        <canvas name="0" width="41" height="41"/>
       </imgdir>
       <imgdir name="pressed">
-        <canvas name="0" width="41" height="41">
-        </canvas>
+        <canvas name="0" width="41" height="41"/>
       </imgdir>
       <imgdir name="disabled">
-        <canvas name="0" width="41" height="41">
-        </canvas>
+        <canvas name="0" width="41" height="41"/>
       </imgdir>
       <imgdir name="mouseOver">
-        <canvas name="0" width="41" height="41">
-        </canvas>
+        <canvas name="0" width="41" height="41"/>
       </imgdir>
     </imgdir>
     <imgdir name="BtExit">
       <imgdir name="normal">
-        <canvas name="0" width="168" height="49">
-        </canvas>
+        <canvas name="0" width="168" height="49"/>
       </imgdir>
       <imgdir name="pressed">
-        <canvas name="0" width="168" height="49">
-        </canvas>
+        <canvas name="0" width="168" height="49"/>
       </imgdir>
       <imgdir name="disabled">
-        <canvas name="0" width="168" height="49">
-        </canvas>
+        <canvas name="0" width="168" height="49"/>
       </imgdir>
       <imgdir name="mouseOver">
-        <canvas name="0" width="168" height="49">
-        </canvas>
+        <canvas name="0" width="168" height="49"/>
       </imgdir>
     </imgdir>
   </imgdir>
   <imgdir name="PicturePlate">
-    <canvas name="HowTo" width="406" height="404">
-    </canvas>
-    <canvas name="HowToGift" width="406" height="291">
-    </canvas>
-    <canvas name="NoItem" width="406" height="242">
-    </canvas>
-    <canvas name="NoItem0" width="406" height="242">
-    </canvas>
-    <canvas name="NoItem1" width="406" height="242">
-    </canvas>
+    <canvas name="HowTo" width="406" height="404"/>
+    <canvas name="HowToGift" width="406" height="291"/>
+    <canvas name="NoItem" width="406" height="242"/>
+    <canvas name="NoItem0" width="406" height="242"/>
+    <canvas name="NoItem1" width="406" height="242"/>
     <canvas name="ShortcutHelp" width="321" height="358">
       <vector name="origin" x="161" y="181"/>
       <int name="z" value="0"/>
@@ -1080,20 +965,16 @@
     </imgdir>
     <imgdir name="BtCheck">
       <imgdir name="normal">
-        <canvas name="0" width="39" height="17">
-        </canvas>
+        <canvas name="0" width="39" height="17"/>
       </imgdir>
       <imgdir name="pressed">
-        <canvas name="0" width="39" height="17">
-        </canvas>
+        <canvas name="0" width="39" height="17"/>
       </imgdir>
       <imgdir name="disabled">
-        <canvas name="0" width="39" height="17">
-        </canvas>
+        <canvas name="0" width="39" height="17"/>
       </imgdir>
       <imgdir name="mouseOver">
-        <canvas name="0" width="39" height="17">
-        </canvas>
+        <canvas name="0" width="39" height="17"/>
       </imgdir>
     </imgdir>
   </imgdir>

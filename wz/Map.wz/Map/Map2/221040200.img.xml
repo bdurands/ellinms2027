@@ -6,7 +6,7 @@
     <int name="town" value="0"/>
     <int name="returnMap" value="221000000"/>
     <int name="forcedReturn" value="999999999"/>
-    <float name="mobRate" value="1.4"/>
+    <float name="mobRate" value="1.4000001"/>
     <string name="bgm" value="Bgm08/FindingForest"/>
     <string name="mapMark" value="OmegaSector"/>
     <int name="hideMinimap" value="0"/>
@@ -6806,8 +6806,7 @@
     </imgdir>
   </imgdir>
   <imgdir name="miniMap">
-    <canvas name="canvas" width="186" height="84">
-    </canvas>
+    <canvas name="canvas" width="186" height="84"/>
     <int name="width" value="2982"/>
     <int name="height" value="1353"/>
     <int name="centerX" value="2534"/>

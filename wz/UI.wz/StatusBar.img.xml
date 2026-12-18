@@ -1,24 +1,15 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <imgdir name="StatusBar.img">
   <imgdir name="base">
-    <canvas name="backgrnd" width="800" height="71">
-    </canvas>
-    <canvas name="backgrnd2" width="570" height="71">
-    </canvas>
-    <canvas name="quickSlot" width="151" height="80">
-    </canvas>
-    <canvas name="chatTarget" width="81" height="20">
-    </canvas>
-    <canvas name="box" width="42" height="19">
-    </canvas>
-    <canvas name="iconRed" width="12" height="12">
-    </canvas>
-    <canvas name="iconBlue" width="12" height="12">
-    </canvas>
-    <canvas name="iconMemo" width="14" height="11">
-    </canvas>
-    <canvas name="chat" width="566" height="5">
-    </canvas>
+    <canvas name="backgrnd" width="800" height="71"/>
+    <canvas name="backgrnd2" width="570" height="71"/>
+    <canvas name="quickSlot" width="151" height="80"/>
+    <canvas name="chatTarget" width="81" height="20"/>
+    <canvas name="box" width="42" height="19"/>
+    <canvas name="iconRed" width="12" height="12"/>
+    <canvas name="iconBlue" width="12" height="12"/>
+    <canvas name="iconMemo" width="14" height="11"/>
+    <canvas name="chat" width="566" height="5"/>
   </imgdir>
   <imgdir name="gauge">
     <canvas name="graduation" width="340" height="31">
@@ -27,10 +18,8 @@
     <canvas name="bar" width="340" height="31">
       <vector name="origin" x="0" y="0"/>
     </canvas>
-    <canvas name="gray" width="1" height="16">
-    </canvas>
-    <canvas name="tempExp" width="1" height="16">
-    </canvas>
+    <canvas name="gray" width="1" height="16"/>
+    <canvas name="tempExp" width="1" height="16"/>
     <imgdir name="hpFlash">
       <canvas name="0" width="109" height="18">
         <vector name="origin" x="0" y="0"/>

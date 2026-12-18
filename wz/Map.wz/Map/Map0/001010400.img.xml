@@ -5,7 +5,7 @@
     <int name="cloud" value="0"/>
     <int name="town" value="0"/>
     <int name="returnMap" value="1000000"/>
-    <float name="mobRate" value="1.6"/>
+    <float name="mobRate" value="1.6000001"/>
     <string name="bgm" value="Bgm00/RestNPeace"/>
     <string name="mapDesc" value=""/>
     <int name="forcedReturn" value="999999999"/>
@@ -1775,8 +1775,7 @@
     </imgdir>
   </imgdir>
   <imgdir name="miniMap">
-    <canvas name="canvas" width="79" height="69">
-    </canvas>
+    <canvas name="canvas" width="79" height="69"/>
     <int name="width" value="1270"/>
     <int name="height" value="1105"/>
     <int name="centerX" value="592"/>

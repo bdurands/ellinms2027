@@ -1,0 +1,1770 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<imgdir name="01702248.img">
+  <imgdir name="info">
+    <canvas name="icon" width="30" height="32">
+      <vector name="origin" x="1" y="33"/>
+      <string name="_hash" value="a2134797a611105c7520dd9808ad618a2fb9d83f1634839b61890e153044a818"/>
+    </canvas>
+    <canvas name="iconRaw" width="30" height="32">
+      <vector name="origin" x="1" y="33"/>
+      <string name="_hash" value="3508d97a057ef237e345709c501724a42efea7f0eaf5d0226b73d31ebfc57c1f"/>
+    </canvas>
+    <string name="islot" value="Wp"/>
+    <string name="vslot" value="Wp"/>
+    <int name="reqJob" value="0"/>
+    <int name="reqLevel" value="0"/>
+    <int name="cash" value="1"/>
+    <int name="exceptLinkCashWeaponData" value="1"/>
+  </imgdir>
+  <imgdir name="30">
+    <imgdir name="walk1">
+      <imgdir name="0">
+        <canvas name="weapon" width="69" height="46">
+          <vector name="origin" x="74" y="30"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="-1"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="a216a824a490953315f7736d15f3ed157309e65c62d14cc79a1c8521237beb7a"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="68" height="45">
+          <vector name="origin" x="64" y="31"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="77c980a1183350456374093b7bb2c0d218a159d34ca0ebb0a8508d3a834339d6"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="weapon" width="69" height="46">
+          <vector name="origin" x="74" y="30"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="81e3117bf03f259f2b70ec7388d7ab182c7ac1468fd9d0248ade5bed76bbff98"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="3">
+        <canvas name="weapon" width="70" height="45">
+          <vector name="origin" x="78" y="28"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="49fb4788dbbfa62b09035da3a1b1d09fe391ee26ceff4c209a2d10c21f713c17"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="stand1">
+      <imgdir name="0">
+        <canvas name="weapon" width="58" height="46">
+          <vector name="origin" x="63" y="31"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="887da8b8e1ee7c619638d676fc1484f8b2da3ab32a74d7186eeec089a8f6af36"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="58" height="46">
+          <vector name="origin" x="64" y="31"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="d77d0c4c09c63ccb56bb37ef85c22a64a7a6103cc3817b23e49574974265740d"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="weapon" width="58" height="46">
+          <vector name="origin" x="65" y="31"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="6070038a708955ce719effef78db0c883f25a29039a5b679cdcc3a75613f9518"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="alert">
+      <imgdir name="0">
+        <canvas name="weapon" width="56" height="45">
+          <vector name="origin" x="68" y="31"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="19e888cada0d5fd4a92e48c0d9c5a0063fcf3f18852953e4c68a02ae76633475"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="55" height="46">
+          <vector name="origin" x="66" y="32"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="b37f26f6ec7c2570a8c484b3c75aaba07ab6db2455a95455d444f7242c630029"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="weapon" width="54" height="47">
+          <vector name="origin" x="66" y="33"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="1b42d8d6c908a3f414e4b81ea387f980a1b3f16866e8b008cfa07a60430e1cc2"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="swingO1">
+      <imgdir name="0">
+        <canvas name="weapon" width="45" height="37">
+          <vector name="origin" x="39" y="21"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="f70ba13060e9b6dd10f79f2598fab92abb539679e60af297f6fba89f84f75dbf"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="45" height="47">
+          <vector name="origin" x="38" y="28"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="8da6e73dbe4ccef5e6533dd3824b17c2caec17ab331c4fc89fde29fb11b887ec"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="weapon" width="106" height="43">
+          <vector name="origin" x="113" y="7"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="7bf935117c4a0ab108410e113db6bb3bb0cef26018a25a6b90c08d26ab843a91"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="swingO2">
+      <imgdir name="0">
+        <canvas name="weapon" width="45" height="37">
+          <vector name="origin" x="33" y="1"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="708103739f5083b490d28e261bb8c208afdc86e9ad450fdf0248ad06413bc61f"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="50" height="48">
+          <vector name="origin" x="31" y="29"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="87de3398094891097ae9e55bbcdaa9b490bb041a0bbf1e3b9bb3403e65ad51fb"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="weapon" width="88" height="56">
+          <vector name="origin" x="107" y="28"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="d162d7a8020d75b3b37866fa4203e70ed225c889514ff6f349f685f9be5b63d8"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="swingO3">
+      <imgdir name="0">
+        <canvas name="weapon" width="45" height="37">
+          <vector name="origin" x="63" y="8"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+            <vector name="muzzle" x="-29" y="14"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="f70ba13060e9b6dd10f79f2598fab92abb539679e60af297f6fba89f84f75dbf"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="45" height="47">
+          <vector name="origin" x="26" y="27"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+            <vector name="muzzle" x="-36" y="-8"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="8da6e73dbe4ccef5e6533dd3824b17c2caec17ab331c4fc89fde29fb11b887ec"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="weapon" width="106" height="43">
+          <vector name="origin" x="94" y="26"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+            <vector name="muzzle" x="-47" y="-5"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="7bf935117c4a0ab108410e113db6bb3bb0cef26018a25a6b90c08d26ab843a91"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="swingOF">
+      <imgdir name="0">
+        <canvas name="weapon" width="45" height="37">
+          <vector name="origin" x="22" y="18"/>
+          <imgdir name="map">
+            <vector name="hand" x="44" y="-5"/>
+            <vector name="muzzle" x="-13" y="17"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="708103739f5083b490d28e261bb8c208afdc86e9ad450fdf0248ad06413bc61f"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="67" height="45">
+          <vector name="origin" x="33" y="22"/>
+          <imgdir name="map">
+            <vector name="hand" x="51" y="-6"/>
+            <vector name="muzzle" x="-7" y="15"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="06c85e03d482095e16d21ceb2dbf57b4b7284290dc7270745d5659b55de2d7f4"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="weapon" width="50" height="48">
+          <vector name="origin" x="25" y="24"/>
+          <imgdir name="map">
+            <vector name="hand" x="16" y="-7"/>
+            <vector name="muzzle" x="-10" y="13"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="87de3398094891097ae9e55bbcdaa9b490bb041a0bbf1e3b9bb3403e65ad51fb"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="3">
+        <canvas name="weapon" width="88" height="56">
+          <vector name="origin" x="105" y="16"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="-1"/>
+            <vector name="muzzle" x="-59" y="6"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="d162d7a8020d75b3b37866fa4203e70ed225c889514ff6f349f685f9be5b63d8"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="stabO1">
+      <imgdir name="0">
+        <canvas name="weapon" width="50" height="47">
+          <vector name="origin" x="67" y="33"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+            <vector name="muzzle" x="-28" y="-1"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="1a142b12700a44c98f51a9a51e372ba1f840f7945e08f35ed5cec4d9da0c7850"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="62" height="43">
+          <vector name="origin" x="42" y="21"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+            <vector name="muzzle" x="-39" y="-1"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="b58dbebe0077407fba34e7835342870a6a07596f1eb77c0b62773bb129c22e96"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="stabO2">
+      <imgdir name="0">
+        <canvas name="weapon" width="50" height="47">
+          <vector name="origin" x="65" y="15"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+            <vector name="muzzle" x="-26" y="18"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="ec37e20882975d9b211de27cc5a5a7117e8a3bbb452a257e30ab14861df05e24"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="80" height="46">
+          <vector name="origin" x="64" y="20"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+            <vector name="muzzle" x="-43" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="a6cac7c4a1ceb761c9ffbf4e46786064a0096faf4bf93d80bd8ba1b6234f404f"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="stabOF">
+      <imgdir name="0">
+        <canvas name="weapon" width="45" height="37">
+          <vector name="origin" x="62" y="23"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="708103739f5083b490d28e261bb8c208afdc86e9ad450fdf0248ad06413bc61f"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="54" height="47">
+          <vector name="origin" x="31" y="34"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="3dfcbd2b4ae31c1d881053055ad8dc46c47054731ec86daf638a10c979e829c4"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="weapon" width="104" height="49">
+          <vector name="origin" x="73" y="35"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="acf27af2fc6b30050234420290f3f31edf3dcf7de3c24ad8e027acd528cde20d"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="proneStab">
+      <imgdir name="0">
+        <canvas name="weapon" width="56" height="32">
+          <vector name="origin" x="60" y="27"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="8d5fdf171447e17fbb8b8f693539060b339cfd18b1e9d58ff222d297dcfe6731"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="59" height="32">
+          <vector name="origin" x="47" y="28"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="dc7307c877be146674a980b4aad3d560258cd1216f19fe24223105874629ef94"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="prone">
+      <imgdir name="0">
+        <uol name="weapon" value="../../proneStab/0/weapon"/>
+      </imgdir>
+    </imgdir>
+    <imgdir name="heal">
+      <imgdir name="0">
+        <uol name="weapon" value="../../alert/1/weapon"/>
+      </imgdir>
+      <imgdir name="1">
+        <uol name="weapon" value="../../swingO2/1/weapon"/>
+      </imgdir>
+      <imgdir name="2">
+        <uol name="weapon" value="../../swingO2/0/weapon"/>
+      </imgdir>
+    </imgdir>
+    <imgdir name="jump">
+      <imgdir name="0">
+        <canvas name="weapon" width="68" height="47">
+          <vector name="origin" x="60" y="26"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="4a0e82834a89b90cb304488291ea6f8981499f83c7717b49ebd1fe33b2e5e1bb"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="fly">
+      <imgdir name="0">
+        <canvas name="weapon" width="67" height="45">
+          <vector name="origin" x="60" y="19"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="c17f58e20d7a2e9f9be8f2e8d548f7d78f122d840cb686cbebc14c0b65193294"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="71" height="45">
+          <vector name="origin" x="62" y="20"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="84d1cde6c3a180d3d0b39ed408812a36aa2167f30aaf9830d58fd1a12259a380"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="sit">
+      <imgdir name="0">
+        <canvas name="weapon" width="47" height="47">
+          <vector name="origin" x="57" y="24"/>
+          <imgdir name="map">
+            <vector name="navel" x="-3" y="9"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="7eb8d05a3abbfa7193423ec56709715bc7cd96fa191986d65fe574fdc6da5367"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="crescentDivideMaterialized">
+      <uol name="0" value="../swingO3/1"/>
+      <uol name="1" value="../stabO1/1"/>
+      <uol name="2" value="../swingO2/2"/>
+    </imgdir>
+    <imgdir name="dragonStrikeFast">
+      <uol name="0" value="../swingO1/0"/>
+      <uol name="1" value="../swingO1/1"/>
+      <uol name="2" value="../swingO1/2"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="31">
+    <uol name="walk1" value="../30/walk1"/>
+    <uol name="stand1" value="../30/stand1"/>
+    <uol name="alert" value="../30/alert"/>
+    <uol name="swingO1" value="../30/swingO1"/>
+    <uol name="swingO2" value="../30/swingO2"/>
+    <uol name="swingO3" value="../30/swingO3"/>
+    <uol name="swingOF" value="../30/swingOF"/>
+    <uol name="stabO1" value="../30/stabO1"/>
+    <uol name="stabO2" value="../30/stabO2"/>
+    <uol name="stabOF" value="../30/stabOF"/>
+    <uol name="proneStab" value="../30/proneStab"/>
+    <uol name="prone" value="../30/prone"/>
+    <uol name="heal" value="../30/heal"/>
+    <uol name="fly" value="../30/fly"/>
+    <uol name="jump" value="../30/jump"/>
+    <uol name="sit" value="../30/sit"/>
+  </imgdir>
+  <imgdir name="32">
+    <uol name="walk1" value="../30/walk1"/>
+    <uol name="stand1" value="../30/stand1"/>
+    <uol name="alert" value="../30/alert"/>
+    <uol name="swingO1" value="../30/swingO1"/>
+    <uol name="swingO2" value="../30/swingO2"/>
+    <uol name="swingO3" value="../30/swingO3"/>
+    <uol name="swingOF" value="../30/swingOF"/>
+    <uol name="stabO1" value="../30/stabO1"/>
+    <uol name="stabO2" value="../30/stabO2"/>
+    <uol name="stabOF" value="../30/stabOF"/>
+    <uol name="proneStab" value="../30/proneStab"/>
+    <uol name="prone" value="../30/prone"/>
+    <uol name="heal" value="../30/heal"/>
+    <uol name="fly" value="../30/fly"/>
+    <uol name="jump" value="../30/jump"/>
+    <uol name="sit" value="../30/sit"/>
+  </imgdir>
+  <imgdir name="33">
+    <uol name="walk1" value="../30/walk1"/>
+    <uol name="stand1" value="../30/stand1"/>
+    <uol name="alert" value="../30/alert"/>
+    <uol name="swingO1" value="../30/swingO1"/>
+    <uol name="swingO2" value="../30/swingO2"/>
+    <uol name="swingO3" value="../30/swingO3"/>
+    <uol name="swingOF" value="../30/swingOF"/>
+    <imgdir name="swingPF">
+      <imgdir name="0">
+        <canvas name="weapon" width="45" height="37">
+          <vector name="origin" x="55" y="19"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+            <vector name="muzzle" x="-54" y="-7"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="708103739f5083b490d28e261bb8c208afdc86e9ad450fdf0248ad06413bc61f"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="67" height="45">
+          <vector name="origin" x="79" y="25"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+            <vector name="muzzle" x="-35" y="-23"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="06c85e03d482095e16d21ceb2dbf57b4b7284290dc7270745d5659b55de2d7f4"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="weapon" width="50" height="48">
+          <vector name="origin" x="64" y="-11"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+            <vector name="muzzle" x="-56" y="28"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="87de3398094891097ae9e55bbcdaa9b490bb041a0bbf1e3b9bb3403e65ad51fb"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="3">
+        <canvas name="weapon" width="88" height="56">
+          <vector name="origin" x="74" y="33"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+            <vector name="muzzle" x="-36" y="3"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="d162d7a8020d75b3b37866fa4203e70ed225c889514ff6f349f685f9be5b63d8"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="stabT1">
+      <imgdir name="2">
+        <canvas name="weapon" width="104" height="49">
+          <vector name="origin" x="104" y="26"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="acf27af2fc6b30050234420290f3f31edf3dcf7de3c24ad8e027acd528cde20d"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <uol name="stabO1" value="../30/stabO1"/>
+    <uol name="stabO2" value="../30/stabO2"/>
+    <uol name="stabOF" value="../30/stabOF"/>
+    <uol name="proneStab" value="../30/proneStab"/>
+    <uol name="prone" value="../30/prone"/>
+    <uol name="heal" value="../30/heal"/>
+    <uol name="fly" value="../30/fly"/>
+    <uol name="jump" value="../30/jump"/>
+    <uol name="sit" value="../30/sit"/>
+  </imgdir>
+  <imgdir name="37">
+    <uol name="walk1" value="../30/walk1"/>
+    <uol name="stand1" value="../30/stand1"/>
+    <uol name="alert" value="../30/alert"/>
+    <uol name="swingO1" value="../30/swingO1"/>
+    <uol name="swingO2" value="../30/swingO2"/>
+    <uol name="swingO3" value="../30/swingO3"/>
+    <uol name="swingOF" value="../30/swingOF"/>
+    <uol name="stabO1" value="../30/stabO1"/>
+    <uol name="stabO2" value="../30/stabO2"/>
+    <uol name="stabOF" value="../30/stabOF"/>
+    <imgdir name="shoot1">
+      <imgdir name="0">
+        <canvas name="weapon" width="45" height="37">
+          <vector name="origin" x="43" y="6"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="708103739f5083b490d28e261bb8c208afdc86e9ad450fdf0248ad06413bc61f"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="54" height="47">
+          <vector name="origin" x="66" y="16"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="3dfcbd2b4ae31c1d881053055ad8dc46c47054731ec86daf638a10c979e829c4"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="weapon" width="104" height="49">
+          <vector name="origin" x="116" y="13"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="acf27af2fc6b30050234420290f3f31edf3dcf7de3c24ad8e027acd528cde20d"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="shootF">
+      <imgdir name="0">
+        <canvas name="weapon" width="50" height="47">
+          <vector name="origin" x="50" y="15"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="1a142b12700a44c98f51a9a51e372ba1f840f7945e08f35ed5cec4d9da0c7850"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="62" height="43">
+          <vector name="origin" x="74" y="14"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="b58dbebe0077407fba34e7835342870a6a07596f1eb77c0b62773bb129c22e96"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <uol name="weapon" value="../1/weapon"/>
+      </imgdir>
+    </imgdir>
+    <uol name="proneStab" value="../30/proneStab"/>
+    <uol name="prone" value="../30/prone"/>
+    <uol name="heal" value="../30/heal"/>
+    <uol name="fly" value="../30/fly"/>
+    <uol name="jump" value="../30/jump"/>
+    <uol name="sit" value="../30/sit"/>
+  </imgdir>
+  <imgdir name="38">
+    <uol name="walk1" value="../30/walk1"/>
+    <uol name="stand1" value="../30/stand1"/>
+    <uol name="alert" value="../30/alert"/>
+    <uol name="swingO1" value="../30/swingO1"/>
+    <uol name="swingO2" value="../30/swingO2"/>
+    <uol name="swingO3" value="../30/swingO3"/>
+    <uol name="swingOF" value="../30/swingOF"/>
+    <uol name="stabO1" value="../30/stabO1"/>
+    <uol name="stabO2" value="../30/stabO2"/>
+    <uol name="stabOF" value="../30/stabOF"/>
+    <uol name="shoot1" value="../37/shoot1"/>
+    <uol name="shootF" value="../37/shootF"/>
+    <uol name="proneStab" value="../30/proneStab"/>
+    <uol name="prone" value="../30/prone"/>
+    <uol name="heal" value="../30/heal"/>
+    <uol name="fly" value="../30/fly"/>
+    <uol name="jump" value="../30/jump"/>
+    <uol name="sit" value="../30/sit"/>
+  </imgdir>
+  <imgdir name="40">
+    <uol name="walk1" value="../30/walk1"/>
+    <imgdir name="walk2">
+      <imgdir name="0">
+        <canvas name="weapon" width="69" height="46">
+          <vector name="origin" x="65" y="25"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="a216a824a490953315f7736d15f3ed157309e65c62d14cc79a1c8521237beb7a"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="68" height="45">
+          <vector name="origin" x="63" y="25"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="77c980a1183350456374093b7bb2c0d218a159d34ca0ebb0a8508d3a834339d6"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="weapon" width="69" height="46">
+          <vector name="origin" x="65" y="25"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="81e3117bf03f259f2b70ec7388d7ab182c7ac1468fd9d0248ade5bed76bbff98"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="3">
+        <canvas name="weapon" width="70" height="45">
+          <vector name="origin" x="67" y="27"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="49fb4788dbbfa62b09035da3a1b1d09fe391ee26ceff4c209a2d10c21f713c17"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <uol name="alert" value="../30/alert"/>
+    <imgdir name="stand2">
+      <imgdir name="0">
+        <canvas name="weapon" width="58" height="46">
+          <vector name="origin" x="56" y="25"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="887da8b8e1ee7c619638d676fc1484f8b2da3ab32a74d7186eeec089a8f6af36"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="58" height="46">
+          <vector name="origin" x="57" y="25"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="d77d0c4c09c63ccb56bb37ef85c22a64a7a6103cc3817b23e49574974265740d"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="weapon" width="58" height="46">
+          <vector name="origin" x="58" y="25"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="6070038a708955ce719effef78db0c883f25a29039a5b679cdcc3a75613f9518"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="swingT1">
+      <imgdir name="0">
+        <canvas name="weapon" width="45" height="37">
+          <vector name="origin" x="47" y="-7"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="708103739f5083b490d28e261bb8c208afdc86e9ad450fdf0248ad06413bc61f"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="50" height="48">
+          <vector name="origin" x="32" y="18"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="87de3398094891097ae9e55bbcdaa9b490bb041a0bbf1e3b9bb3403e65ad51fb"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="weapon" width="88" height="56">
+          <vector name="origin" x="62" y="38"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="d162d7a8020d75b3b37866fa4203e70ed225c889514ff6f349f685f9be5b63d8"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="swingT2">
+      <imgdir name="0">
+        <canvas name="weapon" width="45" height="37">
+          <vector name="origin" x="22" y="18"/>
+          <imgdir name="map">
+            <vector name="hand" x="26" y="-13"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="708103739f5083b490d28e261bb8c208afdc86e9ad450fdf0248ad06413bc61f"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="50" height="48">
+          <vector name="origin" x="35" y="25"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="-1"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="87de3398094891097ae9e55bbcdaa9b490bb041a0bbf1e3b9bb3403e65ad51fb"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="weapon" width="88" height="56">
+          <vector name="origin" x="84" y="33"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="-1"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="d162d7a8020d75b3b37866fa4203e70ed225c889514ff6f349f685f9be5b63d8"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="swingT3">
+      <imgdir name="0">
+        <canvas name="weapon" width="45" height="37">
+          <vector name="origin" x="54" y="22"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="f70ba13060e9b6dd10f79f2598fab92abb539679e60af297f6fba89f84f75dbf"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="45" height="47">
+          <vector name="origin" x="54" y="35"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="8da6e73dbe4ccef5e6533dd3824b17c2caec17ab331c4fc89fde29fb11b887ec"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="weapon" width="106" height="43">
+          <vector name="origin" x="86" y="10"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="7bf935117c4a0ab108410e113db6bb3bb0cef26018a25a6b90c08d26ab843a91"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="swingTF">
+      <imgdir name="0">
+        <canvas name="weapon" width="45" height="37">
+          <vector name="origin" x="22" y="18"/>
+          <imgdir name="map">
+            <vector name="hand" x="31" y="-26"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="708103739f5083b490d28e261bb8c208afdc86e9ad450fdf0248ad06413bc61f"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="67" height="45">
+          <vector name="origin" x="83" y="9"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="-1"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="06c85e03d482095e16d21ceb2dbf57b4b7284290dc7270745d5659b55de2d7f4"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="weapon" width="50" height="48">
+          <vector name="origin" x="45" y="0"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="-1"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="87de3398094891097ae9e55bbcdaa9b490bb041a0bbf1e3b9bb3403e65ad51fb"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="3">
+        <canvas name="weapon" width="88" height="56">
+          <vector name="origin" x="62" y="38"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="-1"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="d162d7a8020d75b3b37866fa4203e70ed225c889514ff6f349f685f9be5b63d8"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <uol name="stabO1" value="../30/stabO1"/>
+    <uol name="stabO2" value="../30/stabO2"/>
+    <uol name="stabOF" value="../30/stabOF"/>
+    <uol name="proneStab" value="../30/proneStab"/>
+    <uol name="prone" value="../30/prone"/>
+    <uol name="jump" value="../30/jump"/>
+    <uol name="fly" value="../30/fly"/>
+    <uol name="sit" value="../30/sit"/>
+    <imgdir name="crescentDivideMaterialized">
+      <uol name="0" value="../swingT3/1"/>
+      <uol name="1" value="../../30/stabO1/1"/>
+      <uol name="2" value="../swingT2/2"/>
+    </imgdir>
+  </imgdir>
+  <imgdir name="41">
+    <uol name="walk1" value="../40/walk1"/>
+    <uol name="walk2" value="../40/walk2"/>
+    <uol name="stand2" value="../40/stand2"/>
+    <uol name="alert" value="../40/alert"/>
+    <uol name="swingT1" value="../40/swingT1"/>
+    <uol name="swingT2" value="../40/swingT2"/>
+    <uol name="swingT3" value="../40/swingT3"/>
+    <uol name="stabO1" value="../40/stabO1"/>
+    <uol name="stabO2" value="../40/stabO2"/>
+    <uol name="stabOF" value="../40/stabOF"/>
+    <uol name="proneStab" value="../40/proneStab"/>
+    <uol name="prone" value="../40/prone"/>
+    <uol name="jump" value="../40/jump"/>
+    <uol name="fly" value="../40/fly"/>
+    <uol name="sit" value="../30/sit"/>
+  </imgdir>
+  <imgdir name="42">
+    <uol name="walk1" value="../40/walk1"/>
+    <uol name="stand2" value="../40/stand2"/>
+    <uol name="alert" value="../40/alert"/>
+    <uol name="swingT1" value="../40/swingT1"/>
+    <uol name="swingT2" value="../40/swingT2"/>
+    <uol name="swingT3" value="../40/swingT3"/>
+    <uol name="stabO1" value="../40/stabO1"/>
+    <uol name="stabO2" value="../40/stabO2"/>
+    <uol name="stabOF" value="../40/stabOF"/>
+    <uol name="proneStab" value="../40/proneStab"/>
+    <uol name="prone" value="../40/prone"/>
+    <uol name="jump" value="../40/jump"/>
+    <uol name="fly" value="../40/fly"/>
+    <uol name="walk2" value="../40/walk2"/>
+    <uol name="sit" value="../30/sit"/>
+  </imgdir>
+  <imgdir name="43">
+    <uol name="walk1" value="../40/walk1"/>
+    <uol name="walk2" value="../40/walk2"/>
+    <uol name="stand1" value="../30/stand1"/>
+    <uol name="stand2" value="../40/stand2"/>
+    <uol name="alert" value="../40/alert"/>
+    <uol name="swingO1" value="../30/swingO1"/>
+    <uol name="swingO2" value="../30/swingO2"/>
+    <uol name="swingO3" value="../30/swingO3"/>
+    <uol name="swingOF" value="../30/swingOF"/>
+    <uol name="stabO1" value="../40/stabO1"/>
+    <uol name="stabO2" value="../40/stabO2"/>
+    <uol name="stabOF" value="../40/stabOF"/>
+    <uol name="swingT2" value="../40/swingT2"/>
+    <imgdir name="swingP1">
+      <imgdir name="0">
+        <canvas name="weapon" width="45" height="37">
+          <vector name="origin" x="41" y="-9"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+            <vector name="muzzle" x="2" y="10"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="f70ba13060e9b6dd10f79f2598fab92abb539679e60af297f6fba89f84f75dbf"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="45" height="47">
+          <vector name="origin" x="31" y="8"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+            <vector name="muzzle" x="-23" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="8da6e73dbe4ccef5e6533dd3824b17c2caec17ab331c4fc89fde29fb11b887ec"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="weapon" width="106" height="43">
+          <vector name="origin" x="80" y="38"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+            <vector name="muzzle" x="-24" y="-1"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="7bf935117c4a0ab108410e113db6bb3bb0cef26018a25a6b90c08d26ab843a91"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="swingP2">
+      <imgdir name="0">
+        <canvas name="weapon" width="45" height="37">
+          <vector name="origin" x="31" y="3"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+            <vector name="muzzle" x="-23" y="-2"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="f70ba13060e9b6dd10f79f2598fab92abb539679e60af297f6fba89f84f75dbf"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="45" height="47">
+          <vector name="origin" x="27" y="27"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+            <vector name="muzzle" x="-25" y="-8"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="8da6e73dbe4ccef5e6533dd3824b17c2caec17ab331c4fc89fde29fb11b887ec"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="weapon" width="106" height="43">
+          <vector name="origin" x="103" y="34"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+            <vector name="muzzle" x="-15" y="-6"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="7bf935117c4a0ab108410e113db6bb3bb0cef26018a25a6b90c08d26ab843a91"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="swingPF">
+      <imgdir name="0">
+        <canvas name="weapon" width="45" height="37">
+          <vector name="origin" x="55" y="19"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+            <vector name="muzzle" x="-54" y="-7"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="708103739f5083b490d28e261bb8c208afdc86e9ad450fdf0248ad06413bc61f"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="67" height="45">
+          <vector name="origin" x="79" y="25"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+            <vector name="muzzle" x="-35" y="-23"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="06c85e03d482095e16d21ceb2dbf57b4b7284290dc7270745d5659b55de2d7f4"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="weapon" width="50" height="48">
+          <vector name="origin" x="64" y="-11"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+            <vector name="muzzle" x="-56" y="28"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="87de3398094891097ae9e55bbcdaa9b490bb041a0bbf1e3b9bb3403e65ad51fb"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="3">
+        <canvas name="weapon" width="88" height="56">
+          <vector name="origin" x="74" y="33"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+            <vector name="muzzle" x="-36" y="3"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="d162d7a8020d75b3b37866fa4203e70ed225c889514ff6f349f685f9be5b63d8"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="stabT1">
+      <imgdir name="0">
+        <canvas name="weapon" width="45" height="37">
+          <vector name="origin" x="71" y="16"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="708103739f5083b490d28e261bb8c208afdc86e9ad450fdf0248ad06413bc61f"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="54" height="47">
+          <vector name="origin" x="64" y="28"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="3dfcbd2b4ae31c1d881053055ad8dc46c47054731ec86daf638a10c979e829c4"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="weapon" width="104" height="49">
+          <vector name="origin" x="104" y="26"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="acf27af2fc6b30050234420290f3f31edf3dcf7de3c24ad8e027acd528cde20d"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="stabT2">
+      <imgdir name="0">
+        <canvas name="weapon" width="45" height="37">
+          <vector name="origin" x="62" y="19"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+            <vector name="muzzle" x="-28" y="3"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="708103739f5083b490d28e261bb8c208afdc86e9ad450fdf0248ad06413bc61f"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="54" height="47">
+          <vector name="origin" x="63" y="28"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+            <vector name="muzzle" x="-64" y="-9"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="3dfcbd2b4ae31c1d881053055ad8dc46c47054731ec86daf638a10c979e829c4"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="weapon" width="104" height="49">
+          <vector name="origin" x="116" y="34"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+            <vector name="muzzle" x="-70" y="-12"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="acf27af2fc6b30050234420290f3f31edf3dcf7de3c24ad8e027acd528cde20d"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="stabTF">
+      <imgdir name="0">
+        <uol name="weapon" value="../../swingPF/0/weapon"/>
+      </imgdir>
+      <imgdir name="1">
+        <uol name="weapon" value="../../swingPF/1/weapon"/>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="weapon" width="50" height="47">
+          <vector name="origin" x="25" y="23"/>
+          <imgdir name="map">
+            <vector name="hand" x="47" y="-35"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="1a142b12700a44c98f51a9a51e372ba1f840f7945e08f35ed5cec4d9da0c7850"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="3">
+        <uol name="weapon" value="../../stabT1/2/weapon"/>
+      </imgdir>
+    </imgdir>
+    <uol name="proneStab" value="../40/proneStab"/>
+    <uol name="prone" value="../40/prone"/>
+    <uol name="heal" value="../30/heal"/>
+    <uol name="jump" value="../40/jump"/>
+    <uol name="fly" value="../40/fly"/>
+    <uol name="sit" value="../30/sit"/>
+  </imgdir>
+  <imgdir name="44">
+    <uol name="walk1" value="../43/walk1"/>
+    <uol name="walk2" value="../43/walk2"/>
+    <uol name="stand1" value="../43/stand1"/>
+    <uol name="stand2" value="../43/stand2"/>
+    <uol name="alert" value="../43/alert"/>
+    <uol name="swingT2" value="../43/swingT2"/>
+    <uol name="swingP1" value="../43/swingP1"/>
+    <uol name="swingP2" value="../43/swingP2"/>
+    <uol name="swingPF" value="../43/swingPF"/>
+    <uol name="stabT1" value="../43/stabT1"/>
+    <uol name="stabT2" value="../43/stabT2"/>
+    <uol name="stabTF" value="../43/stabTF"/>
+    <uol name="proneStab" value="../43/proneStab"/>
+    <uol name="prone" value="../43/prone"/>
+    <uol name="fly" value="../43/fly"/>
+    <uol name="jump" value="../43/jump"/>
+    <uol name="sit" value="../43/sit"/>
+  </imgdir>
+  <imgdir name="45">
+    <uol name="walk1" value="../33/walk1"/>
+    <uol name="stand1" value="../33/stand1"/>
+    <uol name="alert" value="../33/alert"/>
+    <uol name="swingT1" value="../40/swingT1"/>
+    <uol name="swingT3" value="../40/swingT3"/>
+    <uol name="shoot1" value="../37/shoot1"/>
+    <uol name="shootF" value="../37/shootF"/>
+    <uol name="proneStab" value="../33/proneStab"/>
+    <uol name="prone" value="../33/prone"/>
+    <uol name="jump" value="../33/jump"/>
+    <uol name="fly" value="../33/fly"/>
+    <uol name="sit" value="../33/sit"/>
+  </imgdir>
+  <imgdir name="46">
+    <uol name="alert" value="../33/alert"/>
+    <uol name="walk2" value="../43/walk2"/>
+    <uol name="stand2" value="../43/stand2"/>
+    <imgdir name="shoot2">
+      <imgdir name="0">
+        <canvas name="weapon" width="45" height="37">
+          <vector name="origin" x="53" y="14"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+            <vector name="muzzle" x="-34" y="3"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="708103739f5083b490d28e261bb8c208afdc86e9ad450fdf0248ad06413bc61f"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="45" height="38">
+          <vector name="origin" x="52" y="15"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+            <vector name="muzzle" x="-33" y="4"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="68f9093365d62dbfb9fc04bf56436dfe75ded45c8fe3286f1b45f53bb33cad83"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="weapon" width="54" height="47">
+          <vector name="origin" x="66" y="18"/>
+          <imgdir name="map">
+            <vector name="hand" x="-20" y="0"/>
+            <vector name="muzzle" x="-23" y="15"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="3dfcbd2b4ae31c1d881053055ad8dc46c47054731ec86daf638a10c979e829c4"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="3">
+        <canvas name="weapon" width="49" height="47">
+          <vector name="origin" x="54" y="16"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="1"/>
+            <vector name="muzzle" x="-64" y="8"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="f80bdfe0504ed2e508dac08a89eb3a6c09bf71c31108d5ae91beeb5ed840da77"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="4">
+        <canvas name="weapon" width="84" height="49">
+          <vector name="origin" x="88" y="13"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+            <vector name="muzzle" x="-64" y="8"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="22dbe9056d4a8e3308e2abab4e9f7d6da1922b11a790cf8fc9329aa0ac2c171b"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <uol name="stabT1" value="../43/stabT1"/>
+    <uol name="swingT1" value="../45/swingT1"/>
+    <uol name="proneStab" value="../33/proneStab"/>
+    <uol name="prone" value="../33/prone"/>
+    <uol name="fly" value="../33/fly"/>
+    <uol name="jump" value="../33/jump"/>
+    <uol name="sit" value="../33/sit"/>
+  </imgdir>
+  <imgdir name="47">
+    <uol name="walk1" value="../33/walk1"/>
+    <uol name="stand1" value="../33/stand1"/>
+    <uol name="alert" value="../33/alert"/>
+    <uol name="swingO1" value="../33/swingO1"/>
+    <uol name="swingO2" value="../33/swingO2"/>
+    <uol name="swingO3" value="../33/swingO3"/>
+    <uol name="swingOF" value="../33/swingOF"/>
+    <uol name="stabO1" value="../33/stabO1"/>
+    <uol name="stabO2" value="../33/stabO2"/>
+    <uol name="stabOF" value="../33/stabOF"/>
+    <uol name="proneStab" value="../33/proneStab"/>
+    <uol name="prone" value="../33/prone"/>
+    <uol name="heal" value="../33/heal"/>
+    <uol name="jump" value="../33/jump"/>
+    <uol name="fly" value="../33/fly"/>
+    <uol name="sit" value="../33/sit"/>
+  </imgdir>
+  <imgdir name="58">
+    <uol name="walk1" value="../30/walk1"/>
+    <uol name="stand1" value="../30/stand1"/>
+    <uol name="alert" value="../30/alert"/>
+    <uol name="swingO1" value="../30/swingO1"/>
+    <uol name="swingO2" value="../30/swingO2"/>
+    <uol name="swingO3" value="../30/swingO3"/>
+    <uol name="swingOF" value="../30/swingOF"/>
+    <uol name="swingT2" value="../40/swingT2"/>
+    <uol name="swingP2" value="../43/swingP2"/>
+    <uol name="swingPF" value="../43/swingPF"/>
+    <uol name="stabO1" value="../30/stabO1"/>
+    <uol name="stabO2" value="../30/stabO2"/>
+    <uol name="stabOF" value="../30/stabOF"/>
+    <uol name="stabT1" value="../43/stabT1"/>
+    <uol name="stabT2" value="../43/stabT2"/>
+    <uol name="stabTF" value="../43/stabTF"/>
+    <uol name="proneStab" value="../30/proneStab"/>
+    <uol name="prone" value="../30/prone"/>
+    <uol name="heal" value="../30/heal"/>
+    <uol name="fly" value="../30/fly"/>
+    <uol name="jump" value="../30/jump"/>
+    <uol name="sit" value="../30/sit"/>
+  </imgdir>
+  <imgdir name="59">
+    <imgdir name="walk1">
+      <imgdir name="0">
+        <canvas name="weapon" width="69" height="46">
+          <vector name="origin" x="74" y="30"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="-1"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="a216a824a490953315f7736d15f3ed157309e65c62d14cc79a1c8521237beb7a"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="68" height="45">
+          <vector name="origin" x="64" y="31"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="77c980a1183350456374093b7bb2c0d218a159d34ca0ebb0a8508d3a834339d6"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="weapon" width="69" height="46">
+          <vector name="origin" x="74" y="30"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="81e3117bf03f259f2b70ec7388d7ab182c7ac1468fd9d0248ade5bed76bbff98"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="3">
+        <canvas name="weapon" width="70" height="45">
+          <vector name="origin" x="78" y="28"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="49fb4788dbbfa62b09035da3a1b1d09fe391ee26ceff4c209a2d10c21f713c17"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="stand1">
+      <imgdir name="0">
+        <canvas name="weapon" width="58" height="46">
+          <vector name="origin" x="63" y="31"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="887da8b8e1ee7c619638d676fc1484f8b2da3ab32a74d7186eeec089a8f6af36"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="58" height="46">
+          <vector name="origin" x="64" y="31"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="d77d0c4c09c63ccb56bb37ef85c22a64a7a6103cc3817b23e49574974265740d"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="weapon" width="58" height="46">
+          <vector name="origin" x="65" y="31"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="6070038a708955ce719effef78db0c883f25a29039a5b679cdcc3a75613f9518"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="alert">
+      <imgdir name="0">
+        <canvas name="weapon" width="56" height="45">
+          <vector name="origin" x="68" y="31"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="19e888cada0d5fd4a92e48c0d9c5a0063fcf3f18852953e4c68a02ae76633475"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="55" height="46">
+          <vector name="origin" x="66" y="32"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="b37f26f6ec7c2570a8c484b3c75aaba07ab6db2455a95455d444f7242c630029"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="weapon" width="54" height="47">
+          <vector name="origin" x="66" y="33"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="1b42d8d6c908a3f414e4b81ea387f980a1b3f16866e8b008cfa07a60430e1cc2"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="swingO1">
+      <imgdir name="0">
+        <canvas name="weapon" width="45" height="37">
+          <vector name="origin" x="39" y="21"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="f70ba13060e9b6dd10f79f2598fab92abb539679e60af297f6fba89f84f75dbf"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="45" height="47">
+          <vector name="origin" x="38" y="28"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="8da6e73dbe4ccef5e6533dd3824b17c2caec17ab331c4fc89fde29fb11b887ec"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="weapon" width="106" height="43">
+          <vector name="origin" x="113" y="7"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="7bf935117c4a0ab108410e113db6bb3bb0cef26018a25a6b90c08d26ab843a91"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="swingO2">
+      <imgdir name="0">
+        <canvas name="weapon" width="45" height="37">
+          <vector name="origin" x="33" y="1"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="708103739f5083b490d28e261bb8c208afdc86e9ad450fdf0248ad06413bc61f"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="50" height="48">
+          <vector name="origin" x="31" y="29"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="87de3398094891097ae9e55bbcdaa9b490bb041a0bbf1e3b9bb3403e65ad51fb"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="weapon" width="88" height="56">
+          <vector name="origin" x="107" y="28"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="d162d7a8020d75b3b37866fa4203e70ed225c889514ff6f349f685f9be5b63d8"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="swingO3">
+      <imgdir name="0">
+        <canvas name="weapon" width="45" height="37">
+          <vector name="origin" x="63" y="8"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+            <vector name="muzzle" x="-29" y="14"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="f70ba13060e9b6dd10f79f2598fab92abb539679e60af297f6fba89f84f75dbf"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="45" height="47">
+          <vector name="origin" x="26" y="27"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+            <vector name="muzzle" x="-36" y="-8"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="8da6e73dbe4ccef5e6533dd3824b17c2caec17ab331c4fc89fde29fb11b887ec"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="weapon" width="106" height="43">
+          <vector name="origin" x="94" y="26"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+            <vector name="muzzle" x="-47" y="-5"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="7bf935117c4a0ab108410e113db6bb3bb0cef26018a25a6b90c08d26ab843a91"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="swingOF">
+      <imgdir name="0">
+        <canvas name="weapon" width="45" height="37">
+          <vector name="origin" x="22" y="18"/>
+          <imgdir name="map">
+            <vector name="hand" x="44" y="-5"/>
+            <vector name="muzzle" x="-13" y="17"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="708103739f5083b490d28e261bb8c208afdc86e9ad450fdf0248ad06413bc61f"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="67" height="45">
+          <vector name="origin" x="33" y="22"/>
+          <imgdir name="map">
+            <vector name="hand" x="51" y="-6"/>
+            <vector name="muzzle" x="-7" y="15"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="06c85e03d482095e16d21ceb2dbf57b4b7284290dc7270745d5659b55de2d7f4"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="weapon" width="50" height="48">
+          <vector name="origin" x="25" y="24"/>
+          <imgdir name="map">
+            <vector name="hand" x="16" y="-7"/>
+            <vector name="muzzle" x="-10" y="13"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="87de3398094891097ae9e55bbcdaa9b490bb041a0bbf1e3b9bb3403e65ad51fb"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="3">
+        <canvas name="weapon" width="88" height="56">
+          <vector name="origin" x="105" y="16"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="-1"/>
+            <vector name="muzzle" x="-59" y="6"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="d162d7a8020d75b3b37866fa4203e70ed225c889514ff6f349f685f9be5b63d8"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="stabO1">
+      <imgdir name="0">
+        <canvas name="weapon" width="50" height="47">
+          <vector name="origin" x="67" y="33"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+            <vector name="muzzle" x="-28" y="-1"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="1a142b12700a44c98f51a9a51e372ba1f840f7945e08f35ed5cec4d9da0c7850"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="62" height="43">
+          <vector name="origin" x="42" y="21"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+            <vector name="muzzle" x="-39" y="-1"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="b58dbebe0077407fba34e7835342870a6a07596f1eb77c0b62773bb129c22e96"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="stabO2">
+      <imgdir name="0">
+        <canvas name="weapon" width="50" height="47">
+          <vector name="origin" x="65" y="15"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+            <vector name="muzzle" x="-26" y="18"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="ec37e20882975d9b211de27cc5a5a7117e8a3bbb452a257e30ab14861df05e24"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="80" height="46">
+          <vector name="origin" x="64" y="20"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+            <vector name="muzzle" x="-43" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="a6cac7c4a1ceb761c9ffbf4e46786064a0096faf4bf93d80bd8ba1b6234f404f"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="stabOF">
+      <imgdir name="0">
+        <canvas name="weapon" width="45" height="37">
+          <vector name="origin" x="62" y="23"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="708103739f5083b490d28e261bb8c208afdc86e9ad450fdf0248ad06413bc61f"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="54" height="47">
+          <vector name="origin" x="31" y="34"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="3dfcbd2b4ae31c1d881053055ad8dc46c47054731ec86daf638a10c979e829c4"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="2">
+        <canvas name="weapon" width="104" height="49">
+          <vector name="origin" x="73" y="35"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="acf27af2fc6b30050234420290f3f31edf3dcf7de3c24ad8e027acd528cde20d"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="proneStab">
+      <imgdir name="0">
+        <canvas name="weapon" width="56" height="32">
+          <vector name="origin" x="60" y="27"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="8d5fdf171447e17fbb8b8f693539060b339cfd18b1e9d58ff222d297dcfe6731"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="59" height="32">
+          <vector name="origin" x="47" y="28"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="dc7307c877be146674a980b4aad3d560258cd1216f19fe24223105874629ef94"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="prone">
+      <imgdir name="0">
+        <uol name="weapon" value="../../proneStab/0/weapon"/>
+      </imgdir>
+    </imgdir>
+    <imgdir name="heal">
+      <imgdir name="0">
+        <uol name="weapon" value="../../alert/1/weapon"/>
+      </imgdir>
+      <imgdir name="1">
+        <uol name="weapon" value="../../swingO2/1/weapon"/>
+      </imgdir>
+      <imgdir name="2">
+        <uol name="weapon" value="../../swingO2/0/weapon"/>
+      </imgdir>
+    </imgdir>
+    <imgdir name="jump">
+      <imgdir name="0">
+        <canvas name="weapon" width="68" height="47">
+          <vector name="origin" x="60" y="26"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="4a0e82834a89b90cb304488291ea6f8981499f83c7717b49ebd1fe33b2e5e1bb"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="fly">
+      <imgdir name="0">
+        <canvas name="weapon" width="67" height="45">
+          <vector name="origin" x="60" y="19"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="c17f58e20d7a2e9f9be8f2e8d548f7d78f122d840cb686cbebc14c0b65193294"/>
+        </canvas>
+      </imgdir>
+      <imgdir name="1">
+        <canvas name="weapon" width="71" height="45">
+          <vector name="origin" x="62" y="20"/>
+          <imgdir name="map">
+            <vector name="hand" x="0" y="0"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="84d1cde6c3a180d3d0b39ed408812a36aa2167f30aaf9830d58fd1a12259a380"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <imgdir name="sit">
+      <imgdir name="0">
+        <canvas name="weapon" width="47" height="47">
+          <vector name="origin" x="57" y="24"/>
+          <imgdir name="map">
+            <vector name="navel" x="-3" y="9"/>
+          </imgdir>
+          <string name="z" value="weaponBelowBody"/>
+          <string name="_hash" value="7eb8d05a3abbfa7193423ec56709715bc7cd96fa191986d65fe574fdc6da5367"/>
+        </canvas>
+      </imgdir>
+    </imgdir>
+    <uol name="swingT1" value="../40/swingT1"/>
+    <uol name="swingT3" value="../40/swingT3"/>
+    <uol name="swingTF" value="../40/swingTF"/>
+    <uol name="stabTF" value="../43/stabTF"/>
+    <uol name="shoot1" value="../37/shoot1"/>
+    <uol name="shootF" value="../37/shootF"/>
+    <uol name="swingPF" value="../33/swingPF"/>
+  </imgdir>
+  <uol name="29" value="30"/>
+  <uol name="213" value="30"/>
+  <uol name="214" value="30"/>
+  <imgdir name="404">
+    <uol name="walk1" value="../30/walk1"/>
+    <uol name="stand1" value="../30/stand1"/>
+    <uol name="alert" value="../30/alert"/>
+    <uol name="swingO1" value="../30/swingO1"/>
+    <uol name="swingO2" value="../30/swingO2"/>
+    <uol name="swingO3" value="../30/swingO3"/>
+    <uol name="swingOF" value="../30/swingOF"/>
+    <uol name="stabO1" value="../30/stabO1"/>
+    <uol name="stabO2" value="../30/stabO2"/>
+    <uol name="stabT1" value="../43/stabT1"/>
+    <uol name="proneStab" value="../30/proneStab"/>
+    <uol name="prone" value="../30/prone"/>
+    <uol name="jump" value="../30/jump"/>
+    <uol name="fly" value="../30/fly"/>
+    <uol name="stabOF" value="../30/stabOF"/>
+    <uol name="swingPF" value="../43/swingPF"/>
+    <uol name="swingTF" value="../40/swingTF"/>
+  </imgdir>
+  <imgdir name="54">
+    <uol name="walk1" value="../30/walk1"/>
+    <uol name="stand1" value="../30/stand1"/>
+    <uol name="alert" value="../30/alert"/>
+    <uol name="swingO1" value="../30/swingO1"/>
+    <uol name="swingO2" value="../30/swingO2"/>
+    <uol name="swingO3" value="../30/swingO3"/>
+    <uol name="swingOF" value="../30/swingOF"/>
+    <uol name="stabO1" value="../30/stabO1"/>
+    <uol name="stabO2" value="../30/stabO2"/>
+    <uol name="stabOF" value="../30/stabOF"/>
+    <uol name="proneStab" value="../30/proneStab"/>
+    <uol name="prone" value="../30/prone"/>
+    <uol name="heal" value="../30/heal"/>
+    <uol name="fly" value="../30/fly"/>
+    <uol name="jump" value="../30/jump"/>
+  </imgdir>
+  <uol name="26" value="30"/>
+  <uol name="254" value="30"/>
+  <uol name="21" value="30"/>
+  <uol name="22" value="30"/>
+  <uol name="23" value="30"/>
+  <uol name="24" value="30"/>
+  <uol name="25" value="30"/>
+  <uol name="27" value="30"/>
+  <uol name="28" value="30"/>
+  <uol name="34" value="30"/>
+  <uol name="35" value="30"/>
+  <uol name="36" value="30"/>
+  <uol name="39" value="30"/>
+  <uol name="48" value="30"/>
+  <uol name="49" value="30"/>
+  <uol name="50" value="30"/>
+  <uol name="51" value="30"/>
+  <uol name="52" value="30"/>
+  <uol name="53" value="30"/>
+  <uol name="55" value="30"/>
+  <uol name="56" value="30"/>
+  <uol name="57" value="30"/>
+</imgdir>

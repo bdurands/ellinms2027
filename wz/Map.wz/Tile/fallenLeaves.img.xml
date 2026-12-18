@@ -46,30 +46,30 @@
       <imgdir name="map">
       </imgdir>
       <int name="z" value="-3"/>
-      <extended name="foothold">
+      <convex name="foothold">
         <vector name="foothold" x="0" y="-32"/>
         <vector name="foothold" x="90" y="-32"/>
-      </extended>
+      </convex>
     </canvas>
     <canvas name="1" width="90" height="37">
       <vector name="origin" x="0" y="37"/>
       <imgdir name="map">
       </imgdir>
       <int name="z" value="-3"/>
-      <extended name="foothold">
+      <convex name="foothold">
         <vector name="foothold" x="0" y="-32"/>
         <vector name="foothold" x="90" y="-32"/>
-      </extended>
+      </convex>
     </canvas>
     <canvas name="2" width="90" height="37">
       <vector name="origin" x="0" y="37"/>
       <imgdir name="map">
       </imgdir>
       <int name="z" value="-3"/>
-      <extended name="foothold">
+      <convex name="foothold">
         <vector name="foothold" x="0" y="-32"/>
         <vector name="foothold" x="90" y="-32"/>
-      </extended>
+      </convex>
     </canvas>
   </imgdir>
   <imgdir name="enH1">
@@ -98,20 +98,20 @@
       <imgdir name="map">
       </imgdir>
       <int name="z" value="-2"/>
-      <extended name="foothold">
+      <convex name="foothold">
         <vector name="foothold" x="-33" y="60"/>
         <vector name="foothold" x="-33" y="0"/>
-      </extended>
+      </convex>
     </canvas>
     <canvas name="1" width="29" height="60">
       <vector name="origin" x="29" y="0"/>
       <imgdir name="map">
       </imgdir>
       <int name="z" value="-2"/>
-      <extended name="foothold">
+      <convex name="foothold">
         <vector name="foothold" x="-33" y="60"/>
         <vector name="foothold" x="-33" y="0"/>
-      </extended>
+      </convex>
     </canvas>
   </imgdir>
   <imgdir name="enV1">
@@ -120,20 +120,20 @@
       <imgdir name="map">
       </imgdir>
       <int name="z" value="-2"/>
-      <extended name="foothold">
+      <convex name="foothold">
         <vector name="foothold" x="33" y="0"/>
         <vector name="foothold" x="33" y="60"/>
-      </extended>
+      </convex>
     </canvas>
     <canvas name="1" width="33" height="60">
       <vector name="origin" x="0" y="0"/>
       <imgdir name="map">
       </imgdir>
       <int name="z" value="-2"/>
-      <extended name="foothold">
+      <convex name="foothold">
         <vector name="foothold" x="33" y="0"/>
         <vector name="foothold" x="33" y="60"/>
-      </extended>
+      </convex>
     </canvas>
   </imgdir>
   <imgdir name="edU">
@@ -142,24 +142,24 @@
       <imgdir name="map">
       </imgdir>
       <int name="z" value="-4"/>
-      <extended name="foothold">
+      <convex name="foothold">
         <vector name="foothold" x="-33" y="0"/>
         <vector name="foothold" x="-33" y="-32"/>
         <vector name="foothold" x="33" y="-32"/>
         <vector name="foothold" x="33" y="0"/>
-      </extended>
+      </convex>
     </canvas>
     <canvas name="1" width="61" height="36">
       <vector name="origin" x="30" y="36"/>
       <imgdir name="map">
       </imgdir>
       <int name="z" value="-4"/>
-      <extended name="foothold">
+      <convex name="foothold">
         <vector name="foothold" x="-33" y="0"/>
         <vector name="foothold" x="-33" y="-32"/>
         <vector name="foothold" x="33" y="-32"/>
         <vector name="foothold" x="33" y="0"/>
-      </extended>
+      </convex>
     </canvas>
   </imgdir>
   <imgdir name="edD">
@@ -182,10 +182,10 @@
       <imgdir name="map">
       </imgdir>
       <int name="z" value="-3"/>
-      <extended name="foothold">
+      <convex name="foothold">
         <vector name="foothold" x="-90" y="-32"/>
         <vector name="foothold" x="0" y="-92"/>
-      </extended>
+      </convex>
     </canvas>
   </imgdir>
   <imgdir name="slRU">
@@ -194,10 +194,10 @@
       <imgdir name="map">
       </imgdir>
       <int name="z" value="-3"/>
-      <extended name="foothold">
+      <convex name="foothold">
         <vector name="foothold" x="0" y="-92"/>
         <vector name="foothold" x="90" y="-32"/>
-      </extended>
+      </convex>
     </canvas>
   </imgdir>
   <imgdir name="slLD">

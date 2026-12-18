@@ -6993,7 +6993,7 @@
     <int name="town" value="0"/>
     <int name="returnMap" value="100000000"/>
     <int name="forcedReturn" value="100000000"/>
-    <float name="mobRate" value="1.6"/>
+    <float name="mobRate" value="1.6000001"/>
     <string name="bgm" value="Bgm00/FloralLife"/>
     <string name="mapMark" value="Quest"/>
     <int name="hideMinimap" value="0"/>
@@ -12246,8 +12246,7 @@
     </imgdir>
   </imgdir>
   <imgdir name="miniMap">
-    <canvas name="canvas" width="238" height="108">
-    </canvas>
+    <canvas name="canvas" width="238" height="108"/>
     <int name="width" value="3823"/>
     <int name="height" value="1731"/>
     <int name="centerX" value="1673"/>

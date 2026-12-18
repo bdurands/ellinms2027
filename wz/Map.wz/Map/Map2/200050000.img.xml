@@ -4,7 +4,7 @@
     <int name="version" value="10"/>
     <int name="cloud" value="0"/>
     <int name="town" value="0"/>
-    <float name="mobRate" value="1.9"/>
+    <float name="mobRate" value="1.9000002"/>
     <string name="bgm" value="Bgm04/Shinin&apos;Harbor"/>
     <int name="returnMap" value="200000000"/>
     <string name="mapMark" value="Orbis"/>
@@ -6659,8 +6659,7 @@
     </imgdir>
   </imgdir>
   <imgdir name="miniMap">
-    <canvas name="canvas" width="132" height="131">
-    </canvas>
+    <canvas name="canvas" width="132" height="131"/>
     <int name="width" value="2127"/>
     <int name="height" value="2103"/>
     <int name="centerX" value="1220"/>

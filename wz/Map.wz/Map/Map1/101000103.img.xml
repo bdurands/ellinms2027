@@ -5,7 +5,7 @@
     <int name="cloud" value="0"/>
     <int name="town" value="1"/>
     <int name="returnMap" value="101000000"/>
-    <float name="mobRate" value="1.599998"/>
+    <float name="mobRate" value="1.5999984"/>
     <string name="bgm" value="Bgm01/MoonlightShadow"/>
     <string name="mapDesc" value=""/>
     <int name="hideMinimap" value="0"/>
@@ -4153,8 +4153,7 @@
   <imgdir name="ladderRope">
   </imgdir>
   <imgdir name="miniMap">
-    <canvas name="canvas" width="126" height="140">
-    </canvas>
+    <canvas name="canvas" width="126" height="140"/>
     <int name="width" value="2024"/>
     <int name="height" value="2245"/>
     <int name="centerX" value="698"/>

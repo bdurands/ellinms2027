@@ -3732,7 +3732,7 @@
     <int name="town" value="0"/>
     <int name="returnMap" value="922010000"/>
     <int name="forcedReturn" value="922010000"/>
-    <float name="mobRate" value="4.999998"/>
+    <float name="mobRate" value="4.9999976"/>
     <string name="bgm" value="Bgm07/Fantasia"/>
     <string name="mapMark" value="AbandonTower"/>
     <int name="hideMinimap" value="0"/>
@@ -7198,8 +7198,7 @@
     </imgdir>
   </imgdir>
   <imgdir name="miniMap">
-    <canvas name="canvas" width="49" height="330">
-    </canvas>
+    <canvas name="canvas" width="49" height="330"/>
     <int name="width" value="786"/>
     <int name="height" value="5282"/>
     <int name="centerX" value="394"/>

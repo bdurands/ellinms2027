@@ -7,19 +7,19 @@
           <vector name="origin" x="355" y="181"/>
           <int name="z" value="0"/>
           <imgdir name="foothold">
-            <extended name="0">
+            <convex name="0">
               <vector name="0" x="-354" y="-174"/>
               <vector name="0" x="342" y="-174"/>
-            </extended>
-            <extended name="1">
+            </convex>
+            <convex name="1">
               <vector name="1" x="-158" y="8"/>
               <vector name="1" x="-6" y="8"/>
-            </extended>
-            <extended name="2">
+            </convex>
+            <convex name="2">
               <vector name="2" x="122" y="77"/>
               <vector name="2" x="201" y="77"/>
-            </extended>
-            <extended name="3">
+            </convex>
+            <convex name="3">
               <vector name="3" x="52" y="-59"/>
               <vector name="3" x="66" y="-62"/>
               <vector name="3" x="84" y="-61"/>
@@ -28,8 +28,8 @@
               <vector name="3" x="128" y="-62"/>
               <vector name="3" x="138" y="-60"/>
               <vector name="3" x="175" y="-60"/>
-            </extended>
-            <extended name="4">
+            </convex>
+            <convex name="4">
               <vector name="4" x="193" y="-114"/>
               <vector name="4" x="204" y="-118"/>
               <vector name="4" x="223" y="-116"/>
@@ -37,7 +37,7 @@
               <vector name="4" x="284" y="-117"/>
               <vector name="4" x="298" y="-115"/>
               <vector name="4" x="311" y="-110"/>
-            </extended>
+            </convex>
           </imgdir>
         </canvas>
       </imgdir>
@@ -46,24 +46,24 @@
           <vector name="origin" x="275" y="108"/>
           <int name="z" value="0"/>
           <imgdir name="foothold">
-            <extended name="0">
+            <convex name="0">
               <vector name="0" x="-209" y="29"/>
               <vector name="0" x="-90" y="28"/>
-            </extended>
-            <extended name="1">
+            </convex>
+            <convex name="1">
               <vector name="1" x="-171" y="-38"/>
               <vector name="1" x="-54" y="-40"/>
-            </extended>
-            <extended name="2">
+            </convex>
+            <convex name="2">
               <vector name="2" x="-18" y="-8"/>
               <vector name="2" x="257" y="-8"/>
               <vector name="2" x="257" y="-246"/>
-            </extended>
-            <extended name="3">
+            </convex>
+            <convex name="3">
               <vector name="3" x="-160" y="-92"/>
               <vector name="3" x="-10" y="-99"/>
               <vector name="3" x="43" y="-54"/>
-            </extended>
+            </convex>
           </imgdir>
         </canvas>
       </imgdir>
@@ -71,10 +71,10 @@
         <canvas name="0" width="226" height="309">
           <vector name="origin" x="113" y="154"/>
           <int name="z" value="0"/>
-          <extended name="foothold">
+          <convex name="foothold">
             <vector name="foothold" x="-90" y="-138"/>
             <vector name="foothold" x="91" y="-138"/>
-          </extended>
+          </convex>
         </canvas>
       </imgdir>
       <imgdir name="3">

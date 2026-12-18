@@ -1480,7 +1480,7 @@
     <int name="town" value="0"/>
     <int name="returnMap" value="211000000"/>
     <int name="forcedReturn" value="211040200"/>
-    <float name="mobRate" value="0.8"/>
+    <float name="mobRate" value="0.79999995"/>
     <string name="bgm" value="Bgm04/WarmRegard"/>
     <string name="mapMark" value="Quest"/>
     <int name="hideMinimap" value="0"/>
@@ -2262,8 +2262,7 @@
     </imgdir>
   </imgdir>
   <imgdir name="miniMap">
-    <canvas name="canvas" width="73" height="106">
-    </canvas>
+    <canvas name="canvas" width="73" height="106"/>
     <int name="width" value="1180"/>
     <int name="height" value="1711"/>
     <int name="centerX" value="455"/>
