@@ -137,6 +137,8 @@ public class ServerConfig {
 
     public double EQUIP_EXP_RATE;
     public double PQ_BONUS_EXP_RATE;
+    public double MOB_EXP_RATE;
+    public int MOB_EXP_RATE_THRESHOLD;
 
     public byte EXP_SPLIT_LEVEL_INTERVAL;
     public byte EXP_SPLIT_LEECH_INTERVAL;
@@ -299,4 +301,7 @@ public class ServerConfig {
 
     //Custom NPC overrides. List of NPC IDs.
     public Map<String, String> NPCS_SCRIPTABLE = new HashMap<>();
+
+    //Per-mob EXP rate overrides (mobId -> multiplier, replaces MOB_EXP_RATE).
+    public Map<String, String> MOB_EXP_OVERRIDES = new HashMap<>();
 }

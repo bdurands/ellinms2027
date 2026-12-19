@@ -636,7 +636,7 @@ public class Monster extends AbstractLoadedLife {
         }
 
         long totalDamage = maxHpPlusHeal.get();
-        int mobExp = getExp();
+        int mobExp = getAdjustedExp();
         float expPerDmg = ((float) mobExp) / totalDamage;
 
         Map<Integer, Float> personalRatio = new HashMap<>();
@@ -713,6 +713,38 @@ public class Monster extends AbstractLoadedLife {
         }
 
         return multiplier;
+    }
+
+    /**
+     * Base EXP del monstruo con MOB_EXP_OVERRIDES o MOB_EXP_RATE aplicado.
+     * Si el mob esta en MOB_EXP_OVERRIDES usa ese multiplicador; si no, aplica MOB_EXP_RATE
+     * solo cuando la EXP base es mayor que MOB_EXP_RATE_THRESHOLD. Redondea hacia abajo a entero.
+     */
+    private int getAdjustedExp() {
+        int baseExp = getExp();
+        if (baseExp <= 0) {
+            return baseExp;
+        }
+        double rate = YamlConfig.config.server.MOB_EXP_RATE;
+        boolean isOverride = false;
+        Map<String, String> overrides = YamlConfig.config.server.MOB_EXP_OVERRIDES;
+        if (overrides != null) {
+            String custom = overrides.get(String.valueOf(getId()));
+            if (custom != null) {
+                try {
+                    rate = Double.parseDouble(custom.trim());
+                    isOverride = true;
+                } catch (NumberFormatException ignored) {
+                }
+            }
+        }
+        if (rate <= 0 || rate == 1.0) {
+            return baseExp;
+        }
+        if (!isOverride && baseExp <= YamlConfig.config.server.MOB_EXP_RATE_THRESHOLD) {
+            return baseExp;
+        }
+        return Math.max(1, (int) Math.floor(baseExp * rate));
     }
 
     private static int expValueToInteger(double exp) {

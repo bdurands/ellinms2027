@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Cosmic v83 - Monstruos, EXP y Drops</title>
+<style>
+  :root { --bg:#14161a; --panel:#1d2026; --line:#2c313a; --txt:#e6e6e6; --mut:#9aa3ad; --acc:#f0a830; --boss:#e0565b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:13px/1.4 Segoe UI, sans-serif; background:var(--bg); color:var(--txt); }
+  header { padding:12px 16px; background:var(--panel); border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  header h1 { font-size:16px; margin:0 12px 0 0; color:var(--acc); }
+  label { color:var(--mut); display:flex; gap:6px; align-items:center; }
+  input { background:#0f1115; color:var(--txt); border:1px solid var(--line); border-radius:4px; padding:5px 7px; }
+  input[type=number] { width:70px; }
+  .tabs button { background:none; border:1px solid var(--line); color:var(--mut); padding:5px 12px; border-radius:4px; cursor:pointer; }
+  .tabs button.on { color:var(--acc); border-color:var(--acc); }
+  main { display:grid; grid-template-columns: 1fr 460px; height:calc(100vh - 60px); }
+  .scroll { overflow:auto; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { padding:5px 8px; border-bottom:1px solid var(--line); text-align:left; white-space:nowrap; }
+  th { position:sticky; top:0; background:var(--panel); cursor:pointer; user-select:none; color:var(--mut); }
+  th:hover { color:var(--acc); }
+  td.n { text-align:right; font-variant-numeric:tabular-nums; }
+  tr.row:hover { background:#232730; cursor:pointer; }
+  tr.sel { background:#2b2f3a !important; }
+  .boss { color:var(--boss); font-weight:600; }
+  aside { border-left:1px solid var(--line); background:var(--panel); }
+  aside .hd { padding:12px; border-bottom:1px solid var(--line); }
+  aside h2 { margin:0 0 4px; font-size:15px; }
+  .mut { color:var(--mut); }
+  .q { color:#7fb4ff; font-size:11px; }
+  .note { padding:12px; color:var(--mut); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Cosmic v83 · Monstruos & Drops</h1>
+  <div class="tabs"><button id="tMobs" class="on">Monstruos</button> <button id="tItems">Buscar item</button></div>
+  <label>Buscar <input id="q" placeholder="nombre o id" style="width:180px"></label>
+  <label>Nivel <input id="lmin" type="number" value="0"> – <input id="lmax" type="number" value="250"></label>
+  <label><input id="onlyBoss" type="checkbox"> Solo bosses</label>
+  <label>EXP rate <input id="exr" type="number" value="1" step="0.1"></label>
+  <label>Drop rate <input id="drr" type="number" value="1" step="0.1"></label>
+  <label>Boss drop rate <input id="bdr" type="number" value="1" step="0.1"></label>
+  <span class="mut" id="mobrate"></span>
+  <span class="mut" id="count"></span>
+</header>
+<main>
+  <div class="scroll"><table id="tbl"></table></div>
+  <aside class="scroll" id="side"><div class="note">Haz clic en un monstruo (o item) para ver el detalle.<br><br>
+    <b>Cómo leer:</b> la probabilidad en la DB es sobre 1.000.000. La columna “% efectivo” aplica el drop rate que pongas arriba
+    (el servidor multiplica <code>chance × rate</code>, tope 100%). Las EXP efectivas = exp base × EXP rate (sin contar party, cupones, Holy Symbol, etc.).</div></aside>
+</main>
+<script>
+const DATA = /*__DATA__*/null;
+const mobs = DATA.mobs, drops = DATA.drops, glob = DATA.global;
+const mobById = Object.fromEntries(mobs.map(m => [m.id, m]));
+const dropsByMob = {}; drops.forEach(d => (dropsByMob[d.dropper] ||= []).push(d));
+const $ = id => document.getElementById(id);
+const fmt = n => Number(n).toLocaleString('es');
+let mode = 'mobs', sortKey = 'level', sortDir = 1, selected = null;
+
+function rateFor(mobId){ const m = mobById[mobId]; return m && m.boss ? +$('bdr').value || 1 : +$('drr').value || 1; }
+function pct(chance, rate){ return Math.min(100, chance * rate / 10000); }
+function pctStr(p){ return p >= 1 ? p.toFixed(2)+'%' : p.toFixed(4)+'%'; }
+function oneIn(p){ return p > 0 ? '1 en ' + fmt(Math.round(100/p)) : '-'; }
+
+function renderMobs(){
+  const q = $('q').value.trim().toLowerCase(), lmin = +$('lmin').value, lmax = +$('lmax').value, ob = $('onlyBoss').checked, er = +$('exr').value || 1;
+  let rows = mobs.filter(m => m.level >= lmin && m.level <= lmax && (!ob || m.boss) &&
+      (!q || m.name.toLowerCase().includes(q) || String(m.id).includes(q)));
+  rows.sort((a,b) => (a[sortKey] > b[sortKey] ? 1 : a[sortKey] < b[sortKey] ? -1 : 0) * sortDir);
+  $('count').textContent = rows.length + ' monstruos';
+  const cols = [['id','ID'],['name','Nombre'],['level','Nv'],['hp','HP'],['exp','EXP base'],['exp_adj','EXP ajustada'],['expr','EXP final × rate'],['exp_per_hp','EXP/HP'],['drops','Drops']];
+  $('tbl').innerHTML = '<tr>' + cols.map(([k,t]) => `<th data-k="${k==='expr'?'exp':k}">${t}${sortKey===(k==='expr'?'exp':k)?(sortDir>0?' ▲':' ▼'):''}</th>`).join('') + '</tr>' +
+    rows.map(m => `<tr class="row${selected===m.id?' sel':''}" data-id="${m.id}"><td class="n">${m.id}</td><td class="${m.boss?'boss':''}">${m.name||'<span class=mut>(sin nombre)</span>'}${m.boss?' ★':''}</td>
+      <td class="n">${m.level}</td><td class="n">${fmt(m.hp)}</td><td class="n">${fmt(m.exp)}</td><td class="n">${m.exp_adj!==m.exp?'<b>'+fmt(m.exp_adj)+'</b>':fmt(m.exp_adj)}</td><td class="n">${fmt(Math.floor(m.exp_adj*er))}</td><td class="n">${m.exp_per_hp}</td><td class="n">${m.drops}</td></tr>`).join('');
+}
+
+function showMob(id){
+  selected = id; const m = mobById[id] || {id, name:'', level:'?', hp:0, exp:0}; const r = rateFor(id), er = +$('exr').value || 1;
+  const list = (dropsByMob[id] || []).slice().sort((a,b) => b.chance - a.chance);
+  $('side').innerHTML = `<div class="hd"><h2 class="${m.boss?'boss':''}">${m.name || '(sin nombre)'} <span class="mut">#${id}</span></h2>
+    <div class="mut">Nv ${m.level} · HP ${fmt(m.hp)} · EXP ${fmt(m.exp)} → ajustada ${fmt(m.exp_adj ?? m.exp)} (×${er} = ${fmt(Math.floor((m.exp_adj ?? m.exp)*er))}) · ${m.boss?'BOSS · boss drop rate ':'drop rate '}×${r}</div></div>
+    <table><tr><th>Item</th><th>Cant.</th><th>% base</th><th>% efectivo</th><th>Aprox.</th></tr>` +
+    list.map(d => { const p = pct(d.chance, r); return `<tr><td>${d.item_name} <span class="mut">#${d.item}</span>${d.quest?` <span class="q">quest ${d.quest}</span>`:''}</td>
+      <td class="n">${d.min===d.max?d.min:d.min+'-'+d.max}</td><td class="n">${pctStr(d.chance/10000)}</td><td class="n">${pctStr(p)}</td><td class="n mut">${oneIn(p)}</td></tr>`; }).join('') +
+    `</table><div class="note"><b>Drops globales</b> (cualquier monstruo, se suman a los de arriba):<br>` +
+    glob.map(g => `${g.item_name} #${g.item}: ${pctStr(pct(g.chance, r))}`).join('<br>') + `</div>`;
+  render();
+}
+
+function renderItems(){
+  const q = $('q').value.trim().toLowerCase();
+  const agg = {};
+  drops.forEach(d => { if (!q || d.item_name.toLowerCase().includes(q) || String(d.item).includes(q)) (agg[d.item] ||= {item:d.item, name:d.item_name, n:0}).n++; });
+  const rows = Object.values(agg).sort((a,b) => a.name.localeCompare(b.name)).slice(0, 1500);
+  $('count').textContent = rows.length + ' items' + (rows.length===1500?' (mostrando 1500, filtra más)':'');
+  $('tbl').innerHTML = '<tr><th>ID</th><th>Item</th><th>Lo dropean</th></tr>' +
+    rows.map(r => `<tr class="row${selected===r.item?' sel':''}" data-item="${r.item}"><td class="n">${r.item}</td><td>${r.name}</td><td class="n">${r.n} monstruos</td></tr>`).join('');
+}
+
+function showItem(item){
+  selected = item;
+  const list = drops.filter(d => d.item === item).map(d => ({...d, m: mobById[d.dropper] || {name:'', level:0, boss:0}}))
+    .sort((a,b) => b.chance - a.chance);
+  const name = list[0] ? list[0].item_name : '#'+item;
+  $('side').innerHTML = `<div class="hd"><h2>${name} <span class="mut">#${item}</span></h2><div class="mut">Monstruos que lo dropean</div></div>
+    <table><tr><th>Monstruo</th><th>Nv</th><th>Cant.</th><th>% efectivo</th><th>Aprox.</th></tr>` +
+    list.map(d => { const p = pct(d.chance, rateFor(d.dropper)); return `<tr class="row" data-goto="${d.dropper}"><td class="${d.m.boss?'boss':''}">${d.m.name||'(sin nombre)'} <span class="mut">#${d.dropper}</span></td>
+      <td class="n">${d.m.level}</td><td class="n">${d.min===d.max?d.min:d.min+'-'+d.max}</td><td class="n">${pctStr(p)}</td><td class="n mut">${oneIn(p)}</td></tr>`; }).join('') + '</table>';
+  render();
+}
+
+function render(){ mode === 'mobs' ? renderMobs() : renderItems(); }
+
+$('tbl').addEventListener('click', e => {
+  const th = e.target.closest('th[data-k]');
+  if (th) { const k = th.dataset.k; sortDir = sortKey === k ? -sortDir : 1; sortKey = k; return render(); }
+  const tr = e.target.closest('tr.row'); if (!tr) return;
+  tr.dataset.id ? showMob(+tr.dataset.id) : showItem(+tr.dataset.item);
+});
+$('side').addEventListener('click', e => { const tr = e.target.closest('tr[data-goto]'); if (tr) { setMode('mobs'); showMob(+tr.dataset.goto); } });
+function setMode(m){ mode = m; selected = null; $('tMobs').classList.toggle('on', m==='mobs'); $('tItems').classList.toggle('on', m==='items'); render(); }
+$('tMobs').onclick = () => setMode('mobs'); $('tItems').onclick = () => setMode('items');
+['q','lmin','lmax','onlyBoss','exr','drr','bdr'].forEach(id => $(id).addEventListener('input', () => {
+  render(); if (selected !== null && ['exr','drr','bdr'].includes(id)) mode==='mobs' ? showMob(selected) : showItem(selected);
+}));
+$('mobrate').textContent = `MOB_EXP_RATE ${DATA.mob_exp_rate} (EXP > ${DATA.mob_exp_threshold}) ·`;
+render();
+</script>
+</body>
+</html>

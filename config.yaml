@@ -289,6 +289,8 @@ server:
 
     EQUIP_EXP_RATE: 1.0                  #Rate for equipment exp gain, grows linearly. Set 1.0 for default (about 100~200 same-level range mobs killed to pass equip from level 1 to 2).
     PQ_BONUS_EXP_RATE: 0.5               #Rate for the PQ exp reward.
+    MOB_EXP_RATE: 0.85                   #Multiplier for mob base EXP (1.0 = vanilla). Result is floored to an integer. Stacks with exp_rate.
+    MOB_EXP_RATE_THRESHOLD: 100          #MOB_EXP_RATE only applies to mobs whose base EXP is greater than this value.
 
     EXP_SPLIT_LEVEL_INTERVAL: 5            #Non-contributing players must be within N level between the mob to receive EXP.
     EXP_SPLIT_LEECH_INTERVAL: 5            #Non-contributing players must be within N level between any contributing party member to receive EXP.
@@ -453,3 +455,35 @@ server:
     NPCS_SCRIPTABLE:
       #9200000: Talk to Cody # Cody
       9001105: Rescue Gaga!  # Grandpa moon bunny
+
+    #Per-mob base EXP multipliers (replaces MOB_EXP_RATE for these mob IDs, floored to integer).
+    MOB_EXP_OVERRIDES:
+      #Taipei 101 (CDs)
+      4300009: 0.70  # Latest Hits Compilation (130 -> 91)
+      4300010: 0.70  # Greatest Oldies (133 -> 93)
+      4300014: 0.70  # Greatest Oldies (150 -> 105)
+      #Singapore (Ghost Ship & MP3)
+      9420509: 0.75  # Pac Pinky (200 -> 150)
+      9420511: 0.75  # Selkie Jr. (220 -> 165)
+      9420510: 0.70  # Slimy (250 -> 175)
+      9420512: 0.75  # Mr. Anchor (275 -> 206)
+      #NLC / Masteria
+      9400561: 0.65  # Voodoo (335 -> 217)
+      9400562: 0.65  # Hoodoo (335 -> 217)
+      9400576: 0.65  # Windraider (800 -> 520)
+      9400545: 0.70  # Wolf Spider (1200 -> 840)
+      #Singapore (Ulu City)
+      9420514: 0.70  # Berserkie (1450 -> 1015)
+      9420515: 0.70  # Veetron (1900 -> 1330)
+      9420516: 0.65  # Slygie (2500 -> 1625)
+      9420517: 0.60  # Petrifighter (4550 -> 2730)
+      #Malaysia (Spooky World)
+      9420540: 0.60  # Gallopera (2500 -> 1500)
+      #Leafre (Skeles)
+      8190003: 0.70  # Skelegon (4500 -> 3150)
+      8190004: 0.70  # Skelosaurus (4750 -> 3325)
+      #Field Bosses (Channel-hopping / Leeching)
+      9400549: 0.55  # Headless Horseman (300000 -> 165000)
+      9400575: 0.55  # Bigfoot (2660000 -> 1463000)
+      9400121: 0.65  # Female Boss / Anego (3900000 -> 2535000)
+      9400300: 0.55  # The Boss (17500000 -> 9625000)
