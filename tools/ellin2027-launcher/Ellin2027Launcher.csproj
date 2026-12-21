@@ -9,8 +9,9 @@
     <AssemblyName>Ellin2027Launcher</AssemblyName>
     <RootNamespace>Ellin2027Launcher</RootNamespace>
 
-    <!-- Autoempaquetado en un solo .exe sin requerir .NET instalado -->
-    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <!-- Autoempaquetado en un solo .exe (x86 para inyectar Kaentake.dll en MapleStory.exe) -->
+    <RuntimeIdentifier>win-x86</RuntimeIdentifier>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
     <SelfContained>true</SelfContained>
     <PublishSingleFile>true</PublishSingleFile>
     <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>

@@ -1,6 +1,6 @@
 #pragma once
 
-#define CONSTANTS_WINDOW_NAME "Kaentake"
+#define CONSTANTS_WINDOW_NAME "EllinMS 2027"
 #define CONSTANTS_DLL_NAME    "Kaentake.dll"
 #define CONSTANTS_CONFIG_NAME "config.ini"
 

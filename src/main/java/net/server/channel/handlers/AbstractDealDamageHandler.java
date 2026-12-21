@@ -832,6 +832,11 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
 
             for (int j = 0; j < ret.numDamage; j++) {
                 int damage = p.readInt();
+                // The client pre-encodes crits itself (critsignal.cpp) using damage + 0x80000001,
+                // so a negative value is authoritative. Recover positive magnitude for autoban checks.
+                boolean clientReportedCrit = damage < 0;
+                long realDamage = clientReportedCrit ? (long) damage + Integer.MAX_VALUE : damage;
+
                 long hitDmgMax = calcDmgMax;
                 if (ret.skill == Buccaneer.BARRAGE || ret.skill == ThunderBreaker.BARRAGE) {
                     if (j > 3) {
@@ -839,8 +844,7 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
                     }
                 }
                 if (shadowPartner) {
-                    // For shadow partner, the second half of the hits only do 50% damage. So calc that
-                    // in for the crit effects.
+                    // For shadow partner, the second half of the hits only do 50% damage.
                     if (j >= ret.numDamage / 2) {
                         hitDmgMax *= 0.5;
                     }
@@ -848,7 +852,9 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
 
                 if (ret.skill == Marksman.SNIPE) {
                     damage = 195000 + Randomizer.nextInt(5000);
+                    realDamage = damage;
                     hitDmgMax = 200000;
+                    damage = Integer.MIN_VALUE + damage + 1;
                 } else if (ret.skill == Beginner.BAMBOO_RAIN || ret.skill == Noblesse.BAMBOO_RAIN || ret.skill == Evan.BAMBOO_THRUST || ret.skill == Legend.BAMBOO_THRUST) {
                     hitDmgMax = 82569000; // 30% of Max HP of strongest Dojo boss
                 }
@@ -860,18 +866,13 @@ public abstract class AbstractDealDamageHandler extends AbstractPacketHandler {
                 }
 
                 // Warn if the damage is over 1.5x what we calculated above.
-                if (damage > maxWithCrit * 1.5) {
-                    AutobanFactory.DAMAGE_HACK.alert(chr, "DMG: " + damage + " MaxDMG: " + maxWithCrit + " SID: " + ret.skill + " MobID: " + (monster != null ? monster.getId() : "null") + " Map: " + chr.getMap().getMapName() + " (" + chr.getMapId() + ")");
+                if (realDamage > maxWithCrit * 1.5) {
+                    AutobanFactory.DAMAGE_HACK.alert(chr, "DMG: " + realDamage + " MaxDMG: " + maxWithCrit + " SID: " + ret.skill + " MobID: " + (monster != null ? monster.getId() : "null") + " Map: " + chr.getMap().getMapName() + " (" + chr.getMapId() + ")");
                 }
 
                 // Add a ab point if its over 5x what we calculated.
-                if (damage > maxWithCrit * 5) {
-                    AutobanFactory.DAMAGE_HACK.addPoint(chr.getAutobanManager(), "DMG: " + damage + " MaxDMG: " + maxWithCrit + " SID: " + ret.skill + " MobID: " + (monster != null ? monster.getId() : "null") + " Map: " + chr.getMap().getMapName() + " (" + chr.getMapId() + ")");
-                }
-
-                if (ret.skill == Marksman.SNIPE || (canCrit && damage > hitDmgMax)) {
-                    // If the skill is a crit, inverse the damage to make it show up on clients.
-                    damage = -Integer.MAX_VALUE + damage - 1;
+                if (realDamage > maxWithCrit * 5) {
+                    AutobanFactory.DAMAGE_HACK.addPoint(chr.getAutobanManager(), "DMG: " + realDamage + " MaxDMG: " + maxWithCrit + " SID: " + ret.skill + " MobID: " + (monster != null ? monster.getId() : "null") + " Map: " + chr.getMap().getMapName() + " (" + chr.getMapId() + ")");
                 }
 
                 if(effect != null) {

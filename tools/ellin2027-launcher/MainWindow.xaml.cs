@@ -3,6 +3,7 @@ using System.IO;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Media;
+using Microsoft.Win32;
 using Ellin2027Launcher.Models;
 using Ellin2027Launcher.Services;
 
@@ -170,8 +171,8 @@ public partial class MainWindow : Window
 
     private void PlayButton_Click(object sender, RoutedEventArgs e)
     {
-        var exePath = Path.Combine(_gameDir, _config.ClientExecutable);
-        if (!File.Exists(exePath))
+        var clientPath = Path.Combine(_gameDir, _config.ClientExecutable);
+        if (!File.Exists(clientPath))
         {
             MessageBox.Show(
                 $"No se encontro {_config.ClientExecutable} en la carpeta del juego.\nUsa el boton 'Reparar' para descargarlo.",
@@ -179,20 +180,51 @@ public partial class MainWindow : Window
             return;
         }
 
+        var dllPath = Path.Combine(_gameDir, _config.InjectDll);
+        if (!File.Exists(dllPath))
+        {
+            MessageBox.Show(
+                $"No se encontro {_config.InjectDll} en la carpeta del juego.\nAsegurate de copiar Kaentake.dll, Custom.wz, Gr2D_DX8.dll y Gr2D_DX9.dll.",
+                "Ellin 2027", MessageBoxButton.OK, MessageBoxImage.Warning);
+            return;
+        }
+
         try
         {
-            Process.Start(new ProcessStartInfo
-            {
-                FileName = exePath,
-                WorkingDirectory = _gameDir,
-                UseShellExecute = true
-            });
+            EnsureXpSp3Compatibility(clientPath);
+            DllInjector.LaunchWithDll(clientPath, $"{_config.ServerHost} {_config.ServerPort}", _gameDir, dllPath);
             Close();
         }
         catch (Exception ex)
         {
-            MessageBox.Show($"Error al iniciar {_config.ClientExecutable}:\n{ex.Message}",
+            MessageBox.Show($"Error al iniciar {_config.ClientExecutable} con {_config.InjectDll}:\n{ex.Message}",
                 "Ellin 2027", MessageBoxButton.OK, MessageBoxImage.Error);
+        }
+    }
+
+    /// <summary>
+    /// Activa compatibilidad con Windows XP SP3 para el cliente en HKCU (sin requerir administrador),
+    /// evitando el error -2147467259 de MapleStory v83 en Windows 10/11.
+    /// </summary>
+    private static void EnsureXpSp3Compatibility(string exePath)
+    {
+        try
+        {
+            const string keyPath = @"Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers";
+            using var key = Registry.CurrentUser.CreateSubKey(keyPath);
+            var current = key?.GetValue(exePath) as string;
+            if (string.IsNullOrWhiteSpace(current))
+            {
+                key?.SetValue(exePath, "~ WINXPSP3", RegistryValueKind.String);
+            }
+            else if (!current.Contains("WINXPSP3", StringComparison.OrdinalIgnoreCase))
+            {
+                key?.SetValue(exePath, $"{current.Trim()} WINXPSP3", RegistryValueKind.String);
+            }
+        }
+        catch
+        {
+            // No bloquear el inicio si el registro no esta disponible.
         }
     }
 }

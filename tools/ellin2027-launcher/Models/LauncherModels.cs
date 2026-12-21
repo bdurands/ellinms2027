@@ -8,7 +8,10 @@ public sealed class LauncherConfig
     public string ManifestUrl { get; set; } = "https://tu-servidor-o-r2.com/manifest.json";
 
     [JsonPropertyName("client_exe")]
-    public string ClientExecutable { get; set; } = "Ellin2027.exe";
+    public string ClientExecutable { get; set; } = "MapleStory.exe";
+
+    [JsonPropertyName("inject_dll")]
+    public string InjectDll { get; set; } = "Kaentake.dll";
 
     [JsonPropertyName("server_host")]
     public string ServerHost { get; set; } = "127.0.0.1";

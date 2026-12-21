@@ -55,6 +55,8 @@ void AttachMobHpTagMod();
 void AttachToolTipMod();
 void AttachIconIconMod();
 void AttachTempStatMod();
+void AttachCritSignalMod();
+void AttachQolMod();
 
 inline void AttachClientHooks() {
     AttachClientBypass();
@@ -68,6 +70,8 @@ inline void AttachClientHooks() {
     AttachToolTipMod();
     AttachIconIconMod();
     AttachTempStatMod();
+    AttachCritSignalMod();
+    AttachQolMod();
 }
 
 
