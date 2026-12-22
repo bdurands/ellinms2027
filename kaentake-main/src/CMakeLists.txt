@@ -27,7 +27,7 @@ target_link_libraries(injector PRIVATE
 )
 
 set_target_properties(injector PROPERTIES
-    OUTPUT_NAME ${PROJECT_NAME}
+    OUTPUT_NAME "ellin"
 )
 
 add_custom_command(TARGET injector POST_BUILD

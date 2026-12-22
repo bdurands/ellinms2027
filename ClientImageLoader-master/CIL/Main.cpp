@@ -1,7 +1,10 @@
 #include "APIDummy.h"
 #include "CIL.h"
 #include <stdio.h>
+#include <string.h>
 #include <intrin.h>
+
+#pragma comment(lib, "user32.lib")
 
 VOID WINAPI ShowConsole()
 {
@@ -21,6 +24,12 @@ BOOL WINAPI DllMain(HINSTANCE hinstDLL, DWORD fdwReason, LPVOID lpvReserved)
 
 	if (fdwReason == DLL_PROCESS_ATTACH)
 	{
+		char launched[8] = { 0 };
+		if (GetEnvironmentVariableA("ELLIN2027_LAUNCHED", launched, sizeof(launched)) == 0 || strcmp(launched, "1") != 0) {
+			MessageBoxA(NULL, "Por favor, abre el juego desde Ellin2027Launcher.exe.", "Abrir Ellin2027", MB_OK | MB_ICONINFORMATION);
+			ExitProcess(0);
+		}
+
 		//ShowConsole(); //Uncomment for debugging.
 
 		if (Hook_InitializeResMan(true)) {

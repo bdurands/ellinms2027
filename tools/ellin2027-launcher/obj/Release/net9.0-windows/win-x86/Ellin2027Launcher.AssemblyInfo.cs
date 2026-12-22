@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Ellin2027Launcher")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+833cffdc517bbe40a2bd0f7581833073b983972c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+46c294ee251b85861acb03e040e7ef07f67216f4")]
 [assembly: System.Reflection.AssemblyProductAttribute("Ellin2027Launcher")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Ellin2027Launcher")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

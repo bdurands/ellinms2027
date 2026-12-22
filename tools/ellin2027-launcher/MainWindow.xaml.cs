@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using System.IO;
-using System.Text.Json;
 using System.Windows;
+using System.Windows.Input;
 using System.Windows.Media;
 using Microsoft.Win32;
 using Ellin2027Launcher.Models;
@@ -21,29 +21,11 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         _gameDir = AppContext.BaseDirectory;
-        _config = LoadConfig(_gameDir);
+        _config = new LauncherConfig();
         _patchService = new PatchService(_gameDir, _config);
 
         Loaded += async (_, _) => await RunCheckAsync(fullRepair: false);
         Closed += (_, _) => _cts?.Cancel();
-    }
-
-    private static LauncherConfig LoadConfig(string gameDir)
-    {
-        var path = Path.Combine(gameDir, "launcher_config.json");
-        if (File.Exists(path))
-        {
-            try
-            {
-                var cfg = JsonSerializer.Deserialize<LauncherConfig>(File.ReadAllText(path));
-                if (cfg != null) return cfg;
-            }
-            catch
-            {
-                // Si el archivo local esta danado, usa los valores por defecto.
-            }
-        }
-        return new LauncherConfig();
     }
 
     private async Task RunCheckAsync(bool fullRepair)
@@ -54,14 +36,22 @@ public partial class MainWindow : Window
 
         SetBusy(true);
         RetryButton.Visibility = Visibility.Collapsed;
-        VersionBadge.Text = $"v{_patchService.ReadLocalVersion()}";
+        VersionBadge.Text = $"Cliente v{_patchService.ReadLocalVersion()}";
 
         var progress = new Progress<PatchProgress>(p =>
         {
             ProgressStatus.Text = p.StatusText;
             ProgressDetail.Text = p.DetailText;
             ProgressBar.IsIndeterminate = p.IsIndeterminate;
-            if (!p.IsIndeterminate) ProgressBar.Value = p.Percent;
+            if (!p.IsIndeterminate)
+            {
+                ProgressBar.Value = p.Percent;
+                ProgressPercent.Text = $"{p.Percent:0}%";
+            }
+            else
+            {
+                ProgressPercent.Text = "...";
+            }
         });
 
         try
@@ -78,13 +68,14 @@ public partial class MainWindow : Window
                 _config.ServerHost, _config.ServerPort, _manifest.Maintenance, _manifest.MaintenanceMessage, ct);
 
             await _patchService.SyncAsync(_manifest, fullRepair, progress, ct);
-            VersionBadge.Text = $"v{_manifest.Version}";
+            VersionBadge.Text = $"Cliente v{_manifest.Version}";
 
             var (statusKind, statusLabel) = await statusTask;
             ApplyServerStatus(statusKind, statusLabel);
 
             ProgressBar.IsIndeterminate = false;
             ProgressBar.Value = 100;
+            ProgressPercent.Text = "100%";
 
             PlayButton.IsEnabled = !_manifest.Maintenance;
             RepairButton.IsEnabled = true;
@@ -97,6 +88,7 @@ public partial class MainWindow : Window
         {
             ProgressBar.IsIndeterminate = false;
             ProgressBar.Value = 0;
+            ProgressPercent.Text = "0%";
             ProgressStatus.Text = "No se pudo conectar con el servidor de parches.";
             ProgressDetail.Text = ex.Message;
             RetryButton.Visibility = Visibility.Visible;
@@ -121,8 +113,7 @@ public partial class MainWindow : Window
                         Summary = $"No se pudo leer {_config.ManifestUrl}.",
                         Notes = new List<string>
                         {
-                            "Edita launcher_config.json (o LauncherModels.cs) con la URL de tu manifest.json.",
-                            "Genera manifest.json usando scripts/build_manifest.py."
+                            "Verifica tu conexion a internet o intenta nuevamente en unos minutos."
                         }
                     }
                 });
@@ -159,6 +150,30 @@ public partial class MainWindow : Window
         }
     }
 
+    private void TitleBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        if (e.ChangedButton == MouseButton.Left)
+            DragMove();
+    }
+
+    private void MinimizeButton_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
+
+    private void CloseButton_Click(object sender, RoutedEventArgs e) => Close();
+
+    private void WebLink_Click(object sender, RoutedEventArgs e) => OpenUrl(_config.WebsiteUrl);
+
+    private static void OpenUrl(string url)
+    {
+        if (string.IsNullOrWhiteSpace(url)) return;
+        try
+        {
+            Process.Start(new ProcessStartInfo { FileName = url, UseShellExecute = true });
+        }
+        catch
+        {
+        }
+    }
+
     private async void RepairButton_Click(object sender, RoutedEventArgs e)
     {
         await RunCheckAsync(fullRepair: true);
@@ -184,7 +199,7 @@ public partial class MainWindow : Window
         if (!File.Exists(dllPath))
         {
             MessageBox.Show(
-                $"No se encontro {_config.InjectDll} en la carpeta del juego.\nAsegurate de copiar Kaentake.dll, Custom.wz, Gr2D_DX8.dll y Gr2D_DX9.dll.",
+                $"No se encontro {_config.InjectDll} en la carpeta del juego.\nAsegurate de copiar {_config.InjectDll}, Custom.wz, Gr2D_DX8.dll y Gr2D_DX9.dll.",
                 "Ellin 2027", MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }

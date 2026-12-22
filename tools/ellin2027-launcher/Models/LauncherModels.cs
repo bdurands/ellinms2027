@@ -5,13 +5,13 @@ namespace Ellin2027Launcher.Models;
 public sealed class LauncherConfig
 {
     [JsonPropertyName("manifest_url")]
-    public string ManifestUrl { get; set; } = "https://tu-servidor-o-r2.com/manifest.json";
+    public string ManifestUrl { get; set; } = "https://patch.ellinms.com/manifest.json";
 
     [JsonPropertyName("client_exe")]
     public string ClientExecutable { get; set; } = "MapleStory.exe";
 
     [JsonPropertyName("inject_dll")]
-    public string InjectDll { get; set; } = "Kaentake.dll";
+    public string InjectDll { get; set; } = "ellin.dll";
 
     [JsonPropertyName("server_host")]
     public string ServerHost { get; set; } = "127.0.0.1";
@@ -21,6 +21,9 @@ public sealed class LauncherConfig
 
     [JsonPropertyName("max_parallel_downloads")]
     public int MaxParallelDownloads { get; set; } = 6;
+
+    [JsonPropertyName("website_url")]
+    public string WebsiteUrl { get; set; } = "https://ellin.ms";
 }
 
 public sealed class LocalState

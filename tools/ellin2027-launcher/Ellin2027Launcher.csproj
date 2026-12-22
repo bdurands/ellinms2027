@@ -8,6 +8,7 @@
     <UseWPF>true</UseWPF>
     <AssemblyName>Ellin2027Launcher</AssemblyName>
     <RootNamespace>Ellin2027Launcher</RootNamespace>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
 
     <!-- Autoempaquetado en un solo .exe (x86 para inyectar Kaentake.dll en MapleStory.exe) -->
     <RuntimeIdentifier>win-x86</RuntimeIdentifier>
@@ -19,5 +20,9 @@
     <DebugType>none</DebugType>
     <DebugSymbols>false</DebugSymbols>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\app.ico" />
+  </ItemGroup>
 
 </Project>

@@ -6,8 +6,8 @@ using System.Text;
 namespace Ellin2027Launcher.Services;
 
 /// <summary>
-/// Lanza un proceso Win32 (MapleStory.exe) suspendido, inyecta Kaentake.dll antes de ejecutar
-/// el punto de entrada del juego y reanuda el hilo principal (reemplaza a Kaentake.exe).
+/// Lanza un proceso Win32 (MapleStory.exe) suspendido, inyecta ellin.dll antes de ejecutar
+/// el punto de entrada del juego y reanuda el hilo principal.
 /// Requiere que el launcher este compilado en win-x86 (misma arquitectura que MapleStory.exe).
 /// </summary>
 public static class DllInjector
@@ -101,6 +101,9 @@ public static class DllInjector
         if (!File.Exists(fullDll))
             throw new FileNotFoundException($"No se encontro la DLL: {fullDll}");
 
+        // Marca heredada por MapleStory.exe para que CIL.dll verifique que se abrio desde el launcher
+        Environment.SetEnvironmentVariable("ELLIN2027_LAUNCHED", "1");
+
         var si = new STARTUPINFO { cb = Marshal.SizeOf<STARTUPINFO>() };
         var cmd = new StringBuilder(commandLine);
 
@@ -136,10 +139,10 @@ public static class DllInjector
 
             uint wait = WaitForSingleObject(remoteThread, 15000);
             if (wait != WAIT_OBJECT_0)
-                throw new TimeoutException("Tiempo agotado esperando la carga de Kaentake.dll.");
+                throw new TimeoutException($"Tiempo agotado esperando la carga de {Path.GetFileName(fullDll)}.");
 
             if (!GetExitCodeThread(remoteThread, out uint moduleHandle) || moduleHandle == 0)
-                throw new InvalidOperationException("Kaentake.dll no se pudo cargar dentro de MapleStory.exe.");
+                throw new InvalidOperationException($"{Path.GetFileName(fullDll)} no se pudo cargar dentro de MapleStory.exe.");
 
             if (ResumeThread(pi.hThread) == unchecked((uint)-1))
                 throw new Win32Exception(Marshal.GetLastWin32Error(), "ResumeThread fallo.");

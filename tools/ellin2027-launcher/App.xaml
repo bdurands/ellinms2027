@@ -3,14 +3,18 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-        <SolidColorBrush x:Key="BgDark" Color="#11141B"/>
-        <SolidColorBrush x:Key="BgPanel" Color="#1A1F2B"/>
-        <SolidColorBrush x:Key="BgCard" Color="#222838"/>
-        <SolidColorBrush x:Key="BorderSubtle" Color="#2F374B"/>
-        <SolidColorBrush x:Key="TextPrimary" Color="#F0F3F8"/>
-        <SolidColorBrush x:Key="TextMuted" Color="#93A0B8"/>
-        <SolidColorBrush x:Key="AccentGold" Color="#F5A623"/>
-        <SolidColorBrush x:Key="AccentGoldHover" Color="#FFB845"/>
+        <!-- Paleta Ellin Forest + Maple Gold -->
+        <SolidColorBrush x:Key="BgDark" Color="#0C1117"/>
+        <SolidColorBrush x:Key="BgPanel" Color="#131B24"/>
+        <SolidColorBrush x:Key="BgCard" Color="#1A2431"/>
+        <SolidColorBrush x:Key="BgCardHover" Color="#212E3F"/>
+        <SolidColorBrush x:Key="BorderSubtle" Color="#263547"/>
+        <SolidColorBrush x:Key="TextPrimary" Color="#F2F6FA"/>
+        <SolidColorBrush x:Key="TextMuted" Color="#8EA3B8"/>
+
+        <SolidColorBrush x:Key="AccentGold" Color="#F6AE2D"/>
+        <SolidColorBrush x:Key="AccentGoldHover" Color="#FFC252"/>
+        <SolidColorBrush x:Key="AccentEmerald" Color="#2DD4BF"/>
         <SolidColorBrush x:Key="StatusOnline" Color="#34D399"/>
         <SolidColorBrush x:Key="StatusOffline" Color="#F87171"/>
         <SolidColorBrush x:Key="StatusMaint" Color="#FBBF24"/>
