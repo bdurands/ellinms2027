@@ -48,6 +48,11 @@ function action(mode, type, selection) {
 
         if (cm.getMapId() != 193000000) {
             var eim = cm.getEventInstance();
+            if (eim == null) {
+                cm.warp(193000000);
+                cm.dispose();
+                return;
+            }
 
             if (status == 0) {
                 if (!eim.isEventCleared()) {
@@ -56,7 +61,7 @@ function action(mode, type, selection) {
                     if (cm.isEventLeader()) {
                         if (cm.haveItem(4001007, couponsNeeded)) {
                             cm.sendNext("Your team collected all the needed coupons, good work!");
-                            cm.gainItem(4001007, couponsNeeded);
+                            cm.gainItem(4001007, -couponsNeeded);
                             eim.clearPQ();
 
                             cm.dispose();
@@ -94,7 +99,7 @@ function action(mode, type, selection) {
 
                 em = cm.getEventManager("CafePQ_" + pqArea);
                 if (em == null) {
-                    cm.sendOk("The CafePQ_" + pqArea + "has encountered an error.");
+                    cm.sendOk("The CafePQ_" + pqArea + " has encountered an error.");
                     cm.dispose();
                     return;
                 } else if (cm.isUsingOldPqNpcStyle()) {

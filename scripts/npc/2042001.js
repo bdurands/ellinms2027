@@ -9,6 +9,7 @@
 
 var status = 0;
 var rnk = -1;
+var select = -1;
 var n1 = 50; //???
 var n2 = 40; //??? ???
 var n3 = 7; //35
@@ -85,22 +86,22 @@ function action(mode, type, selection) {
                 switch (rnk) {
                     case 10:
                         cm.warp(980000000, 0);
-                        cm.gainExp(17500);
+                        cm.gainExp(7500);
                         cm.dispose();
                         break;
                     case 20:
                         cm.warp(980000000, 0);
-                        cm.gainExp(1200);
+                        cm.gainExp(5500);
                         cm.dispose();
                         break;
                     case 30:
                         cm.warp(980000000, 0);
-                        cm.gainExp(5000);
+                        cm.gainExp(3500);
                         cm.dispose();
                         break;
                     case 40:
                         cm.warp(980000000, 0);
-                        cm.gainExp(2500);
+                        cm.gainExp(2000);
                         cm.dispose();
                         break;
                     default:
@@ -138,22 +139,22 @@ function action(mode, type, selection) {
                 switch (rnk) {
                     case 1:
                         cm.warp(980000000, 0);
-                        cm.gainExp(50000);
+                        cm.gainExp(20000);
                         cm.dispose();
                         break;
                     case 2:
                         cm.warp(980000000, 0);
-                        cm.gainExp(25500);
+                        cm.gainExp(15000);
                         cm.dispose();
                         break;
                     case 3:
                         cm.warp(980000000, 0);
-                        cm.gainExp(21000);
+                        cm.gainExp(10000);
                         cm.dispose();
                         break;
                     case 4:
                         cm.warp(980000000, 0);
-                        cm.gainExp(19505);
+                        cm.gainExp(6000);
                         cm.dispose();
                         break;
                     default:
@@ -172,28 +173,28 @@ function action(mode, type, selection) {
                     cm.sendOk("If you want to start the battle, let the #bParty Leader#k talk to me.");
                 } else {
                     var party = cm.getParty().getMembers();
-                    var inMap = cm.partyMembersInMap();
+                    var minAmt = YamlConfig.config.server.USE_ENABLE_SOLO_EXPEDITIONS ? 1 : cpqMinAmt;
                     var lvlOk = 0;
                     var isOutMap = 0;
                     for (var i = 0; i < party.size(); i++) {
-                        if (party.get(i).getLevel() >= cpqMinLvl && party.get(i).getLevel() <= cpqMaxLvl) {
+                        var member = party.get(i);
+                        if (member.getLevel() >= cpqMinLvl && member.getLevel() <= cpqMaxLvl) {
                             lvlOk++;
-
-                            if (party.get(i).getPlayer().getMapId() != cpqMap) {
-                                isOutMap++;
-                            }
+                        }
+                        if (!member.isOnline() || member.getPlayer() == null || member.getPlayer().getMapId() != cpqMap) {
+                            isOutMap++;
                         }
                     }
 
-                    if (party >= 1) {
+                    if (party.size() < minAmt || party.size() > cpqMaxAmt) {
                         status = 10;
-                        cm.sendOk("You do not have enough people in your party. You need a party with #b" + cpqMinAmt + "#k - #r" + cpqMaxAmt + "#k members and they should be on the map with you.");
-                    } else if (lvlOk != inMap) {
-                        status = 10;
-                        cm.sendOk("Make sure everyone in your party is among the correct levels (" + cpqMinLvl + "~" + cpqMaxLvl + ")!");
+                        cm.sendOk("You do not have enough people in your party. You need a party with #b" + minAmt + "#k - #r" + cpqMaxAmt + "#k members and they should be on the map with you.");
                     } else if (isOutMap > 0) {
                         status = 10;
-                        cm.sendOk("There are some of the party members that is not on the map!");
+                        cm.sendOk("There are some party members who are offline or not on the map!");
+                    } else if (lvlOk != party.size()) {
+                        status = 10;
+                        cm.sendOk("Make sure everyone in your party is within the required level range (" + cpqMinLvl + "~" + cpqMaxLvl + ")!");
                     } else {
                         if (!cm.sendCPQMapLists()) {
                             cm.sendOk("All Monster Carnival fields are currently in use! Try again later.");
@@ -250,15 +251,19 @@ function action(mode, type, selection) {
                 } else if (selection == 2) {
                     cm.sendSimple("Remember, if you have #t4001129#, you can exchange for items. Select the item you would like to change them! \r\n#b#L0# #t1122007# (" + n1 + " coins)#l\r\n#L1# #t2041211# (" + n2 + " coins)#l\r\n#L2# Weapons for Warriors#l\r\n#L3# Weapons for Magician#l\r\n#L4# Weapons for Archers#l\r\n#L5# Weapons for Thief#l\r\n#L6# Weapons for Pirate#l");
                 } else if (selection == 3) {
-                    cm.getChar().saveLocation("MONSTER_CARNIVAL");
-                    cm.warp(980030000, 0);
-                    cm.dispose();
-
+                    if ((cm.getLevel() >= 51 && cm.getLevel() <= 70) || cm.getPlayer().isGM()) {
+                        cm.getChar().saveLocation("MONSTER_CARNIVAL");
+                        cm.warp(980030000, 0);
+                        cm.dispose();
+                    } else {
+                        cm.sendOk("I'm sorry, but only players of level 51 ~ 70 can participate in Monster Carnival 2.");
+                        cm.dispose();
+                    }
                 }
             } else if (status == 2) {
                 select = selection;
                 if (select == 0) {
-                    if (cm.haveItem(4001129, n1) && cm.canHold(4001129)) {
+                    if (cm.haveItem(4001129, n1) && cm.canHold(1122007)) {
                         cm.gainItem(1122007, 1);
                         cm.gainItem(4001129, -n1);
                         cm.dispose();
@@ -277,7 +282,7 @@ function action(mode, type, selection) {
                     }
                 } else if (select == 2) {//S2 Warrior 26 S3 Magician 6 S4 Bowman 6 S5 Thief 8
                     status = 10;
-                    cm.sendSimple("Please make sure you have # t4001129 # for the weapon you want. Select the weapon you would like to trade # t4001129 #. The choices I have are really good, and I'm not the one who speaks to the people who say it! \r\n#b#L0# #z1302004# (" + n3 + " coins)#l\r\n#L1# #z1402006# (" + n3 + " coins)#l\r\n#L2# #z1302009# (" + n4 + " coins)#l\r\n#L3# #z1402007# (" + n4 + " coins)#l\r\n#L4# #z1302010# (" + n5 + " coins)#l\r\n#L5# #z1402003# (" + n5 + " coins)#l\r\n#L6# #z1312006# (" + n3 + " coins)#l\r\n#L7# #z1412004# (" + n3 + " coins)#l\r\n#L8# #z1312007# (" + n4 + " coins)#l\r\n#L9# #z1412005# (" + n4 + " coins)#l\r\n#L10# #z1312008# (" + n5 + " coins)#l\r\n#L11# #z1412003# (" + n5 + " coins)#l\r\n#L12# Continue to the next page (1/2)#l");
+                    cm.sendSimple("Please make sure you have #b#t4001129##k for the weapon you want. Select the weapon you would like to trade #b#t4001129##k for. The choices I have are really good, and I'm not the one who speaks to the people who say it! \r\n#b#L0# #z1302004# (" + n3 + " coins)#l\r\n#L1# #z1402006# (" + n3 + " coins)#l\r\n#L2# #z1302009# (" + n4 + " coins)#l\r\n#L3# #z1402007# (" + n4 + " coins)#l\r\n#L4# #z1302010# (" + n5 + " coins)#l\r\n#L5# #z1402003# (" + n5 + " coins)#l\r\n#L6# #z1312006# (" + n3 + " coins)#l\r\n#L7# #z1412004# (" + n3 + " coins)#l\r\n#L8# #z1312007# (" + n4 + " coins)#l\r\n#L9# #z1412005# (" + n4 + " coins)#l\r\n#L10# #z1312008# (" + n5 + " coins)#l\r\n#L11# #z1412003# (" + n5 + " coins)#l\r\n#L12# Continue to the next page (1/2)#l");
                 } else if (select == 3) {
                     status = 20;
                     cm.sendSimple("Select the weapon you would like to trade. The weapons I have here are extremely attractive. See for yourself! \r\n#b#L0# #z1372001# (" + n3 + " coins)#l\r\n#L1# #z1382018# (" + n3 + " coins)#l\r\n#L2# #z1372012# (" + n4 + " coins)#l\r\n#L3# #z1382019# (" + n4 + " coins)#l\r\n#L4# #z1382001# (" + n5 + " coins)#l\r\n#L5# #z1372007# (" + n5 + " coins)#l");
@@ -296,7 +301,7 @@ function action(mode, type, selection) {
                     cm.sendSimple("Select the weapon you would like to trade. The weapons I have here are extremely useful. Take a look! \r\n#b#L0# #z1322015# (" + n3 + " coins)#l\r\n#L1# #z1422008# (" + n3 + " coins)#l\r\n#L2# #z1322016# (" + n4 + " coins)#l\r\n#L3# #z1422007# (" + n4 + " coins)#l\r\n#L4# #z1322017# (" + n5 + " coins)#l\r\n#L5# #z1422005# (" + n5 + " coins)#l\r\n#L6# #z1432003# (" + n3 + " coins)#l\r\n#L7# #z1442003# (" + n3 + " coins)#l\r\n#L8# #z1432005# (" + n4 + " coins)#l\r\n#L9# #z1442009# (" + n4 + " coins)#l\r\n#L10# #z1442005# (" + n5 + " coins)#l\r\n#L11# #z1432004# (" + n5 + " coins)#l\r\n#L12# Back to the first page (2/2)#l");
                 } else {
                     var item = [1302004, 1402006, 1302009, 1402007, 1302010, 1402003, 1312006, 1412004, 1312007, 1412005, 1312008, 1412003];
-                    var cost = [n3, n3, n4, n4, n5, n5, n3, n3, n4, n4, n5];
+                    var cost = [n3, n3, n4, n4, n5, n5, n3, n3, n4, n4, n5, n5];
                     if (cm.haveItem(4001129, cost[selection]) && cm.canHold(item[selection])) {
                         cm.gainItem(item[selection], 1);
                         cm.gainItem(4001129, -cost[selection]);
@@ -387,7 +392,7 @@ function action(mode, type, selection) {
                 }
             } else if (status == 63) {
                 if (select == 0) {
-                    cm.sendNext("I know it's too dangerous for you to fight with each other using real weapons; and I would not suggest such a barbaric act. Not my friend, what I offer to the competition. The excitement of the battle and the excitement of competing against such strong and motivated people. I offer the premise that your group and the opposite group both #binvoquem the monsters, and defeat the monsters invoked by the opposing group. This is the essence of the Monster Carnival. In addition, you can use Maple Coins earned during the Monster Carnival to get new items and weapons! #k");
+                    cm.sendNext("I know it's too dangerous for you to fight with each other using real weapons; and I would not suggest such a barbaric act. Not my friend, what I offer to the competition. The excitement of the battle and the excitement of competing against such strong and motivated people. I offer the premise that your group and the opposite group both #bsummon the monsters, and defeat the monsters invoked by the opposing group. This is the essence of the Monster Carnival. In addition, you can use Maple Coins earned during the Monster Carnival to get new items and weapons! #k");
                 } else if (select == 1) {
                     cm.sendNext("There are 3 ways to distract the opposing group: #bSummoning a monster, Ability, and Protector#k. I will give you a more in-depth look if you want to know more about 'detailed instructions'!");
                 } else if (select == 2) {

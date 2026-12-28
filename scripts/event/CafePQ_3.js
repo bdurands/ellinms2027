@@ -84,7 +84,7 @@ function setEventRewards(eim) {
     itemQty = [1];
     eim.setEventRewards(evLevel, itemSet, itemQty);
 
-    expStages = [12000];    //bonus exp given on CLEAR stage signal
+    expStages = [9600];    //bonus exp given on CLEAR stage signal
     eim.setEventClearStageExp(expStages);
 }
 
@@ -138,6 +138,9 @@ function setup(level, lobbyid) {
 function afterSetup(eim) {}
 
 function respawnStages(eim) {
+    if (eim.isEventCleared()) {
+        return;
+    }
     var i;
     for (i = 0; i < eventMaps.length; i++) {
         eim.getInstanceMap(eventMaps[i]).instanceMapRespawn();
@@ -250,7 +253,7 @@ function clearPQ(eim) {
 
 function getDroppedQuantity(mob) {
     if (mob.getLevel() > 65) {
-        return 3;
+        return 5;
     } else if (mob.getLevel() > 40) {
         return 2;
     } else {

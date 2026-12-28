@@ -1096,9 +1096,23 @@ public class StatEffect {
             if (skill != null) {
                 final Disease dis = skill.getDisease();
                 Party opposition = applyfrom.getParty().getEnemy();
-                if (skill.targetsAll()) {
-                    for (PartyCharacter enemyChrs : opposition.getPartyMembers()) {
-                        Character chrApp = enemyChrs.getPlayer();
+                if (opposition != null && !opposition.getMembers().isEmpty()) {
+                    if (skill.targetsAll()) {
+                        for (PartyCharacter enemyChrs : opposition.getPartyMembers()) {
+                            Character chrApp = enemyChrs.getPlayer();
+                            if (chrApp != null && chrApp.getMap().isCPQMap()) {
+                                if (dis == null) {
+                                    chrApp.dispel();
+                                } else {
+                                    MobSkill mobSkill = MobSkillFactory.getMobSkillOrThrow(dis.getMobSkillType(), skill.level());
+                                    chrApp.giveDebuff(dis, mobSkill);
+                                }
+                            }
+                        }
+                    } else {
+                        int amount = opposition.getMembers().size();
+                        int randd = (int) Math.floor(Math.random() * amount);
+                        Character chrApp = applyfrom.getMap().getCharacterById(opposition.getMemberByPos(randd).getId());
                         if (chrApp != null && chrApp.getMap().isCPQMap()) {
                             if (dis == null) {
                                 chrApp.dispel();
@@ -1106,18 +1120,6 @@ public class StatEffect {
                                 MobSkill mobSkill = MobSkillFactory.getMobSkillOrThrow(dis.getMobSkillType(), skill.level());
                                 chrApp.giveDebuff(dis, mobSkill);
                             }
-                        }
-                    }
-                } else {
-                    int amount = opposition.getMembers().size();
-                    int randd = (int) Math.floor(Math.random() * amount);
-                    Character chrApp = applyfrom.getMap().getCharacterById(opposition.getMemberByPos(randd).getId());
-                    if (chrApp != null && chrApp.getMap().isCPQMap()) {
-                        if (dis == null) {
-                            chrApp.dispel();
-                        } else {
-                            MobSkill mobSkill = MobSkillFactory.getMobSkillOrThrow(dis.getMobSkillType(), skill.level());
-                            chrApp.giveDebuff(dis, mobSkill);
                         }
                     }
                 }

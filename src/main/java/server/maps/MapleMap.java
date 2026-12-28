@@ -4168,9 +4168,9 @@ public class MapleMap {
         switch (this.getId()) {
             case 980000501:
             case 980000601:
-            case 980031200:
-            case 980032200:
-            case 980033200:
+            case 980031100:
+            case 980032100:
+            case 980033100:
                 return true;
         }
         return false;
@@ -4180,58 +4180,52 @@ public class MapleMap {
         switch (this.getId()) {
             case 980000301:
             case 980000401:
-            case 980031200:
-            case 980032200:
-            case 980033200:
                 return true;
         }
         return false;
     }
 
     public Point getRandomSP(int team) {
-        if (takenSpawns.size() > 0) {
-            for (SpawnPoint sp : monsterSpawn) {
+        List<Point> unused = new ArrayList<>();
+        List<Point> allValid = new ArrayList<>();
+        for (SpawnPoint sp : monsterSpawn) {
+            if (sp.getTeam() == team || sp.getTeam() == -1 || this.isBlueCPQMap()) {
+                Point pos = sp.getPosition();
+                allValid.add(pos);
+                boolean isTaken = false;
                 for (Point pt : takenSpawns) {
-                    if ((sp.getPosition().x == pt.x && sp.getPosition().y == pt.y) || (sp.getTeam() != team && !this.isBlueCPQMap())) {
-                        continue;
-                    } else {
-                        takenSpawns.add(pt);
-                        return sp.getPosition();
+                    if (pos.x == pt.x && pos.y == pt.y) {
+                        isTaken = true;
+                        break;
                     }
                 }
-            }
-        } else {
-            for (SpawnPoint sp : monsterSpawn) {
-                if (sp.getTeam() == team || this.isBlueCPQMap()) {
-                    takenSpawns.add(sp.getPosition());
-                    return sp.getPosition();
+                if (!isTaken) {
+                    unused.add(pos);
                 }
             }
+        }
+        if (!unused.isEmpty()) {
+            Point chosen = unused.get((int) (Math.random() * unused.size()));
+            takenSpawns.add(chosen);
+            return chosen;
+        }
+        if (!allValid.isEmpty()) {
+            return allValid.get((int) (Math.random() * allValid.size()));
         }
         return null;
     }
 
     public GuardianSpawnPoint getRandomGuardianSpawn(int team) {
-        boolean alltaken = false;
-        for (GuardianSpawnPoint a : this.guardianSpawns) {
-            if (!a.isTaken()) {
-                alltaken = false;
-                break;
+        List<GuardianSpawnPoint> available = new ArrayList<>();
+        for (GuardianSpawnPoint gsp : this.guardianSpawns) {
+            if (!gsp.isTaken() && (gsp.getTeam() == -1 || gsp.getTeam() == team)) {
+                available.add(gsp);
             }
         }
-        if (alltaken) {
+        if (available.isEmpty()) {
             return null;
         }
-        if (this.guardianSpawns.size() > 0) {
-            while (true) {
-                for (GuardianSpawnPoint gsp : this.guardianSpawns) {
-                    if (!gsp.isTaken() && Math.random() < 0.3 && (gsp.getTeam() == -1 || gsp.getTeam() == team)) {
-                        return gsp;
-                    }
-                }
-            }
-        }
-        return null;
+        return available.get((int) (Math.random() * available.size()));
     }
 
     public void addGuardianSpawnPoint(GuardianSpawnPoint a) {

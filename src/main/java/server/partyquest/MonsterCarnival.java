@@ -35,6 +35,7 @@ public class MonsterCarnival {
     private Character leader1, leader2, team1, team2;
     private int redCP, blueCP, redTotalCP, blueTotalCP, redTimeupCP, blueTimeupCP;
     private boolean cpq1;
+    private volatile boolean disposed = false;
 
     public MonsterCarnival(Party p1, Party p2, int mapid, boolean cpq1, int room) {
         try {
@@ -46,7 +47,7 @@ public class MonsterCarnival {
             p1.setEnemy(p2);
             p2.setEnemy(p1);
             map = cs.getMapFactory().getDisposableMap(mapid);
-            startTime = System.currentTimeMillis() + MINUTES.toMillis(10);
+            startTime = System.currentTimeMillis() + SECONDS.toMillis(map.getTimeDefault());
             int redPortal = 0;
             int bluePortal = 0;
             if (map.isPurpleCPQMap()) {
@@ -114,23 +115,30 @@ public class MonsterCarnival {
     }
 
     public void playerDisconnected(int charid) {
+        if (disposed || map == null) {
+            return;
+        }
         int team = -1;
-        for (PartyCharacter mpc : leader1.getParty().getMembers()) {
-            if (mpc.getId() == charid) {
-                team = 0;
+        if (p1 != null) {
+            for (PartyCharacter mpc : p1.getMembers()) {
+                if (mpc.getId() == charid) {
+                    team = 0;
+                    break;
+                }
             }
         }
-        for (PartyCharacter mpc : leader2.getParty().getMembers()) {
-            if (mpc.getId() == charid) {
-                team = 1;
+        if (team == -1 && p2 != null) {
+            for (PartyCharacter mpc : p2.getMembers()) {
+                if (mpc.getId() == charid) {
+                    team = 1;
+                    break;
+                }
             }
         }
         for (Character chrMap : map.getAllPlayers()) {
-            if (team == -1) {
-                team = 1;
-            }
+            int resolvedTeam = (team == -1) ? 1 : team;
             String teamS = "";
-            switch (team) {
+            switch (resolvedTeam) {
                 case 0:
                     teamS = LanguageConstants.getMessage(chrMap, LanguageConstants.CPQRed);
                     break;
@@ -174,7 +182,7 @@ public class MonsterCarnival {
     public boolean canGuardianR() {
         int teamReactors = 0;
         for (Reactor react : map.getAllReactors()) {
-            if (react.getName().substring(0, 1).contentEquals("0")) {
+            if (react.getName() != null && react.getName().startsWith("0")) {
                 teamReactors += 1;
             }
         }
@@ -185,7 +193,7 @@ public class MonsterCarnival {
     public boolean canGuardianB() {
         int teamReactors = 0;
         for (Reactor react : map.getAllReactors()) {
-            if (react.getName().substring(0, 1).contentEquals("1")) {
+            if (react.getName() != null && react.getName().startsWith("1")) {
                 teamReactors += 1;
             }
         }
@@ -193,35 +201,46 @@ public class MonsterCarnival {
         return teamReactors < map.getMaxReactors();
     }
 
-    protected void dispose(boolean warpout) {
-        Channel cs = map.getChannelServer();
-        MapleMap out;
-        if (!cpq1) { // cpq2
-            out = cs.getMapFactory().getMap(980030010);
-        } else {
-            out = cs.getMapFactory().getMap(980000010);
+    protected synchronized void dispose(boolean warpout) {
+        if (disposed) {
+            return;
         }
-        for (PartyCharacter mpc : leader1.getParty().getMembers()) {
-            Character mc = mpc.getPlayer();
-            if (mc != null) {
-                mc.resetCP();
-                mc.setTeam(-1);
-                mc.setMonsterCarnival(null);
-                if (warpout) {
-                    mc.changeMap(out, out.getPortal(0));
+        disposed = true;
+
+        MapleMap currentMap = this.map;
+        Channel cs = (currentMap != null) ? currentMap.getChannelServer() : null;
+        MapleMap out = null;
+        if (cs != null) {
+            out = cs.getMapFactory().getMap(cpq1 ? 980000010 : 980030010);
+        }
+
+        if (p1 != null) {
+            for (PartyCharacter mpc : p1.getMembers()) {
+                Character mc = mpc.getPlayer();
+                if (mc != null) {
+                    mc.resetCP();
+                    mc.setTeam(-1);
+                    mc.setMonsterCarnival(null);
+                    if (warpout && out != null) {
+                        mc.changeMap(out, out.getPortal(0));
+                    }
                 }
             }
+            p1.setEnemy(null);
         }
-        for (PartyCharacter mpc : leader2.getParty().getMembers()) {
-            Character mc = mpc.getPlayer();
-            if (mc != null) {
-                mc.resetCP();
-                mc.setTeam(-1);
-                mc.setMonsterCarnival(null);
-                if (warpout) {
-                    mc.changeMap(out, out.getPortal(0));
+        if (p2 != null) {
+            for (PartyCharacter mpc : p2.getMembers()) {
+                Character mc = mpc.getPlayer();
+                if (mc != null) {
+                    mc.resetCP();
+                    mc.setTeam(-1);
+                    mc.setMonsterCarnival(null);
+                    if (warpout && out != null) {
+                        mc.changeMap(out, out.getPortal(0));
+                    }
                 }
             }
+            p2.setEnemy(null);
         }
         if (this.timer != null) {
             this.timer.cancel(true);
@@ -237,12 +256,13 @@ public class MonsterCarnival {
         }
         redTotalCP = 0;
         blueTotalCP = 0;
-        leader1.getParty().setEnemy(null);
-        leader2.getParty().setEnemy(null);
-        map.dispose();
-        map = null;
-
-        cs.finishMonsterCarnival(cpq1, room);
+        if (currentMap != null) {
+            currentMap.dispose();
+            this.map = null;
+        }
+        if (cs != null) {
+            cs.finishMonsterCarnival(cpq1, room);
+        }
     }
 
     public void exit() {
@@ -254,62 +274,38 @@ public class MonsterCarnival {
     }
 
     private void finish(int winningTeam) {
+        if (disposed || map == null) {
+            return;
+        }
         try {
             Channel cs = map.getChannelServer();
-            if (winningTeam == 0) {
-                for (PartyCharacter mpc : leader1.getParty().getMembers()) {
+            MapleMap winMap = cs.getMapFactory().getMap(cpq1 ? map.getId() + 2 : map.getId() + 200);
+            MapleMap loseMap = cs.getMapFactory().getMap(cpq1 ? map.getId() + 3 : map.getId() + 300);
+
+            Party winners = (winningTeam == 0) ? p1 : p2;
+            Party losers = (winningTeam == 0) ? p2 : p1;
+            int winnerCP = (winningTeam == 0) ? this.redTotalCP : this.blueTotalCP;
+            int loserCP = (winningTeam == 0) ? this.blueTotalCP : this.redTotalCP;
+
+            if (winners != null) {
+                for (PartyCharacter mpc : winners.getMembers()) {
                     Character mc = mpc.getPlayer();
                     if (mc != null) {
-                        mc.gainFestivalPoints(this.redTotalCP);
+                        mc.gainFestivalPoints(winnerCP);
                         mc.setMonsterCarnival(null);
-                        if (cpq1) {
-                            mc.changeMap(cs.getMapFactory().getMap(map.getId() + 2), cs.getMapFactory().getMap(map.getId() + 2).getPortal(0));
-                        } else {
-                            mc.changeMap(cs.getMapFactory().getMap(map.getId() + 200), cs.getMapFactory().getMap(map.getId() + 200).getPortal(0));
-                        }
+                        mc.changeMap(winMap, winMap.getPortal(0));
                         mc.setTeam(-1);
                         mc.dispelDebuffs();
                     }
                 }
-                for (PartyCharacter mpc : leader2.getParty().getMembers()) {
+            }
+            if (losers != null) {
+                for (PartyCharacter mpc : losers.getMembers()) {
                     Character mc = mpc.getPlayer();
                     if (mc != null) {
-                        mc.gainFestivalPoints(this.blueTotalCP);
+                        mc.gainFestivalPoints(loserCP);
                         mc.setMonsterCarnival(null);
-                        if (cpq1) {
-                            mc.changeMap(cs.getMapFactory().getMap(map.getId() + 3), cs.getMapFactory().getMap(map.getId() + 3).getPortal(0));
-                        } else {
-                            mc.changeMap(cs.getMapFactory().getMap(map.getId() + 300), cs.getMapFactory().getMap(map.getId() + 300).getPortal(0));
-                        }
-                        mc.setTeam(-1);
-                        mc.dispelDebuffs();
-                    }
-                }
-            } else if (winningTeam == 1) {
-                for (PartyCharacter mpc : leader2.getParty().getMembers()) {
-                    Character mc = mpc.getPlayer();
-                    if (mc != null) {
-                        mc.gainFestivalPoints(this.blueTotalCP);
-                        mc.setMonsterCarnival(null);
-                        if (cpq1) {
-                            mc.changeMap(cs.getMapFactory().getMap(map.getId() + 2), cs.getMapFactory().getMap(map.getId() + 2).getPortal(0));
-                        } else {
-                            mc.changeMap(cs.getMapFactory().getMap(map.getId() + 200), cs.getMapFactory().getMap(map.getId() + 200).getPortal(0));
-                        }
-                        mc.setTeam(-1);
-                        mc.dispelDebuffs();
-                    }
-                }
-                for (PartyCharacter mpc : leader1.getParty().getMembers()) {
-                    Character mc = mpc.getPlayer();
-                    if (mc != null) {
-                        mc.gainFestivalPoints(this.redTotalCP);
-                        mc.setMonsterCarnival(null);
-                        if (cpq1) {
-                            mc.changeMap(cs.getMapFactory().getMap(map.getId() + 3), cs.getMapFactory().getMap(map.getId() + 3).getPortal(0));
-                        } else {
-                            mc.changeMap(cs.getMapFactory().getMap(map.getId() + 300), cs.getMapFactory().getMap(map.getId() + 300).getPortal(0));
-                        }
+                        mc.changeMap(loseMap, loseMap.getPortal(0));
                         mc.setTeam(-1);
                         mc.dispelDebuffs();
                     }
@@ -344,18 +340,25 @@ public class MonsterCarnival {
     }
 
     private void extendTime() {
+        if (disposed || map == null) {
+            return;
+        }
+        int expandSec = map.getTimeExpand();
         for (Character chrMap : map.getAllPlayers()) {
             chrMap.dropMessage(5, LanguageConstants.getMessage(chrMap, LanguageConstants.CPQExtendTime));
         }
-        startTime = System.currentTimeMillis() + MINUTES.toMillis(3);
+        startTime = System.currentTimeMillis() + SECONDS.toMillis(expandSec);
 
-        map.broadcastMessage(PacketCreator.getClock((int) MINUTES.toSeconds(3)));
+        map.broadcastMessage(PacketCreator.getClock(expandSec));
 
-        timer = TimerManager.getInstance().schedule(() -> timeUp(), SECONDS.toMillis(map.getTimeExpand()));
-        effectTimer = TimerManager.getInstance().schedule(() -> complete(), SECONDS.toMillis(map.getTimeExpand() - 10)); // thanks Vcoc for noticing a time set issue here
+        timer = TimerManager.getInstance().schedule(() -> timeUp(), SECONDS.toMillis(expandSec));
+        effectTimer = TimerManager.getInstance().schedule(() -> complete(), SECONDS.toMillis(Math.max(1, expandSec - 10)));
     }
 
     public void complete() {
+        if (disposed || map == null) {
+            return;
+        }
         int cp1 = this.redTotalCP;
         int cp2 = this.blueTotalCP;
 
@@ -366,38 +369,37 @@ public class MonsterCarnival {
             return;
         }
         boolean redWin = cp1 > cp2;
-        int chnl = leader1.getClient().getChannel();
-        int chnl1 = leader2.getClient().getChannel();
-        if (chnl != chnl1) {
-            throw new RuntimeException("Os lideres estao em canais diferentes.");
-        }
 
         map.killAllMonsters();
-        for (PartyCharacter mpc : leader1.getParty().getMembers()) {
-            Character mc = mpc.getPlayer();
-            if (mc != null) {
-                if (redWin) {
-                    mc.sendPacket(PacketCreator.showEffect("quest/carnival/win"));
-                    mc.sendPacket(PacketCreator.playSound("MobCarnival/Win"));
-                    mc.dispelDebuffs();
-                } else {
-                    mc.sendPacket(PacketCreator.showEffect("quest/carnival/lose"));
-                    mc.sendPacket(PacketCreator.playSound("MobCarnival/Lose"));
-                    mc.dispelDebuffs();
+        if (p1 != null) {
+            for (PartyCharacter mpc : p1.getMembers()) {
+                Character mc = mpc.getPlayer();
+                if (mc != null) {
+                    if (redWin) {
+                        mc.sendPacket(PacketCreator.showEffect("quest/carnival/win"));
+                        mc.sendPacket(PacketCreator.playSound("MobCarnival/Win"));
+                        mc.dispelDebuffs();
+                    } else {
+                        mc.sendPacket(PacketCreator.showEffect("quest/carnival/lose"));
+                        mc.sendPacket(PacketCreator.playSound("MobCarnival/Lose"));
+                        mc.dispelDebuffs();
+                    }
                 }
             }
         }
-        for (PartyCharacter mpc : leader2.getParty().getMembers()) {
-            Character mc = mpc.getPlayer();
-            if (mc != null) {
-                if (!redWin) {
-                    mc.sendPacket(PacketCreator.showEffect("quest/carnival/win"));
-                    mc.sendPacket(PacketCreator.playSound("MobCarnival/Win"));
-                    mc.dispelDebuffs();
-                } else {
-                    mc.sendPacket(PacketCreator.showEffect("quest/carnival/lose"));
-                    mc.sendPacket(PacketCreator.playSound("MobCarnival/Lose"));
-                    mc.dispelDebuffs();
+        if (p2 != null) {
+            for (PartyCharacter mpc : p2.getMembers()) {
+                Character mc = mpc.getPlayer();
+                if (mc != null) {
+                    if (!redWin) {
+                        mc.sendPacket(PacketCreator.showEffect("quest/carnival/win"));
+                        mc.sendPacket(PacketCreator.playSound("MobCarnival/Win"));
+                        mc.dispelDebuffs();
+                    } else {
+                        mc.sendPacket(PacketCreator.showEffect("quest/carnival/lose"));
+                        mc.sendPacket(PacketCreator.playSound("MobCarnival/Lose"));
+                        mc.dispelDebuffs();
+                    }
                 }
             }
         }

@@ -237,26 +237,31 @@ function givePrize() {
         lvQty = itemQty_lv6;
     }
 
-    if (!hasRewardSlot(lvTarget, lvQty)) {
+    var rnd = Math.floor(Math.random() * lvTarget.length);
+    if (!cm.canHold(lvTarget[rnd], lvQty[rnd])) {
         cm.sendOk("Check for an available space on your inventory before retrieving a prize.");
-    } else {
-        var rnd = Math.floor(Math.random() * lvTarget.length);
+        return;
+    }
 
-        for (var i = 0; i < tickets.length; i++) {
+    for (var i = 0; i < tickets.length; i++) {
+        if (tickets[i] > 0 && !cm.haveItem(4001009 + i, tickets[i])) {
+            cm.sendOk("You no longer have enough erasers to complete this exchange.");
+            return;
+        }
+    }
+    if (coins > 0 && !cm.haveItem(coinId, coins)) {
+        cm.sendOk("You no longer have enough #t" + coinId + "# to complete this exchange.");
+        return;
+    }
+
+    for (var i = 0; i < tickets.length; i++) {
+        if (tickets[i] > 0) {
             cm.gainItem(4001009 + i, -1 * tickets[i]);
         }
+    }
+    if (coins > 0) {
         cm.gainItem(coinId, -1 * coins);
-
-        cm.gainItem(lvTarget[rnd], lvQty[rnd]);
-    }
-}
-
-function hasRewardSlot(lvTarget, lvQty) {
-    for (var i = 0; i < lvTarget.length; i++) {
-        if (!cm.canHold(lvTarget[i], lvQty[i])) {
-            return false;
-        }
     }
 
-    return true;
+    cm.gainItem(lvTarget[rnd], lvQty[rnd]);
 }

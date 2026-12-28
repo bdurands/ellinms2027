@@ -617,8 +617,7 @@ public class NPCConversationManager extends AbstractPlayerInteraction {
             avg += ((Character) mmo).getLevel();
             num++;
         }
-        avg /= num;
-        return avg;
+        return (num > 0) ? (avg / num) : 0;
     }
 
     public boolean sendCPQMapLists() {
@@ -679,12 +678,10 @@ public class NPCConversationManager extends AbstractPlayerInteraction {
                     mc.setChallenged(false);
                     mc.changeMap(map, map.getPortal(0));
                     mc.sendPacket(PacketCreator.serverNotice(6, LanguageConstants.getMessage(mc, LanguageConstants.CPQEntryLobby)));
-                    TimerManager tMan = TimerManager.getInstance();
-                    tMan.schedule(() -> mapClock((int) MINUTES.toSeconds(3)), 1500);
-
                     mc.setCpqTimer(TimerManager.getInstance().schedule(() -> mc.changeMap(mapExit, mapExit.getPortal(0)), MINUTES.toMillis(3)));
                 }
             }
+            TimerManager.getInstance().schedule(() -> map.broadcastMessage(PacketCreator.getClock((int) MINUTES.toSeconds(3))), 1500);
         } catch (Exception ex) {
             ex.printStackTrace();
         }
@@ -766,19 +763,12 @@ public class NPCConversationManager extends AbstractPlayerInteraction {
                     Character mc = mpc.getPlayer();
                     if (mc != null) {
                         mc.changeMap(lobbyMap, lobbyMap.getPortal(0));
-                        TimerManager tMan = TimerManager.getInstance();
-                        tMan.schedule(() -> mapClock(10), 1500);
                     }
                 }
-                for (PartyCharacter mpc : getPlayer().getParty().getMembers()) {
-                    Character mc = mpc.getPlayer();
-                    if (mc != null) {
-                        TimerManager tMan = TimerManager.getInstance();
-                        tMan.schedule(() -> mapClock(10), 1500);
-                    }
-                }
+                TimerManager.getInstance().schedule(() -> lobbyMap.broadcastMessage(PacketCreator.getClock(10)), 1500);
             }
             final int mapid = c.getPlayer().getMapId() + 1;
+            final int roomIdx = ((field / 100) % 10) - 1;
             TimerManager tMan = TimerManager.getInstance();
             tMan.schedule(() -> {
                 try {
@@ -802,7 +792,7 @@ public class NPCConversationManager extends AbstractPlayerInteraction {
                 Party lobbyParty = getPlayer().getParty(), challengerParty = challenger.getParty();
                 int status = canStartCPQ(lobbyMap, lobbyParty, challengerParty);
                 if (status == 0) {
-                    new MonsterCarnival(lobbyParty, challengerParty, mapid, true, (field / 100) % 10);
+                    new MonsterCarnival(lobbyParty, challengerParty, mapid, true, roomIdx);
                 } else {
                     warpoutCPQLobby(lobbyMap);
                 }
@@ -826,11 +816,12 @@ public class NPCConversationManager extends AbstractPlayerInteraction {
                     Character mc = mpc.getPlayer();
                     if (mc != null) {
                         mc.changeMap(lobbyMap, lobbyMap.getPortal(0));
-                        mapClock(10);
                     }
                 }
+                TimerManager.getInstance().schedule(() -> lobbyMap.broadcastMessage(PacketCreator.getClock(10)), 1500);
             }
             final int mapid = c.getPlayer().getMapId() + 100;
+            final int roomIdx = ((field / 1000) % 10) - 1;
             TimerManager tMan = TimerManager.getInstance();
             tMan.schedule(() -> {
                 try {
@@ -854,11 +845,11 @@ public class NPCConversationManager extends AbstractPlayerInteraction {
                 Party lobbyParty = getPlayer().getParty(), challengerParty = challenger.getParty();
                 int status = canStartCPQ(lobbyMap, lobbyParty, challengerParty);
                 if (status == 0) {
-                    new MonsterCarnival(lobbyParty, challengerParty, mapid, false, (field / 1000) % 10);
+                    new MonsterCarnival(lobbyParty, challengerParty, mapid, false, roomIdx);
                 } else {
                     warpoutCPQLobby(lobbyMap);
                 }
-            }, 10000);
+            }, 11000);
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -922,12 +913,10 @@ public class NPCConversationManager extends AbstractPlayerInteraction {
                     mc.setChallenged(false);
                     mc.changeMap(map, map.getPortal(0));
                     mc.sendPacket(PacketCreator.serverNotice(6, LanguageConstants.getMessage(mc, LanguageConstants.CPQEntryLobby)));
-                    TimerManager tMan = TimerManager.getInstance();
-                    tMan.schedule(() -> mapClock((int) MINUTES.toSeconds(3)), 1500);
-
                     mc.setCpqTimer(TimerManager.getInstance().schedule(() -> mc.changeMap(mapExit, mapExit.getPortal(0)), MINUTES.toMillis(3)));
                 }
             }
+            TimerManager.getInstance().schedule(() -> map.broadcastMessage(PacketCreator.getClock((int) MINUTES.toSeconds(3))), 1500);
         } catch (Exception ex) {
             ex.printStackTrace();
         }

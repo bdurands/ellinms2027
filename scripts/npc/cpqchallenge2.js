@@ -37,7 +37,7 @@ function action(mode, type, selection) {
         }
 
         if (status == 0) {
-            if (cm.getParty().getMembers().size() == party.size()) {
+            if (cm.getParty() != null && cm.getParty().getMembers().size() == party.size()) {
                 cm.getPlayer().setChallenged(true);
 
                 const GameConstants = Java.type('constants.game.GameConstants');
@@ -52,7 +52,7 @@ function action(mode, type, selection) {
                 cm.dispose();
             }
         } else if (status == 1) {
-            if (party.size() == cm.getParty().getMembers().size()) {
+            if (cm.getParty() != null && party.size() == cm.getParty().getMembers().size()) {
                 cm.answerCPQChallenge(true);
             } else {
                 cm.answerCPQChallenge(false);

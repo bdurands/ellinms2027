@@ -12,6 +12,14 @@ var cpqMaxAmt = 6;
 
 function start() {
     status = -1;
+
+    const YamlConfig = Java.type('config.YamlConfig');
+    if (!YamlConfig.config.server.USE_CPQ) {
+        cm.sendOk("The Monster Carnival is currently unavailable.");
+        cm.dispose();
+        return;
+    }
+
     action(1, 0, 0);
 }
 
@@ -36,30 +44,31 @@ function action(mode, type, selection) {
                 status = 10;
                 cm.sendOk("If you want to start the battle, let the #bleader#k come and speak to me.");
             } else {
+                const YamlConfig = Java.type('config.YamlConfig');
                 var leaderMapid = cm.getMapId();
                 var party = cm.getParty().getMembers();
-                var inMap = cm.partyMembersInMap();
+                var minAmt = YamlConfig.config.server.USE_ENABLE_SOLO_EXPEDITIONS ? 1 : cpqMinAmt;
                 var lvlOk = 0;
                 var isOutMap = 0;
                 for (var i = 0; i < party.size(); i++) {
-                    if (party.get(i).getLevel() >= cpqMinLvl && party.get(i).getLevel() <= cpqMaxLvl) {
+                    var member = party.get(i);
+                    if (member.getLevel() >= cpqMinLvl && member.getLevel() <= cpqMaxLvl) {
                         lvlOk++;
-
-                        if (party.get(i).getPlayer().getMapId() != leaderMapid) {
-                            isOutMap++;
-                        }
+                    }
+                    if (!member.isOnline() || member.getPlayer() == null || member.getPlayer().getMapId() != leaderMapid) {
+                        isOutMap++;
                     }
                 }
 
-                if (party >= 1) {
+                if (party.size() < minAmt || party.size() > cpqMaxAmt) {
                     status = 10;
-                    cm.sendOk("You do not have enough people in your party. You need a party with #b" + cpqMinAmt + "#k - #r" + cpqMaxAmt + "#k members and they should be on the map with you.");
-                } else if (lvlOk != inMap) {
-                    status = 10;
-                    cm.sendOk("Make sure everyone in your party is among the correct levels (" + cpqMinLvl + "~" + cpqMaxLvl + ")!");
+                    cm.sendOk("You do not have enough people in your party. You need a party with #b" + minAmt + "#k - #r" + cpqMaxAmt + "#k members and they should be on the map with you.");
                 } else if (isOutMap > 0) {
                     status = 10;
-                    cm.sendOk("There are some of the party members that is not on the map!");
+                    cm.sendOk("There are some party members who are offline or not on the map!");
+                } else if (lvlOk != party.size()) {
+                    status = 10;
+                    cm.sendOk("Make sure everyone in your party is within the required level range (" + cpqMinLvl + "~" + cpqMaxLvl + ")!");
                 } else {
                     if (!cm.sendCPQMapLists2()) {
                         cm.sendOk("All Monster Carnival fields are currently in use! Try again later.");
