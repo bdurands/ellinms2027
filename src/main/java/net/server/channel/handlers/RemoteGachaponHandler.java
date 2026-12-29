@@ -51,12 +51,21 @@ public final class RemoteGachaponHandler extends AbstractPacketHandler {
             c.disconnect(false, false);
             return;
         }
-        int npcId = NpcId.GACHAPON_HENESYS;
-        if (gacha != 8 && gacha != 9) {
-            npcId += gacha;
-        } else {
-            npcId = gacha == 8 ? NpcId.GACHAPON_NLC : NpcId.GACHAPON_NAUTILUS;
-        }
+        final int[] gachaponNpcs = {
+                NpcId.GACHAPON_HENESYS,
+                NpcId.GACHAPON_ELLINIA,
+                NpcId.GACHAPON_PERION,
+                NpcId.GACHAPON_KERNING,
+                NpcId.GACHAPON_SLEEPYWOOD,
+                NpcId.GACHAPON_MUSHROOM_SHRINE,
+                NpcId.GACHAPON_SHOWA_MALE,
+                NpcId.GACHAPON_SHOWA_FEMALE,
+                NpcId.GACHAPON_LUDIBRIUM,
+                NpcId.GACHAPON_NLC,
+                NpcId.GACHAPON_EL_NATH,
+                NpcId.GACHAPON_NAUTILUS
+        };
+        int npcId = gachaponNpcs[gacha];
         NPCScriptManager.getInstance().start(c, npcId, "gachaponRemote", null);
     }
 }

@@ -125,7 +125,9 @@ function setup(level, lobbyid) {
 function afterSetup(eim) {}
 
 function respawnStages(eim) {
-    eim.getMapInstance(103000800).instanceMapRespawn();
+    if (!eim.isEventCleared()) {
+        eim.getMapInstance(103000800).instanceMapRespawn();
+    }
     eim.getMapInstance(103000805).instanceMapRespawn();
     eim.schedule("respawnStages", 15 * 1000);
 }
@@ -223,6 +225,7 @@ function giveRandomEventReward(eim, player) {
 function clearPQ(eim) {
     eim.stopEventTimer();
     eim.setEventCleared();
+    eim.startEventTimer(1 * 60000);
 }
 
 function monsterKilled(mob, eim) {}
