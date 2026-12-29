@@ -26,30 +26,36 @@
 */
 
 function act() {
-    if (rm.getEventInstance().getIntProperty("statusStg2") == -1) {
-        var rnd = Math.max(Math.floor(Math.random() * 14), 4);
-
-        rm.getEventInstance().setProperty("statusStg2", "" + rnd);
-        rm.getEventInstance().setProperty("statusStg2_c", "0");
+    var eim = rm.getEventInstance();
+    if (eim == null || eim.getIntProperty("statusStg2_dropped") == 1) {
+        return;
     }
 
-    var limit = rm.getEventInstance().getIntProperty("statusStg2");
-    var count = rm.getEventInstance().getIntProperty("statusStg2_c");
+    if (eim.getIntProperty("statusStg2") == -1) {
+        var rnd = Math.max(Math.floor(Math.random() * 14), 4);
+
+        eim.setProperty("statusStg2", "" + rnd);
+        eim.setProperty("statusStg2_c", "0");
+    }
+
+    var limit = eim.getIntProperty("statusStg2");
+    var count = eim.getIntProperty("statusStg2_c");
     if (count >= limit) {
         rm.dropItems();
 
-        var eim = rm.getEventInstance();
+        eim.setProperty("statusStg2_dropped", "1");
         eim.giveEventPlayersExp(3500);
 
         eim.setProperty("statusStg2", "1");
         eim.showClearEffect(true);
     } else {
         count++;
-        rm.getEventInstance().setProperty("statusStg2_c", count);
+        eim.setProperty("statusStg2_c", count);
 
         var nextHashed = (11 * (count)) % 14;
-
-        var nextPos = rm.getMap().getReactorById(2001002 + nextHashed).getPosition();
-        rm.spawnMonster(9300040, 1, nextPos);
+        var nextReactor = rm.getMap().getReactorById(2001002 + nextHashed);
+        if (nextReactor != null) {
+            rm.spawnMonster(9300040, 1, nextReactor.getPosition());
+        }
     }
 }

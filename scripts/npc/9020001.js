@@ -79,9 +79,13 @@ function rectangleStages(eim, property, areaCombos, areaRects) {
     var players = eim.getPlayers();
     var playerPlacement = [0, 0, 0, 0, 0, 0];
 
-    for (var i = 0; i < eim.getPlayerCount(); i++) {
+    for (var i = 0; i < players.size(); i++) {
+        var chr = players.get(i);
+        if (chr.getMapId() != cm.getMapId()) {
+            continue;
+        }
         for (var j = 0; j < areaRects.length; j++) {
-            if (areaRects[j].contains(players.get(i).getPosition())) {
+            if (areaRects[j].contains(chr.getPosition())) {
                 playerPlacement[j] += 1;
                 break;
             }
@@ -109,6 +113,11 @@ function start() {
 
 function action(mode, type, selection) {
     eim = cm.getEventInstance();
+    if (eim == null) {
+        cm.warp(103000890, 0);
+        cm.dispose();
+        return;
+    }
 
     if (mode == -1) {
         cm.dispose();

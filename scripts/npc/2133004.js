@@ -25,7 +25,7 @@ function action(mode, type, selection) {
                 cm.sendNext("Great, you have the Purple Stone of Magic. I shall show you guys #bthe path leading to the Stone Altar#k. Come this way.");
             }
         } else if (status == 1) {
-            if (!cm.haveItem(4001163)) {
+            if (!cm.haveItem(4001163) || !cm.isEventLeader()) {
                 cm.warp(930000800, 0);
             } else {
                 cm.getEventInstance().warpEventTeam(930000600);

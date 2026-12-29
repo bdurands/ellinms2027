@@ -88,8 +88,12 @@ function action(mode, type, selection) {
                 }
                 break;
             case 920010200: //walkway
-                if (!cm.haveItem(4001050, 30)) {
+                if (eim.getIntProperty("statusStg1") == 1) {
+                    cm.sendOk("Well done. Go find the other statue pieces.");
+                } else if (!cm.haveItem(4001050, 30)) {
                     cm.sendOk("Gather the 30 Statue Pieces from the monsters in this stage, and please bring them to me so I can put them together!");
+                } else if (!cm.canHold(4001044)) {
+                    cm.sendOk("Please make room in your ETC inventory to receive the 1st statue piece.");
                 } else {
                     cm.sendOk("You got them all! Here, the 1st statue piece.");
                     cm.removeAll(4001050);
@@ -185,6 +189,8 @@ function action(mode, type, selection) {
                 if (eim.getIntProperty("statusStg5") == -1) {
                     if (!cm.haveItem(4001052, 40)) {
                         cm.sendOk("Gather the 40 Statue Pieces from the monsters in this stage, and please bring them to me so I can put them together!");
+                    } else if (!cm.canHold(4001048)) {
+                        cm.sendOk("Please make room in your ETC inventory to receive the 5th statue piece.");
                     } else {
                         cm.sendOk("You got them all! Here, the 5th statue piece.");
                         cm.removeAll(4001052);

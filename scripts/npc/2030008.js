@@ -115,6 +115,8 @@ function action(mode, type, selection) {
                 if (cm.haveItem(4031061) && cm.haveItem(4031062)) {
                     if (!cm.haveItem(4000082, 30)) {
                         cm.sendOk("You have completed the trials, however there's still the need of #b30 #t4000082##k to forge 5 #t4001017#.");
+                    } else if (!cm.canHold(4001017, 5)) {
+                        cm.sendOk("Please make room in your ETC inventory before forging #b#t4001017##k.");
                     } else {
                         cm.completeQuest(100201);
                         cm.gainItem(4031061, -1);

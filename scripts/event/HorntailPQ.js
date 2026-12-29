@@ -167,6 +167,9 @@ function playerLeft(eim, player) {
 }
 
 function changedMap(eim, player, mapid) {
+    if (eim.isEventCleared() && mapid == clearMap) {
+        return;
+    }
     if (mapid < minMapId || mapid > maxMapId) {
         if (eim.isEventTeamLackingNow(true, minPlayers, player)) {
             eim.unregisterPlayer(player);

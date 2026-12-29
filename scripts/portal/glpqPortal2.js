@@ -5,9 +5,13 @@ function enter(pi) {
         pi.warp(610030300, 0);
 
         if (eim.getIntProperty("glpq3") < 5 || eim.getIntProperty("glpq3_p") < 5) {
-            if (eim.getIntProperty("glpq3_p") == 5) {
+            var pKey = "glpq3_p_" + pi.getPlayer().getId();
+            if (eim.getIntProperty(pKey) == 1) {
+                pi.getPlayer().dropMessage(6, "You have already passed through this portal.");
+            } else if (eim.getIntProperty("glpq3_p") == 5) {
                 pi.mapMessage(6, "Not all Sigils have been activated yet. Make sure they have all been activated to proceed to the next stage.");
             } else {
+                eim.setIntProperty(pKey, 1);
                 eim.setIntProperty("glpq3_p", eim.getIntProperty("glpq3_p") + 1);
 
                 if (eim.getIntProperty("glpq3") == 5 && eim.getIntProperty("glpq3_p") == 5) {

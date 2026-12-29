@@ -102,7 +102,7 @@ function enter(pi) {
 
         avail = eim.getProperty("5stageclear");
         if (avail == null) {
-            if (pi.haveItem(4001092) && pi.isEventLeader()) {
+            if (pi.haveItem(4001091) && pi.isEventLeader()) {
                 eim.showClearEffect();
                 pi.getPlayer().dropMessage(6, "The leader's key break the seal for a flash...");
                 pi.playPortalSound();

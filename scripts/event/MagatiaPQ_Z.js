@@ -424,8 +424,9 @@ function monsterKilled(mob, eim) {
             eim.giveEventPlayersStageReward(2);
             eim.setIntProperty("statusStg2", 1);
         }
-    } else if (map.getId() == 926100203 && eim.getIntProperty("statusStg1") == 1) {
+    } else if (map.getId() == 926100203 && eim.getIntProperty("statusStg5") != 1) {
         if (map.countMonsters() == 0) {
+            eim.setIntProperty("statusStg5", 1);
             eim.showClearEffect();
             eim.giveEventPlayersStageReward(5);
 

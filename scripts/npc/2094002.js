@@ -19,6 +19,7 @@ function action(mode, type, selection) {
 
     if (status == 1) {   // leaders cant withdraw
         cm.warp(251010404, 0);
+        cm.dispose();
         return;
     }
 

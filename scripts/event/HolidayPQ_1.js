@@ -152,10 +152,15 @@ function respawnStages(eim) {
 }
 
 function snowmanHeal(eim) {
+    if (eim.isEventCleared()) {
+        return;
+    }
     var difficulty = eim.getIntProperty("level");
     var snowman = eim.getInstanceMap(entryMap).getMonsterById(9400316 + (5 * difficulty) + 5);
 
-    snowman.heal(200 + 200 * difficulty, 0);
+    if (snowman != null) {
+        snowman.heal(200 + 200 * difficulty, 0);
+    }
     eim.schedule("snowmanHeal", 10 * 1000);
 }
 
@@ -314,7 +319,9 @@ function snowmanEvolve(eim, curLevel) {
     var snowman = mapobj.getMonsterById(9400317 + (5 * difficulty) + (curLevel - 1));
 
     eim.setIntProperty("snowmanLevel", curLevel + 2);   // increment by 2 to decrement by 1 on friendlyKilled
-    mapobj.killMonster(snowman, null, false, 2);
+    if (snowman != null) {
+        mapobj.killMonster(snowman, null, false, 2);
+    }
 
     const LifeFactory = Java.type('server.life.LifeFactory');
     const Point = Java.type('java.awt.Point');
@@ -332,12 +339,12 @@ function snowmanEvolve(eim, curLevel) {
 }
 
 function snowmanSnack(eim) {
-    if (eim.getIntProperty("snowmanLevel") >= 5) {
+    var snowmanLevel = eim.getIntProperty("snowmanLevel");
+    if (snowmanLevel < 1 || snowmanLevel >= 5) {
         return;
     }
 
     var step = eim.getIntProperty("snowmanStep");
-    var snowmanLevel = eim.getIntProperty("snowmanLevel");
 
     if (step >= 2 + (eim.getIntProperty("level") * snowmanLevel)) {
         step = 0;
@@ -347,8 +354,10 @@ function snowmanSnack(eim) {
         var difficulty = eim.getIntProperty("level");
         var snowman = mapobj.getMonsterById(9400316 + (5 * difficulty) + snowmanLevel);
 
-        snowman.heal(200 + (200 * snowmanLevel), 0);
-        step += 1;
+        if (snowman != null) {
+            snowman.heal(200 + (200 * snowmanLevel), 0);
+            step += 1;
+        }
     }
 
     eim.setIntProperty("snowmanStep", step);

@@ -32,6 +32,11 @@ function start() {
 
     var res = eim.getIntProperty(book);
     if (res > -1) {
+        if (res == 2 && !cm.canHold(4001130)) {
+            cm.sendOk("You got a letter, however it didn't fit on your inventory, so you put it back.");
+            cm.dispose();
+            return;
+        }
         eim.setIntProperty(book, -1);
 
         if (res == 0) {  // mesos
@@ -43,14 +48,7 @@ function start() {
             cm.sendNext("Earned " + egain + " exp!");
             cm.gainExp(egain);
         } else if (res == 2) {  // letter
-            var letter = 4001130;
-            if (!cm.canHold(letter)) {
-                cm.sendOk("You got a letter, however it didn't fit on your inventory, so you put it back.");
-                cm.dispose();
-                return;
-            }
-
-            cm.gainItem(letter, 1);
+            cm.gainItem(4001130, 1);
             cm.sendNext("You found a letter, strategically placed here as it seems.");
         } else if (res == 3) {  // pass
             cm.sendNext("You found the trigger to the next stage.");

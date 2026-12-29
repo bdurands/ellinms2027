@@ -61,8 +61,8 @@ function action(mode, type, selection) {
                         eim.setIntProperty("statusStg" + stage, 1);
 
                         cm.sendOk("You retrieved the #t4031595#, splendid! You may report to Amos about your success on this task.");
-                    } else if (st < 1 && cm.getMap().countMonsters() == 0) {
-                        eim.setIntProperty("statusStg" + stage, 1);
+                    } else if (st < 0 && cm.getMap().countMonsters() == 0) {
+                        eim.setIntProperty("statusStg" + stage, 0);
 
                         var mapObj = cm.getMap();
                         mapObj.toggleDrops();
@@ -72,12 +72,12 @@ function action(mode, type, selection) {
                         var mobObj = LifeFactory.getMonster(9400518);
                         mapObj.spawnMonsterOnGroundBelow(mobObj, new Point(-245, 810));
 
-                        cm.sendOk("The fierry appeared! Defeat it to get the #b#t4031596##k!");
+                        cm.sendOk("The fierry appeared! Defeat it to get the #b#t4031595##k!");
                     } else {
                         if (st < 1) {
-                            cm.sendOk("Your task is to recover a shard of the Magik Mirror. To do so, you will need a #b#t4031596##k, that drops on a fierry that appears when all other mobs are killed. To access the rooms the mobs are, pick the portal corresponding to your gender and kill all mobs there. Ladies take the left side, gentlemen the right side.");
+                            cm.sendOk("Your task is to recover a shard of the Magik Mirror. To do so, you will need a #b#t4031595##k, that drops on a fierry that appears when all other mobs are killed. To access the rooms the mobs are, pick the portal corresponding to your gender and kill all mobs there. Ladies take the left side, gentlemen the right side.");
                         } else {
-                            cm.sendOk("Your task is to recover a shard of the Magik Mirror. Defeat the fierry to get the #b#t4031596##k.");
+                            cm.sendOk("You have already completed this task. Please report to Amos.");
                         }
                     }
                 } else {

@@ -36,6 +36,7 @@ function start() {
 function action(mode, type, selection) {
     if (mode == -1) {
         cm.dispose();
+        return;
     }
     if (mode == 0) {
         cm.dispose();
@@ -51,10 +52,10 @@ function action(mode, type, selection) {
         } else if (status == 1) {
             var eim = cm.getEventInstance();
 
-            if (!eim.giveEventReward(cm.getPlayer())) {
-                cm.sendNext("It seems you don't have a free slot in either your #rEquip#k, #rUse#k or #rEtc#k inventories. Please make some room and try again.");
-            } else {
+            if (eim == null || eim.giveEventReward(cm.getPlayer())) {
                 cm.warp(809050017);
+            } else {
+                cm.sendNext("It seems you don't have a free slot in either your #rEquip#k, #rUse#k or #rEtc#k inventories. Please make some room and try again.");
             }
 
             cm.dispose();

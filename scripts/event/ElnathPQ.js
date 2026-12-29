@@ -31,7 +31,7 @@ var exitMap = 211040100;
 var recruitMap = 211000001;
 
 var minMapId = 921100300;
-var maxMapId = 921100300;
+var maxMapId = 921100301;
 
 var eventTime = 10;     // 10 minutes
 
@@ -105,6 +105,9 @@ function setup(level, lobbyid) {
 function afterSetup(eim) {}
 
 function respawnStages(eim) {
+    if (eim.isEventCleared()) {
+        return;
+    }
     eim.getMapInstance(entryMap).instanceMapRespawn();
     eim.schedule("respawnStages", 15 * 1000);
 }
@@ -115,7 +118,7 @@ function playerEntry(eim, player) {
 }
 
 function scheduledTimeout(eim) {
-    end(eim);
+    clearPQ(eim);
 }
 
 function playerUnregistered(eim, player) {}
@@ -198,6 +201,22 @@ function end(eim) {
 function clearPQ(eim) {
     eim.stopEventTimer();
     eim.setEventCleared();
+
+    var clearMap = eim.getMapInstance(921100301);
+    var party = eim.getPlayers();
+    for (var i = 0; i < party.size(); i++) {
+        var chr = party.get(i);
+        chr.getAbstractPlayerInteraction().gainItem(4031495, 1);
+        chr.changeMap(clearMap, clearMap.getPortal(0));
+    }
+}
+
+function friendlyKilled(mob, eim) {
+    if (mob.getId() == 9300093 && !eim.isEventCleared()) {
+        const PacketCreator = Java.type('tools.PacketCreator');
+        mob.getMap().broadcastMessage(PacketCreator.serverNotice(6, "Tylus has been defeated. The mission has failed."));
+        end(eim);
+    }
 }
 
 function monsterKilled(mob, eim) {}

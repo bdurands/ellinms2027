@@ -25,6 +25,9 @@ Kerning PQ: 1st stage to 2nd stage portal
 
 function enter(pi) {
     var eim = pi.getPlayer().getEventInstance();
+    if (eim == null) {
+        return false;
+    }
     var target = eim.getMapInstance(103000801);
 
     if (eim.getProperty("1stageclear") != null) {

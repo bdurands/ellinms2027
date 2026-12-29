@@ -26,11 +26,12 @@
 
 function act() {
     rm.spawnNpc(2013002);
-    rm.getEventInstance().clearPQ();
-
-    rm.getEventInstance().setProperty("statusStg8", "1");
-    eim.giveEventPlayersExp(3500);
-    eim.showClearEffect(true);
-
-    rm.getEventInstance().startEventTimer(5 * 60000); //bonus time
+    var eim = rm.getEventInstance();
+    if (eim != null) {
+        eim.clearPQ();
+        eim.setProperty("statusStg8", "1");
+        eim.giveEventPlayersExp(3500);
+        eim.showClearEffect(true);
+        eim.startEventTimer(5 * 60000); //bonus time
+    }
 }

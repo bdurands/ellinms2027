@@ -121,11 +121,16 @@ function ellinMapMessage(mapid) {
         case 930000400:
             return "The #b#o9300175##k took over this area. However they are not ordinary monsters, then regrow pretty fast, #rnormal weapon and magic does no harm to it#k at all. We have to purify all these contaminated monsters, using #b#t2270004##k! Let your group leader get me 20 Monster Marbles from them.";
 
+        case 930000500:
+            return "Defeat the monsters and head to the next area.";
+
         case 930000600:
             return "The root of all problems of the forest! Place the obtained Magic Stone on the Altar and prepare yourselves!";
 
         case 930000700:
             return "This is it, you guys did it! Thank you so much for purifying the forest!!";
 
+        default:
+            return "Keep moving forward through the forest!";
     }
 }
