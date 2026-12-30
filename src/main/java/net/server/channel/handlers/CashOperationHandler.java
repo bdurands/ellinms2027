@@ -304,6 +304,10 @@ public final class CashOperationHandler extends AbstractPacketHandler {
                         chr.getClient().sendPacket(PacketCreator.serverNotice(1, "You cannot put relationship items into the Cash Shop inventory."));
                         c.enableCSActions();
                         return;
+                    } else if (item.isUntradeable()) {
+                        chr.getClient().sendPacket(PacketCreator.serverNotice(1, "You cannot put untradeable items into the Cash Shop inventory."));
+                        c.enableCSActions();
+                        return;
                     }
                     cs.addToInventory(item);
                     mi.removeSlot(item.getPosition());

@@ -206,6 +206,9 @@ function setup(level, lobbyid) {
 function afterSetup(eim) {}
 
 function respawnStages(eim) {
+    if (eim.isEventCleared()) {
+        return;
+    }
     var stg = eim.getIntProperty("stage2");
     if (stg < 3) {  // thanks Chloek3, seth1, BHB for suggesting map respawn rather than waves on stg2
         eim.getMapInstance(925100100).spawnAllMonsterIdFromMapSpawnList(9300114 + stg, eim.getIntProperty("level"), true);
@@ -269,6 +272,9 @@ function changedMapInside(eim, mapid) {
 }
 
 function changedMap(eim, player, mapid) {
+    if (eim.isEventCleared() && mapid == clearMap) {
+        return;
+    }
     if (mapid < minMapId || mapid > maxMapId) {
         if (eim.isEventTeamLackingNow(true, minPlayers, player)) {
             eim.unregisterPlayer(player);
@@ -338,6 +344,7 @@ function end(eim) {
 function clearPQ(eim) {
     eim.stopEventTimer();
     eim.setEventCleared();
+    eim.startEventTimer(2 * 60000);
 
     var chests = parseInt(eim.getProperty("openedChests"));
     var expGain = (chests == 0 ? 28000 : (chests == 1 ? 35000 : 42000));

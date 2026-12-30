@@ -158,7 +158,7 @@ public class StorageProcessor {
                             item = inv.getItem(slot);
                             if (item != null && item.getItemId() == itemId
                                     && (item.getQuantity() >= quantity || ItemConstants.isRechargeable(itemId))) {
-                                if (ItemId.isWeddingRing(itemId) || ItemId.isWeddingToken(itemId)) {
+                                if (item.isUntradeable() || ii.isCash(itemId) || ItemId.isWeddingRing(itemId) || ItemId.isWeddingToken(itemId)) {
                                     c.sendPacket(PacketCreator.enableActions());
                                     return;
                                 }

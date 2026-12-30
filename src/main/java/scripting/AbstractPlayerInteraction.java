@@ -51,10 +51,15 @@ import server.maps.MapleMap;
 import server.partyquest.PartyQuest;
 import server.partyquest.Pyramid;
 import server.quest.Quest;
+import tools.DatabaseConnection;
 import tools.PacketCreator;
 import tools.Pair;
 
 import java.awt.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.List;
 import java.util.*;
 
@@ -1223,5 +1228,119 @@ public class AbstractPlayerInteraction {
 
     private void sendBlueNotice(MapleMap map, String message) {
         map.dropMessage(6, message);
+    }
+
+    private static volatile boolean starterPackTableChecked = false;
+
+    private static void ensureStarterPackTable(Connection con) throws SQLException {
+        if (starterPackTableChecked) {
+            return;
+        }
+        try (PreparedStatement ps = con.prepareStatement(
+                "CREATE TABLE IF NOT EXISTS starter_pack_claims (" +
+                        "accountid INT NOT NULL PRIMARY KEY, " +
+                        "characterid INT NOT NULL, " +
+                        "claimed_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP)")) {
+            ps.executeUpdate();
+            starterPackTableChecked = true;
+        }
+    }
+
+    public boolean hasClaimedStarterPack() {
+        try (Connection con = DatabaseConnection.getConnection()) {
+            ensureStarterPackTable(con);
+            try (PreparedStatement ps = con.prepareStatement("SELECT 1 FROM starter_pack_claims WHERE accountid = ?")) {
+                ps.setInt(1, c.getAccID());
+                try (ResultSet rs = ps.executeQuery()) {
+                    return rs.next();
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return true;
+        }
+    }
+
+    public Item gainUntradeableItem(int id, short quantity, long durationMs) {
+        int petId = -1;
+        if (ItemConstants.isPet(id)) {
+            petId = Pet.createPet(id);
+        }
+
+        ItemInformationProvider ii = ItemInformationProvider.getInstance();
+        Item item;
+        if (ItemConstants.getInventoryType(id) == InventoryType.EQUIP) {
+            item = ii.getEquipById(id);
+        } else {
+            item = new Item(id, (short) 0, quantity, petId);
+        }
+        if (item == null) {
+            return null;
+        }
+
+        item.setFlag((short) (item.getFlag() | ItemConstants.UNTRADEABLE));
+
+        if (durationMs > 0) {
+            long expTime = System.currentTimeMillis() + durationMs;
+            item.setExpiration(expTime);
+            if (item.getPet() != null) {
+                item.getPet().setExpiration(expTime);
+                item.getPet().saveToDb();
+            }
+        }
+
+        InventoryManipulator.addFromDrop(c, item, false, petId);
+        c.sendPacket(PacketCreator.getShowItemGain(id, quantity, true));
+        return item;
+    }
+
+    /**
+     * Reclama el Pack de Inicio (1 vez por cuenta).
+     * @return 0 = exito, 1 = ya reclamado en esta cuenta, 2 = inventario sin espacio suficiente, -1 = error de DB
+     */
+    public int claimStarterPack() {
+        Character chr = getPlayer();
+        if (chr == null) {
+            return -1;
+        }
+
+        if (chr.getInventory(InventoryType.EQUIP).getNumFreeSlot() < 2
+                || chr.getInventory(InventoryType.SETUP).getNumFreeSlot() < 1
+                || chr.getInventory(InventoryType.CASH).getNumFreeSlot() < 2) {
+            return 2;
+        }
+
+        try (Connection con = DatabaseConnection.getConnection()) {
+            ensureStarterPackTable(con);
+            try (PreparedStatement check = con.prepareStatement("SELECT 1 FROM starter_pack_claims WHERE accountid = ?")) {
+                check.setInt(1, c.getAccID());
+                try (ResultSet rs = check.executeQuery()) {
+                    if (rs.next()) {
+                        return 1;
+                    }
+                }
+            }
+            try (PreparedStatement ins = con.prepareStatement("INSERT INTO starter_pack_claims (accountid, characterid) VALUES (?, ?)")) {
+                ins.setInt(1, c.getAccID());
+                ins.setInt(2, chr.getId());
+                ins.executeUpdate();
+            }
+        } catch (SQLException e) {
+            if (e.getErrorCode() == 1062) { // Duplicate entry for PRIMARY KEY (accountid)
+                return 1;
+            }
+            e.printStackTrace();
+            return -1;
+        }
+
+        long fifteenDays = DAYS.toMillis(15);
+        gainUntradeableItem(5000001, (short) 1, fifteenDays); // Brown Puppy (15 dias)
+        gainUntradeableItem(1812000, (short) 1, fifteenDays); // Meso Magnet (15 dias)
+        gainUntradeableItem(1812001, (short) 1, fifteenDays); // Item Pouch (15 dias)
+        gainUntradeableItem(5220000, (short) 10, -1);         // 10x Gachapon Ticket
+        gainUntradeableItem(3010374, (short) 1, -1);          // Chair 3010374
+
+        chr.saveCharToDB();
+        return 0;
     }
 }

@@ -31,6 +31,11 @@ var curMapName = "";
 
 function start() {
     status = -1;
+    if (cm.getPlayer().getLevel() < 30) {
+        cm.sendOk("You must be at least level 30 to use the Remote Gachapon.");
+        cm.dispose();
+        return;
+    }
     curMapName = mapName[(cm.getNpc() != 9100117) ? (cm.getNpc() - 9100100) : 11];
 
     action(1, 0, 0);
