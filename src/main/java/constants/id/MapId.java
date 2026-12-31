@@ -15,6 +15,8 @@ public class MapId {
     public static final int HENESYS_PQ = 910010000;
     public static final int ORIGIN_OF_CLOCKTOWER = 220080001;
     public static final int CAVE_OF_PIANUS = 230040420;
+    public static final int HORNTAILS_CAVE = 240060200;
+    public static final int ZAKUMS_ALTAR = 280030000;
     public static final int GUILD_HQ = 200000301;
     public static final int FM_ENTRANCE = 910000000;
 

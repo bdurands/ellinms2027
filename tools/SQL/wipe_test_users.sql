@@ -10,15 +10,25 @@
 
 SET FOREIGN_KEY_CHECKS = 0;
 
--- Asegurar que exista la tabla del Pack de Inicio antes de truncarla
+-- Asegurar que existan las tablas custom antes de truncarlas
 CREATE TABLE IF NOT EXISTS starter_pack_claims (
     accountid   INT       NOT NULL PRIMARY KEY,
     characterid INT       NOT NULL,
     claimed_at  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE IF NOT EXISTS daily_first_boss_kills (
+    world       INT         NOT NULL,
+    boss_key    VARCHAR(32) NOT NULL,
+    kill_date   DATE        NOT NULL,
+    leader_name VARCHAR(32) NOT NULL,
+    defeated_at TIMESTAMP   NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (world, boss_key, kill_date)
+);
+
 -- 1. Cuentas y seguridad / bans de prueba
 TRUNCATE TABLE starter_pack_claims;
+TRUNCATE TABLE daily_first_boss_kills;
 TRUNCATE TABLE hwidaccounts;
 TRUNCATE TABLE hwidbans;
 TRUNCATE TABLE ipbans;

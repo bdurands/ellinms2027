@@ -1426,6 +1426,8 @@ public class MapleMap {
                 dropFromMonster(dropOwner, monster, false, dropDelay);
             }
 
+            server.MilestoneAnnouncements.checkAndAnnounceDailyFirstBossKill(this, monster, chr);
+
             if (monster.hasBossHPBar()) {
                 for (Character mc : this.getAllPlayers()) {
                     if (mc.getTargetHpBarHash() == monster.hashCode()) {

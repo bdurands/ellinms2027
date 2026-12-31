@@ -218,7 +218,6 @@ function monsterKilled(mob, eim) {
         eim.clearPQ();
 
         eim.dispatchRaiseQuestMobCount(8810018, 240060200);
-        mob.getMap().broadcastHorntailVictory();
     } else if (isHorntailHead(mob)) {
         var killed = eim.getIntProperty("defeatedHead");
         eim.setIntProperty("defeatedHead", killed + 1);

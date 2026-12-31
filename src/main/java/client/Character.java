@@ -105,6 +105,7 @@ import server.ExpLogger.ExpLogRecord;
 import server.ItemInformationProvider;
 import server.ItemInformationProvider.ScriptedItem;
 import server.Marriage;
+import server.MilestoneAnnouncements;
 import server.Shop;
 import server.StatEffect;
 import server.Storage;
@@ -195,7 +196,7 @@ import static java.util.concurrent.TimeUnit.SECONDS;
 
 public class Character extends AbstractCharacterObject {
     private static final Logger log = LoggerFactory.getLogger(Character.class);
-    private static final String LEVEL_200 = "[Congrats] %s has reached Level %d! Congratulate %s on such an amazing achievement!";
+    private static final String LEVEL_200 = "[Nivel Máximo] ¡HISTÓRICO! ¡%s ha alcanzado el Nivel %d en EllinMS! ¡Feliciten a %s por esta increíble hazaña!";
     private static final String[] BLOCKED_NAMES = {"admin", "owner", "moderator", "intern", "donor", "administrator", "FREDRICK", "help", "helper", "alert", "notice", "maplestory", "fuck", "wizet", "fucking", "negro", "fuk", "fuc", "penis", "pussy", "asshole", "gay",
             "nigger", "homo", "suck", "cum", "shit", "shitty", "condom", "security", "official", "rape", "nigga", "sex", "tit", "boner", "orgy", "clit", "asshole", "fatass", "bitch", "support", "gamemaster", "cock", "gaay", "gm",
             "operate", "master", "sysop", "party", "GameMaster", "community", "message", "event", "test", "meso", "Scania", "yata", "AsiaSoft", "henesys"};
@@ -1143,6 +1144,8 @@ public class Character extends AbstractCharacterObject {
             return;//the fuck you doing idiot!
         }
 
+        final Job oldJob = this.job;
+
         if (canRecvPartySearchInvite && getParty() == null) {
             this.updatePartySearchAvailability(false);
             this.job = newJob;
@@ -1268,11 +1271,7 @@ public class Character extends AbstractCharacterObject {
             createDragon();
         }
 
-        if (YamlConfig.config.server.USE_ANNOUNCE_CHANGEJOB) {
-            if (!this.isGM()) {
-                broadcastAcquaintances(6, "[" + GameConstants.ordinal(GameConstants.getJobBranch(newJob)) + " Job] " + name + " has just become a " + GameConstants.getJobName(this.job.getId()) + ".");    // thanks Vcoc for noticing job name appearing in uppercase here
-            }
-        }
+        MilestoneAnnouncements.announceJobAdvancement(this, oldJob, newJob);
     }
 
     public void broadcastAcquaintances(int type, String message) {

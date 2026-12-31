@@ -270,7 +270,7 @@ server:
 
     #Announcement Configuration
     USE_ANNOUNCE_SHOPITEMSOLD: true     #Automatic message sent to owner when an item from the Player Shop or Hired Merchant is sold.
-    USE_ANNOUNCE_CHANGEJOB: false       #Automatic message sent to acquantainces when changing jobs.
+    USE_ANNOUNCE_CHANGEJOB: true        #Automatic global announcement when players advance jobs (1st~4th Job).
     USE_ANNOUNCE_NX_COUPON_LOOT: false    #Enables or disables the floating text when a player loots a NX card
 
     #Cash Shop Configuration
