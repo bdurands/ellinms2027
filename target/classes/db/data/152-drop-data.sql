@@ -1,4 +1,4 @@
-﻿INSERT INTO drop_data (dropperid, itemid, minimum_quantity, maximum_quantity, questid, chance)
+INSERT INTO drop_data (dropperid, itemid, minimum_quantity, maximum_quantity, questid, chance)
 VALUES (9400121, 4000138, 1, 1, 0, 600000),
        (9400121, 4010006, 1, 1, 0, 45000),
        (9400121, 2000006, 1, 1, 0, 999999),

@@ -92,10 +92,10 @@ TRUNCATE TABLE bosslog_weekly;
 TRUNCATE TABLE namechanges;
 TRUNCATE TABLE worldtransfers;
 
--- 7. Hall of Fame (Player NPCs generados por jugadores Lv. 200)
-TRUNCATE TABLE playernpcs_equip;
-TRUNCATE TABLE playernpcs_field;
-TRUNCATE TABLE playernpcs;
+-- 7. Hall of Fame (borra estatuas de jugadores Lv. 200 pero CONSERVA PlayerNPCs custom de GM como 9906200)
+DELETE FROM playernpcs_equip WHERE npcid IN (SELECT id FROM playernpcs WHERE scriptid < 9906000);
+DELETE FROM playernpcs WHERE scriptid < 9906000;
+DELETE FROM playernpcs_field WHERE map IN (102000004, 101000004, 100000204, 103000008, 120000105, 130000100, 130000110, 130000120, 130000101, 140010110);
 
 -- 8. Personajes y Cuentas
 TRUNCATE TABLE characters;

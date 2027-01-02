@@ -3005,15 +3005,17 @@ public class Character extends AbstractCharacterObject {
                                     }
                                 } else {
                                     Pet pet = item.getPet();   // thanks Lame for noticing pets not getting despawned after expiration time
-                                    if (pet != null) {
+                                    boolean wasSummoned = (pet != null && getPetIndex(pet) != -1);
+                                    if (wasSummoned) {
                                         unequipPet(pet, true);
                                     }
 
                                     if (ItemConstants.isExpirablePet(item.getItemId())) {
                                         sendPacket(PacketCreator.itemExpired(item.getItemId()));
                                         toberemove.add(item);
-                                    } else {
-                                        item.setExpiration(-1);
+                                    } else if (wasSummoned) {
+                                        // Keep real expired timestamp so client turns pet into a revivable doll instead of permanent (-1)
+                                        sendPacket(PacketCreator.itemExpired(item.getItemId()));
                                         forceUpdateItem(item);
                                     }
                                 }
