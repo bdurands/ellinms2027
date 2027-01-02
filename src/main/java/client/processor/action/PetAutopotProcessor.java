@@ -116,6 +116,10 @@ public class PetAutopotProcessor {
                     }
 
                     stat = ItemInformationProvider.getInstance().getItemEffect(toUse.getItemId());
+                    if (stat == null) {
+                        c.sendPacket(PacketCreator.enableActions());
+                        return;
+                    }
                     hasHpGain = stat.getHp() > 0 || stat.getHpRate() > 0.0;
                     hasMpGain = stat.getMp() > 0 || stat.getMpRate() > 0.0;
 
@@ -151,7 +155,7 @@ public class PetAutopotProcessor {
                         qtyCount = 1;   // non-compulsory autopot concept thanks to marcuswoon
                     }
 
-                    while (true) {
+                    while (qtyCount > 0) {
                         short qtyToUse = (short) Math.min(qtyCount, toUse.getQuantity());
                         InventoryManipulator.removeFromSlot(c, InventoryType.USE, slot, qtyToUse, false);
 

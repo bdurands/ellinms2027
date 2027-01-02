@@ -232,6 +232,7 @@ public class Character extends AbstractCharacterObject {
     private int localchairrate;
     private boolean hidden, equipchanged = true, berserk, hasMerchant, hasSandboxItem = false, whiteChat = false, canRecvPartySearchInvite = true;
     private boolean equippedMesoMagnet = false, equippedItemPouch = false, equippedPetItemIgnore = false;
+    private int equippedAutoHpCount = 0;
     private boolean usedSafetyCharm = false;
     private float autopotHpAlert, autopotMpAlert;
     private int linkedLevel = 0;
@@ -8984,32 +8985,17 @@ public class Character extends AbstractCharacterObject {
             effLock.unlock();
         }
 
-        // autopot on HPMP deplete... thanks shavit for finding out D. Roar doesn't trigger autopot request
-        if (hpchange < 0) {
+        // Fallback autopot ONLY for self-HP-consuming skills (e.g. Dragon Roar, where hpCon > 0 doesn't trigger client check).
+        // MP consumption and mob damage already trigger PET_AUTO_POT natively from the client according to the player's slider.
+        if (hpCon > 0 && hpchange < 0 && equippedAutoHpCount > 0 && hasSummonedPet()) {
             KeyBinding autohpPot = this.getKeymap().get(91);
-            if (autohpPot != null) {
+            if (autohpPot != null && this.getCurrentMaxHp() > 0) {
                 int autohpItemid = autohpPot.getAction();
                 float autohpAlert = this.getAutopotHpAlert();
-                if (((float) this.getHp()) / this.getCurrentMaxHp() <= autohpAlert) { // try within user settings... thanks Lame, Optimist, Stealth2800
+                if (((float) this.getHp()) / this.getCurrentMaxHp() <= autohpAlert) {
                     Item autohpItem = this.getInventory(InventoryType.USE).findById(autohpItemid);
                     if (autohpItem != null) {
-                        this.setAutopotHpAlert(0.9f * autohpAlert);
                         PetAutopotProcessor.runAutopotAction(client, autohpItem.getPosition(), autohpItemid);
-                    }
-                }
-            }
-        }
-
-        if (mpchange < 0) {
-            KeyBinding autompPot = this.getKeymap().get(92);
-            if (autompPot != null) {
-                int autompItemid = autompPot.getAction();
-                float autompAlert = this.getAutopotMpAlert();
-                if (((float) this.getMp()) / this.getCurrentMaxMp() <= autompAlert) {
-                    Item autompItem = this.getInventory(InventoryType.USE).findById(autompItemid);
-                    if (autompItem != null) {
-                        this.setAutopotMpAlert(0.9f * autompAlert); // autoMP would stick to using pots at every depletion in some cases... thanks Rohenn
-                        PetAutopotProcessor.runAutopotAction(client, autompItem.getPosition(), autompItemid);
                     }
                 }
             }
@@ -9917,6 +9903,8 @@ public class Character extends AbstractCharacterObject {
             equippedItemPouch = true;
         } else if (itemid == ItemId.ITEM_IGNORE) {
             equippedPetItemIgnore = true;
+        } else if (itemid == ItemId.AUTO_HP_POUCH) {
+            equippedAutoHpCount++;
         }
     }
 
@@ -9931,6 +9919,22 @@ public class Character extends AbstractCharacterObject {
             equippedItemPouch = false;
         } else if (itemid == ItemId.ITEM_IGNORE) {
             equippedPetItemIgnore = false;
+        } else if (itemid == ItemId.AUTO_HP_POUCH) {
+            equippedAutoHpCount = Math.max(0, equippedAutoHpCount - 1);
+        }
+    }
+
+    public boolean hasSummonedPet() {
+        petLock.lock();
+        try {
+            for (Pet pet : pets) {
+                if (pet != null) {
+                    return true;
+                }
+            }
+            return false;
+        } finally {
+            petLock.unlock();
         }
     }
 

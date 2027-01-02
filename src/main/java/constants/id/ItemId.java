@@ -186,6 +186,8 @@ public class ItemId {
     // Pet equip
     public static final int MESO_MAGNET = 1812000;
     public static final int ITEM_POUCH = 1812001;
+    public static final int AUTO_HP_POUCH = 1812002;
+    public static final int AUTO_MP_POUCH = 1812003;
     public static final int ITEM_IGNORE = 1812007;
 
     public static boolean isPet(int itemId) {
