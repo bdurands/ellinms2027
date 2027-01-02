@@ -291,6 +291,12 @@ server:
     PQ_BONUS_EXP_RATE: 0.5               #Rate for the PQ exp reward.
     MOB_EXP_RATE: 0.77                   #Multiplier for mob base EXP (1.0 = vanilla). Result is floored to an integer. Stacks with exp_rate.
     MOB_EXP_RATE_THRESHOLD: 30           #MOB_EXP_RATE only applies to mobs whose base EXP is greater than this value.
+    MOB_MESO_RATE: 1.0                   #Decimal multiplier for monster meso drops (1.0 = 100%, e.g. 0.85 = 85%). Stacks with meso_rate.
+    USE_MESO_LEVEL_PENALTY: true         #Gradually reduces meso drops when high-level players farm low/mid-level normal mobs.
+    MESO_PENALTY_LEVEL_DIFF: 25          #Levels above the mob allowed with 100% mesos before gradual reduction starts.
+    MESO_PENALTY_PER_LEVEL: 0.03         #Meso reduction per extra level above MESO_PENALTY_LEVEL_DIFF (0.03 = -3% per level).
+    MESO_PENALTY_MIN_MULTIPLIER: 0.15    #Minimum meso percentage floor at maximum penalty (0.15 = 15% of normal mesos).
+    MESO_PENALTY_EXEMPT_MOB_LEVEL: 90    #Normal mobs at or above this level (Skeles, ToT, Ulu, etc.) are exempt from the penalty.
 
     EXP_SPLIT_LEVEL_INTERVAL: 5            #Non-contributing players must be within N level between the mob to receive EXP.
     EXP_SPLIT_LEECH_INTERVAL: 5            #Non-contributing players must be within N level between any contributing party member to receive EXP.

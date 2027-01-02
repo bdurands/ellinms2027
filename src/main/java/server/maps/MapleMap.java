@@ -673,16 +673,39 @@ public class MapleMap {
                     pos.x = mobpos + ((index % 2 == 0) ? (25 * ((index + 1) / 2)) : -(25 * (index / 2)));
                 }
                 if (de.itemId == 0) { // meso
-                    int mesos = Randomizer.nextInt(de.Maximum - de.Minimum) + de.Minimum;
+                    int mesos = (de.Maximum > de.Minimum)
+                            ? (Randomizer.nextInt(de.Maximum - de.Minimum + 1) + de.Minimum)
+                            : de.Minimum;
 
                     if (mesos > 0) {
+                        double scaledMesos = mesos;
                         if (chr.getBuffedValue(BuffStat.MESOUP) != null) {
-                            mesos = (int) (mesos * chr.getBuffedValue(BuffStat.MESOUP).doubleValue() / 100.0);
+                            scaledMesos *= (chr.getBuffedValue(BuffStat.MESOUP).doubleValue() / 100.0);
                         }
-                        mesos = mesos * chr.getMesoRate();
-                        if (mesos <= 0) {
-                            mesos = Integer.MAX_VALUE;
+                        scaledMesos *= chr.getMesoRate();
+
+                        double mobMesoRate = YamlConfig.config.server.MOB_MESO_RATE;
+                        if (mobMesoRate > 0.0 && mobMesoRate != 1.0) {
+                            scaledMesos *= mobMesoRate;
                         }
+
+                        if (YamlConfig.config.server.USE_MESO_LEVEL_PENALTY && !mob.isBoss()) {
+                            int mobLevel = mob.getStats().getLevel();
+                            if (mobLevel < YamlConfig.config.server.MESO_PENALTY_EXEMPT_MOB_LEVEL) {
+                                int overLevels = chr.getLevel() - mobLevel - YamlConfig.config.server.MESO_PENALTY_LEVEL_DIFF;
+                                if (overLevels > 0) {
+                                    double penaltyMultiplier = Math.max(
+                                            YamlConfig.config.server.MESO_PENALTY_MIN_MULTIPLIER,
+                                            1.0 - (overLevels * YamlConfig.config.server.MESO_PENALTY_PER_LEVEL)
+                                    );
+                                    scaledMesos *= penaltyMultiplier;
+                                }
+                            }
+                        }
+
+                        mesos = (scaledMesos >= Integer.MAX_VALUE)
+                                ? Integer.MAX_VALUE
+                                : Math.max(1, (int) Math.floor(scaledMesos));
 
                         spawnMesoDrop(mesos, calcDropPos(pos, mob.getPosition()), mob, chr, false, droptype,
                                 delay);

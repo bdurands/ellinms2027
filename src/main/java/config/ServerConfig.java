@@ -139,6 +139,12 @@ public class ServerConfig {
     public double PQ_BONUS_EXP_RATE;
     public double MOB_EXP_RATE;
     public int MOB_EXP_RATE_THRESHOLD;
+    public double MOB_MESO_RATE = 1.0;
+    public boolean USE_MESO_LEVEL_PENALTY = true;
+    public int MESO_PENALTY_LEVEL_DIFF = 25;
+    public double MESO_PENALTY_PER_LEVEL = 0.03;
+    public double MESO_PENALTY_MIN_MULTIPLIER = 0.15;
+    public int MESO_PENALTY_EXEMPT_MOB_LEVEL = 90;
 
     public byte EXP_SPLIT_LEVEL_INTERVAL;
     public byte EXP_SPLIT_LEECH_INTERVAL;
