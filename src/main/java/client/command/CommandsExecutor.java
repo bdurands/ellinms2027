@@ -136,6 +136,7 @@ import client.command.commands.gm3.QuestResetCommand;
 import client.command.commands.gm3.QuestStartCommand;
 import client.command.commands.gm3.ReloadDropsCommand;
 import client.command.commands.gm3.ReloadEventsCommand;
+import client.command.commands.gm3.ReloadGlobalDropsCommand;
 import client.command.commands.gm3.ReloadMapCommand;
 import client.command.commands.gm3.ReloadPortalsCommand;
 import client.command.commands.gm3.ReloadShopsCommand;
@@ -437,6 +438,7 @@ public class CommandsExecutor {
         addCommand("inmap", 3, InMapCommand.class);
         addCommand("reloadevents", 3, ReloadEventsCommand.class);
         addCommand("reloaddrops", 3, ReloadDropsCommand.class);
+        addCommand("reloadglobaldrops", 3, ReloadGlobalDropsCommand.class);
         addCommand("reloadportals", 3, ReloadPortalsCommand.class);
         addCommand("reloadmap", 3, ReloadMapCommand.class);
         addCommand("reloadshops", 3, ReloadShopsCommand.class);

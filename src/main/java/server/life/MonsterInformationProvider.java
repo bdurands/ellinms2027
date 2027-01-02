@@ -57,8 +57,8 @@ public class MonsterInformationProvider {
     }
 
     private final Map<Integer, List<MonsterDropEntry>> drops = new HashMap<>();
-    private final List<MonsterGlobalDropEntry> globaldrops = new ArrayList<>();
-    private final Map<Integer, List<MonsterGlobalDropEntry>> continentDrops = new HashMap<>();
+    private volatile List<MonsterGlobalDropEntry> globaldrops = new ArrayList<>();
+    private final Map<Integer, List<MonsterGlobalDropEntry>> continentDrops = new java.util.concurrent.ConcurrentHashMap<>();
 
     private final Map<Integer, List<Integer>> dropsChancePool = new HashMap<>();    // thanks to ronan
     private final Set<Integer> hasNoMultiEquipDrops = new HashSet<>();
@@ -87,12 +87,13 @@ public class MonsterInformationProvider {
                 .toList();
     }
 
-    private void retrieveGlobal() {
+    private int retrieveGlobal() {
+        List<MonsterGlobalDropEntry> loaded = new ArrayList<>();
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement("SELECT * FROM drop_data_global WHERE chance > 0");
              ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
-                globaldrops.add(new MonsterGlobalDropEntry(
+                loaded.add(new MonsterGlobalDropEntry(
                         rs.getInt("itemid"),
                         rs.getInt("chance"),
                         rs.getByte("continent"),
@@ -102,7 +103,16 @@ public class MonsterInformationProvider {
             }
         } catch (SQLException e) {
             log.error("Error retrieving global drops", e);
+            return -1;   // keep previous data on failure
         }
+
+        globaldrops = loaded;
+        continentDrops.clear();
+        return loaded.size();
+    }
+
+    public final int reloadGlobalDrops() {
+        return retrieveGlobal();
     }
 
     public List<MonsterDropEntry> retrieveEffectiveDrop(final int monsterId) {
@@ -282,8 +292,6 @@ public class MonsterInformationProvider {
         hasNoMultiEquipDrops.clear();
         extraMultiEquipDrops.clear();
         dropsChancePool.clear();
-        globaldrops.clear();
-        continentDrops.clear();
         retrieveGlobal();
     }
 }
