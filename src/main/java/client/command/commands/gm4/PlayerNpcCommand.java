@@ -37,12 +37,31 @@ public class PlayerNpcCommand extends Command {
     public void execute(Client c, String[] params) {
         Character player = c.getPlayer();
         if (params.length < 1) {
-            player.yellowMessage("Syntax: !playernpc <playername>");
+            player.yellowMessage("Syntax: !playernpc <playername> [scriptid]");
             return;
         }
 
-        if (!PlayerNPC.spawnPlayerNPC(player.getMapId(), player.getPosition(), c.getChannelServer().getPlayerStorage().getCharacterByName(params[0]))) {
-            player.dropMessage(5, "Could not deploy PlayerNPC. Either there's no room available here or depleted out scriptids to use.");
+        int forcedScriptId = -1;
+        if (params.length >= 2) {
+            try {
+                forcedScriptId = Integer.parseInt(params[1]);
+            } catch (NumberFormatException e) {
+                player.dropMessage(5, "Invalid scriptid: " + params[1]);
+                return;
+            }
+        }
+
+        Character target = c.getChannelServer().getPlayerStorage().getCharacterByName(params[0]);
+        if (target == null) {
+            player.dropMessage(5, "Player '" + params[0] + "' must be online on this channel.");
+            return;
+        }
+
+        PlayerNPC spawned = PlayerNPC.spawnPlayerNPC(player.getMapId(), player.getPosition(), target, forcedScriptId);
+        if (spawned == null) {
+            player.dropMessage(5, "Could not deploy PlayerNPC. Either that player/scriptid already exists on this map or scriptid is invalid.");
+        } else {
+            player.yellowMessage("PlayerNPC '" + spawned.getName() + "' deployed with NPC ID: " + spawned.getScriptId());
         }
     }
 }

@@ -5332,6 +5332,20 @@ public class PacketCreator {
         return p;
     }
 
+    public static Packet spawnPlayerNPCField(PlayerNPC npc) {
+        final OutPacket p = OutPacket.create(SendOpcode.SPAWN_NPC);
+        p.writeInt(npc.getObjectId());
+        p.writeInt(npc.getScriptId());
+        p.writeShort(npc.getPosition().x);
+        p.writeShort(npc.getCY());
+        p.writeByte(npc.getDirection());
+        p.writeShort(npc.getFH());
+        p.writeShort(npc.getRX0());
+        p.writeShort(npc.getRX1());
+        p.writeByte(1);
+        return p;
+    }
+
     public static Packet spawnPlayerNPC(PlayerNPC npc) {
         final OutPacket p = OutPacket.create(SendOpcode.SPAWN_NPC_REQUEST_CONTROLLER);
         p.writeByte(1);

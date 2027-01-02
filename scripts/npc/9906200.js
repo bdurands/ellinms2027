@@ -313,7 +313,7 @@ function handlePetRevive(selection) {
             return;
         }
 
-        var now = java.lang.System.currentTimeMillis();
+        var now = Date.now();
         if (petItem.getExpiration() <= 0 || petItem.getExpiration() > now) {
             cm.sendOk("Esa mascota ya se encuentra activa.");
             cm.dispose();
@@ -386,7 +386,7 @@ function handlePetEquipsRenew(selection) {
             return;
         }
 
-        var now = java.lang.System.currentTimeMillis();
+        var now = Date.now();
         cm.gainItem(LEAF_ID, -PET_EQUIP_LEAF_COST);
 
         if (existingMagnet != null) {

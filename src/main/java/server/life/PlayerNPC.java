@@ -217,13 +217,15 @@ public class PlayerNPC extends AbstractMapObject {
 
     @Override
     public void sendSpawnData(Client client) {
-        client.sendPacket(PacketCreator.spawnPlayerNPC(this));
         client.sendPacket(PacketCreator.getPlayerNPC(this));
+        client.sendPacket(PacketCreator.spawnPlayerNPCField(this));
+        client.sendPacket(PacketCreator.spawnPlayerNPC(this));
     }
 
     @Override
     public void sendDestroyData(Client client) {
         client.sendPacket(PacketCreator.removeNPCController(this.getObjectId()));
+        client.sendPacket(PacketCreator.removeNPC(this.getObjectId()));
         client.sendPacket(PacketCreator.removePlayerNPC(this.getObjectId()));
     }
 
@@ -379,18 +381,25 @@ public class PlayerNPC extends AbstractMapObject {
         return availablesBranch.remove(availablesBranch.size() - 1);
     }
 
-    private static PlayerNPC createPlayerNPCInternal(MapleMap map, Point pos, Character chr) {
+    private static PlayerNPC createPlayerNPCInternal(MapleMap map, Point pos, Character chr, int forcedScriptId) {
         int mapId = map.getId();
 
         if (!canSpawnPlayerNpc(chr.getName(), mapId)) {
             return null;
         }
 
-        byte branch = GameConstants.getHallOfFameBranch(chr.getJob(), mapId);
-
-        int scriptId = getNextScriptId(branch);
-        if (scriptId == -1) {
-            return null;
+        int scriptId;
+        if (forcedScriptId > 0) {
+            if (!PlayerNPCFactory.isExistentScriptid(forcedScriptId)) {
+                return null;
+            }
+            scriptId = forcedScriptId;
+        } else {
+            byte branch = GameConstants.getHallOfFameBranch(chr.getJob(), mapId);
+            scriptId = getNextScriptId(branch);
+            if (scriptId == -1) {
+                return null;
+            }
         }
 
         if (pos == null) {
@@ -525,36 +534,41 @@ public class PlayerNPC extends AbstractMapObject {
         return mapids;
     }
 
-    private static synchronized Pair<PlayerNPC, List<Integer>> processPlayerNPCInternal(MapleMap map, Point pos, Character chr, boolean create) {
+    private static synchronized Pair<PlayerNPC, List<Integer>> processPlayerNPCInternal(MapleMap map, Point pos, Character chr, boolean create, int forcedScriptId) {
         if (create) {
-            return new Pair<>(createPlayerNPCInternal(map, pos, chr), null);
+            return new Pair<>(createPlayerNPCInternal(map, pos, chr, forcedScriptId), null);
         } else {
             return new Pair<>(null, removePlayerNPCInternal(map, chr));
         }
     }
 
     public static boolean spawnPlayerNPC(int mapid, Character chr) {
-        return spawnPlayerNPC(mapid, null, chr);
+        return spawnPlayerNPC(mapid, null, chr, -1) != null;
     }
 
     public static boolean spawnPlayerNPC(int mapid, Point pos, Character chr) {
+        return spawnPlayerNPC(mapid, pos, chr, -1) != null;
+    }
+
+    public static PlayerNPC spawnPlayerNPC(int mapid, Point pos, Character chr, int forcedScriptId) {
         if (chr == null) {
-            return false;
+            return null;
         }
 
-        PlayerNPC pn = processPlayerNPCInternal(chr.getClient().getChannelServer().getMapFactory().getMap(mapid), pos, chr, true).getLeft();
+        PlayerNPC pn = processPlayerNPCInternal(chr.getClient().getChannelServer().getMapFactory().getMap(mapid), pos, chr, true, forcedScriptId).getLeft();
         if (pn != null) {
             for (Channel channel : Server.getInstance().getChannelsFromWorld(chr.getWorld())) {
                 MapleMap m = channel.getMapFactory().getMap(mapid);
 
                 m.addPlayerNPCMapObject(pn);
-                m.broadcastMessage(PacketCreator.spawnPlayerNPC(pn));
                 m.broadcastMessage(PacketCreator.getPlayerNPC(pn));
+                m.broadcastMessage(PacketCreator.spawnPlayerNPCField(pn));
+                m.broadcastMessage(PacketCreator.spawnPlayerNPC(pn));
             }
 
-            return true;
+            return pn;
         } else {
-            return false;
+            return null;
         }
     }
 
@@ -576,7 +590,7 @@ public class PlayerNPC extends AbstractMapObject {
             return;
         }
 
-        List<Integer> updateMapids = processPlayerNPCInternal(null, null, chr, false).getRight();
+        List<Integer> updateMapids = processPlayerNPCInternal(null, null, chr, false, -1).getRight();
         int worldid = updateMapids.remove(0);
 
         for (Integer mapid : updateMapids) {
@@ -588,6 +602,7 @@ public class PlayerNPC extends AbstractMapObject {
                     m.removeMapObject(pn);
 
                     m.broadcastMessage(PacketCreator.removeNPCController(pn.getObjectId()));
+                    m.broadcastMessage(PacketCreator.removeNPC(pn.getObjectId()));
                     m.broadcastMessage(PacketCreator.removePlayerNPC(pn.getObjectId()));
                 }
             }
@@ -628,6 +643,7 @@ public class PlayerNPC extends AbstractMapObject {
                         PlayerNPC pn = (PlayerNPC) pnpcObj;
                         m.removeMapObject(pnpcObj);
                         m.broadcastMessage(PacketCreator.removeNPCController(pn.getObjectId()));
+                        m.broadcastMessage(PacketCreator.removeNPC(pn.getObjectId()));
                         m.broadcastMessage(PacketCreator.removePlayerNPC(pn.getObjectId()));
                     }
                 }

@@ -156,6 +156,7 @@ public class PlayerNPCPositioner {
                 for (PlayerNPC pn : playerNpcs) {
                     m.removeMapObject(pn);
                     m.broadcastMessage(PacketCreator.removeNPCController(pn.getObjectId()));
+                    m.broadcastMessage(PacketCreator.removeNPC(pn.getObjectId()));
                     m.broadcastMessage(PacketCreator.removePlayerNPC(pn.getObjectId()));
                 }
             }
@@ -167,8 +168,9 @@ public class PlayerNPCPositioner {
 
                 for (PlayerNPC pn : playerNpcs) {
                     m.addPlayerNPCMapObject(pn);
-                    m.broadcastMessage(PacketCreator.spawnPlayerNPC(pn));
                     m.broadcastMessage(PacketCreator.getPlayerNPC(pn));
+                    m.broadcastMessage(PacketCreator.spawnPlayerNPCField(pn));
+                    m.broadcastMessage(PacketCreator.spawnPlayerNPC(pn));
                 }
             }
 

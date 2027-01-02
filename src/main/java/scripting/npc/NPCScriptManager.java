@@ -52,12 +52,10 @@ public class NPCScriptManager extends AbstractScriptManager {
     }
 
     public boolean isNpcScriptAvailable(Client c, String fileName) {
-        ScriptEngine engine = null;
-        if (fileName != null) {
-            engine = getInvocableScriptEngine("npc/" + fileName + ".js", c);
+        if (fileName == null) {
+            return false;
         }
-
-        return engine != null;
+        return java.nio.file.Files.exists(java.nio.file.Path.of("scripts", "npc", fileName + ".js"));
     }
 
     public boolean start(Client c, int npc, Character chr) {
